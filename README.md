@@ -2,6 +2,9 @@
 
 ## GitHub prototype deployment
 
+- Live prototype: <https://corbinclark2006.github.io/pes-prototype-golden-circuit/>
+- Source repository: <https://github.com/CorbinClark2006/pes-prototype-golden-circuit>
+
 The complete source is maintained separately from the public Pages export.
 The deployment workflow publishes only the website's route inventory, compiled
 journey, page styles/scripts, local fonts and copied public assets. Employee

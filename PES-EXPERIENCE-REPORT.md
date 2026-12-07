@@ -4,6 +4,32 @@ Updated: December 7, 2026
 
 ## Status
 
+### GitHub repository and live prototype
+
+- Published the complete website source to
+  <https://github.com/CorbinClark2006/pes-prototype-golden-circuit>.
+- Hosted prototype:
+  <https://corbinclark2006.github.io/pes-prototype-golden-circuit/>.
+  The Pages workflow republishes the public artifact on pushes to `main`.
+- Source includes the static routes, shared builders/styles/scripts, journey
+  source and compiled renderer, tests, licensing and handoff documentation.
+  Employee data, spreadsheets, environment files, dependencies and generated
+  test artifacts are excluded. The initial 575-file source staging check found
+  no prohibited paths or known credential patterns.
+- The allowlisted Pages exporter handles the project URL prefix and copied
+  query-version filenames, localizes original-host runtime assets, bundles seven
+  missing public runtime chunks plus the original legacy background video, and
+  omits the copied form-analytics script. It does not modify the working
+  scene renderer or pretend WordPress services exist.
+- The deployed artifact contains 422 public files, including all 44 documents.
+  Live browser checks visited all documents and verified 3D startup, search,
+  internal navigation, and no uncaught errors or missing local assets.
+  Additional live checks at 1440px and 390px confirmed moving 3D playback,
+  removed pause control, no horizontal overflow and no PDF-preview notes.
+- Retained WordPress AJAX requests remain an explicit static-host limitation.
+  Authentication, pricing, form delivery and brochure PDFs still require the
+  developer's production integration; no fake successful responses were added.
+
 ### Developer handoff: remove visitor-facing preview notices
 
 - Removed the PDF-not-connected notes from hero, equipment-item and collection
