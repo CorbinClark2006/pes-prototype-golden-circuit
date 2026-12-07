@@ -1,0 +1,297 @@
+function toggleCompany(icon) {
+  const box = icon.closest(".company-box");
+  const users = box.querySelector(".company-users");
+  const isOpen = users.style.display === "block";
+  users.style.display = isOpen ? "none" : "block";
+  icon.classList.toggle("fa-chevron-right", isOpen);
+  icon.classList.toggle("fa-chevron-down", !isOpen);
+}
+
+function resetUserForm(form, toggleBtn = null) {
+  form.querySelector('input[name="first_name"]').value = "";
+  form.querySelector('input[name="last_name"]').value = "";
+  form.querySelector('input[name="email"]').value = "";
+  form.querySelector('input[name="phone"]').value = "";
+  form.querySelector('input[name="edit_user_id"]').value = "";
+  form.querySelector("h4").textContent = "Add New User";
+  form.querySelector(".submit-user-btn").textContent = "Add User";
+
+  const roleDropdown = form.querySelector('select[name="role"]');
+  if (roleDropdown) {
+    roleDropdown.disabled = false;
+    roleDropdown.style.display = "block";
+    roleDropdown.value = "";
+  }
+
+  form.removeAttribute("data-editing");
+
+  if (toggleBtn?.classList.contains("toggle-add-user-btn")) {
+    toggleBtn.textContent = "➕ Add User";
+  }
+  delete form.dataset.fromEdit;
+}
+
+function closeAllUserForms() {
+  document.querySelectorAll(".add-user-form").forEach((f) => {
+    f.style.display = "none";
+    resetUserForm(f, f.previousElementSibling);
+  });
+}
+
+function submitUser(btn) {
+  const box = btn.closest(".company-box") || document;
+  const form = box.querySelector(".add-user-form");
+  const editUserId = form.querySelector('input[name="edit_user_id"]').value;
+  const isEdit = editUserId && parseInt(editUserId) > 0;
+  const submitBtn = form.querySelector(".submit-user-btn");
+  if (submitBtn) submitBtn.textContent = isEdit ? "Update User" : "Add User";
+
+  let msg = box.querySelector(".add-user-msg");
+  if (!msg) {
+    msg = document.createElement("div");
+    msg.className = "add-user-msg";
+    msg.style.marginTop = "10px";
+    form.appendChild(msg);
+  }
+  msg.textContent = "";
+  msg.style.color = "";
+
+  const firstName = form.querySelector('input[name="first_name"]').value;
+  const lastName = form.querySelector('input[name="last_name"]').value;
+  const email = form.querySelector('input[name="email"]').value;
+  const phone = form.querySelector('input[name="phone"]').value;
+
+  let company = form.querySelector('input[name="company"]').value;
+  if (!company) {
+    const emailParts = email.split("@");
+    if (emailParts.length === 2) {
+      company = emailParts[1]
+        .toLowerCase()
+        .replace(/^www\./, "")
+        .replace(/\.com$/, "");
+    }
+  }
+
+  const data = {
+    action: "cmm_add_user",
+    nonce: cmm_ajax.nonce,
+    first_name: firstName,
+    last_name: lastName,
+    email: email,
+    phone: phone,
+    company: company,
+    edit_user_id: editUserId,
+  };
+  if (!isEdit) data.role = form.querySelector('select[name="role"]').value;
+
+  fetch(cmm_ajax.ajax_url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(data),
+  })
+    .then((res) => res.json())
+    .then((res) => {
+      msg.textContent = res.success
+        ? isEdit
+          ? "User updated!"
+          : "User added!"
+        : res.data;
+      msg.style.color = res.success ? "green" : "red";
+      if (res.success) setTimeout(() => location.reload(), 1500);
+    });
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const filters = {
+    name: document.getElementById("search-name"),
+    company: document.getElementById("search-company"),
+    phone: document.getElementById("search-phone"),
+    status: document.getElementById("search-status"),
+  };
+
+  function applySearchFilter() {
+    const nameVal = filters.name?.value.toLowerCase() || "";
+    const companyVal = filters.company?.value.toLowerCase() || "";
+    const phoneVal = filters.phone?.value.toLowerCase() || "";
+    const statusVal = filters.status?.value.toLowerCase() || "";
+
+    document.querySelectorAll(".company-box").forEach((box) => {
+      const companyName =
+        box.querySelector(".company-name")?.textContent.toLowerCase() || "";
+      let visible = false;
+      box.querySelectorAll("tbody tr").forEach((row) => {
+        const userName = row.children[1]?.textContent.toLowerCase() || "";
+        const userPhone = row.children[3]?.textContent.toLowerCase() || "";
+        const userStatus = row.children[5]?.textContent.toLowerCase() || "";
+        const match =
+          userName.includes(nameVal) &&
+          companyName.includes(companyVal) &&
+          userPhone.includes(phoneVal) &&
+          userStatus.includes(statusVal);
+        row.style.display = match ? "" : "none";
+        if (match) visible = true;
+      });
+      box.style.display = visible ? "block" : "none";
+    });
+  }
+
+  Object.values(filters).forEach((input) => {
+    if (input) input.addEventListener("input", applySearchFilter);
+  });
+});
+
+
+(function ($) {
+  $(document).ready(function () {
+    $(document).on("click", ".user-action[data-action]", function () {
+      const button = $(this);
+      const userId = button.data("user");
+      const action = button.data("action");
+      $.post(
+        cmm_ajax.ajax_url,
+        {
+          action: "cmm_handle_user_status",
+          nonce: cmm_ajax.nonce,
+          user_id: userId,
+          action_type: action,
+        },
+        function (response) {
+          if (response.success) {
+            $("#status-" + userId).text(response.data.new_status);
+            $('button[data-user="' + userId + '"][data-action]').remove();
+          } else {
+            alert("Error: " + response.data);
+          }
+        }
+      );
+    });
+
+    $(document).on("click", ".change-role-btn-company", function () {
+      const userId = $(this).data("user");
+      const newRole = $("#role-" + userId).val();
+      $.post(
+        cmm_ajax.ajax_url,
+        {
+          action: "change_user_role",
+          nonce: cmm_ajax.nonce,
+          user_id: userId,
+          role: newRole,
+        },
+        function (response) {
+          alert(response.success ? "Role updated" : "Error: " + response.data);
+        }
+      ).fail(function () {
+        alert("AJAX failed (403 likely).");
+      });
+    });
+
+    $(document).on("click", ".deactivate-user-btn", function () {
+      const userId = $(this).data("user");
+      if (!confirm("Are you sure you want to deactivate this user?")) return;
+      $.post(
+        cmm_ajax.ajax_url,
+        {
+          action: "deactivate_user_account",
+          nonce: cmm_ajax.nonce,
+          user_id: userId,
+        },
+        function (response) {
+          if (response.success) {
+            alert("User deactivated");
+            location.reload();
+          } else {
+            alert("Error: " + response.data);
+          }
+        }
+      );
+    });
+
+    $(document).on("click", ".save-margin-btn", function () {
+      const company = $(this).data("company");
+      const margin = $(
+        `.company-margin-input[data-company="${company}"]`
+      ).val();
+      $.post(
+        cmm_ajax.ajax_url,
+        {
+          action: "save_company_margin",
+          nonce: cmm_ajax.nonce,
+          company: company,
+          margin: margin,
+        },
+        function (response) {
+          alert(
+            response.success
+              ? "Margin updated successfully."
+              : "Error: " + response.data
+          );
+        }
+      );
+    });
+
+    $(document).on("click", ".edit-user-btn", function () {
+      const box = $(this).closest(".company-box");
+      const form = box.find(".add-user-form");
+      const toggleBtn = box.find(".toggle-add-user-btn");
+
+      closeAllUserForms();
+
+      const userId = $(this).data("user");
+      const first = $(this).data("fn");
+      const last = $(this).data("ln");
+      const email = $(this).data("em");
+      const phone = $(this).data("ph");
+
+      form.show();
+      toggleBtn.text("✖️ Cancel");
+      form.find("h4").text("Edit User");
+      form.find('input[name="first_name"]').val(first);
+      form.find('input[name="last_name"]').val(last);
+      form.find('input[name="email"]').val(email);
+      form.find('input[name="phone"]').val(phone);
+      form.find('select[name="role"]').prop("disabled", true).hide();
+      form.find(".submit-user-btn").text("Update User");
+      form.find('input[name="edit_user_id"]').val(userId);
+      form.attr("data-editing", "true");
+      form[0].dataset.fromEdit = "true";
+    });
+  });
+})(jQuery);
+
+
+document.querySelectorAll(".toggle-add-user-btn").forEach((btn) => {
+  btn.addEventListener("click", function () {
+    const form = btn.nextElementSibling;
+    if (!form || !form.classList.contains("add-user-form")) return;
+
+    const isOpen = form.style.display === "block";
+    const wasEdit = form.dataset.fromEdit === "true";
+
+    
+    closeAllUserForms();
+
+    
+    if (!isOpen && !wasEdit) {
+      resetUserForm(form, btn);
+      form.style.display = "block";
+      btn.textContent = "✖️ Cancel";
+    }
+  });
+});
+
+
+document.querySelectorAll(".cancel-user-btn").forEach((btn) => {
+  btn.addEventListener("click", function () {
+    const form = btn.closest(".add-user-form");
+    const toggleBtn = form.previousElementSibling;
+
+    form.style.display = "none";
+
+    resetUserForm(form, toggleBtn);
+    
+    if (toggleBtn?.classList.contains("toggle-add-user-btn")) {
+      toggleBtn.textContent = "➕ Add User";
+    }
+  });
+});

@@ -1,0 +1,45 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.centered-login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.centered-login-form {
+    text-align: center;
+}
+
+.centered-login-form input[type="text"],
+.centered-login-form input[type="password"] {
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 250px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    height: 35px;
+}
+
+.centered-login-form input[type="submit"],.centered-login-form .forgot-password-btn {
+    padding: 10px 45px;
+    font-size: 14px;
+    background-color: #d7b13a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    transition: background 0.3s ease;
+}
+
+.centered-login-form input[type="submit"]:hover {
+    background-color: #d7b13a;
+}

@@ -1,0 +1,475 @@
+[
+  {
+    "route": "/account-portal/",
+    "title": "Account Portal",
+    "headings": [
+      "Customer Profile and Account Portal",
+      "Login",
+      "Register New User"
+    ],
+    "forms": [
+      {
+        "method": "post",
+        "action": "index.html"
+      },
+      {
+        "method": "post",
+        "action": "index.html"
+      }
+    ]
+  },
+  {
+    "route": "/account/",
+    "title": "Login",
+    "headings": [],
+    "forms": [
+      {
+        "method": "post",
+        "action": null
+      }
+    ]
+  },
+  {
+    "route": "/calculator/",
+    "title": "Calculator",
+    "headings": [
+      "Copper Busbar Calculator"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/careers/",
+    "title": "Careers",
+    "headings": [
+      "Build your career with PES",
+      "Real industry work",
+      "Close-knit team",
+      "Room to grow"
+    ],
+    "forms": [
+      {
+        "method": "post",
+        "action": "index.html"
+      }
+    ]
+  },
+  {
+    "route": "/companies/",
+    "title": "Restricted content",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/company-profile/",
+    "title": "Company Profile",
+    "headings": [
+      "Where innovation meets power.",
+      "Plant to plug.",
+      "Who we are.",
+      "What we offer.",
+      "Why choose us?",
+      "Our product lines and services.",
+      "Who we serve.",
+      "Meister Supply Company acquisition.",
+      "Our locations.",
+      "We're here to shock the system.",
+      "Where we're headed."
+    ],
+    "forms": []
+  },
+  {
+    "route": "/contact/",
+    "title": "Contact",
+    "headings": [
+      "Sales, Location, and Operations Support",
+      "Contact and Locations",
+      "DFW (HQ)",
+      "San Antonio",
+      "Houston",
+      "Field and Facility B-Roll",
+      "Send a Request"
+    ],
+    "forms": [
+      {
+        "method": "post",
+        "action": "index.html"
+      }
+    ]
+  },
+  {
+    "route": "/copper-bus-bar/",
+    "title": "Copper Bus Bar",
+    "headings": [
+      "Copper Bus Bar & Fabrication Services",
+      "Material & Finishes",
+      "Ideal For",
+      "Fabricated to Your Drawings",
+      "Value-Added Services",
+      "Have a drawing or a cut list?"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/copper-prices/",
+    "title": "Restricted content",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/dallas-2/",
+    "title": "Houston",
+    "headings": [
+      "Houston",
+      "Houston"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/dallas/",
+    "title": "Dallas",
+    "headings": [
+      "Dallas",
+      "Dallas"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/data-center/",
+    "title": "Data Center",
+    "headings": [
+      "Powering the AI data hall, from the high side to the rack.",
+      "Why the data hall is being redrawn",
+      "The power path, from grid to GPU",
+      "Why voltage matters: the current math",
+      "What this means for busbar design",
+      "Material grade",
+      "Joints & plating",
+      "Tolerances",
+      "Insulation & spacing",
+      "Thermal headroom",
+      "Traceability",
+      "Modular means repeatable",
+      "The five building blocks of an AI-ready facility",
+      "HV generation & stabilization",
+      "MV electrical architecture",
+      "Modular IT solution",
+      "Cooling architecture",
+      "Communication & control layer",
+      "The technology behind the building blocks",
+      "Medium-voltage solid-state transformer",
+      "Solid-state power station",
+      "DC sidecar",
+      "Grid-interactive UPS",
+      "Modular DC IT spaces",
+      "DC busway",
+      "Standards worth knowing",
+      "One partner for the entire power path",
+      "One part of a much bigger power solution",
+      "Building for the megawatt rack?",
+      "Sources"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/datasheets/",
+    "title": "Datasheets",
+    "headings": [
+      "DATASHEETS",
+      "Specifications, Compliance, \nand Application Detail",
+      "Specification-Centric Product View",
+      "Support Resources",
+      "Copper Bar C110"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/elementor-2246/",
+    "title": "QR Code Contact Form",
+    "headings": [],
+    "forms": [
+      {
+        "method": "post",
+        "action": null
+      }
+    ]
+  },
+  {
+    "route": "/f/",
+    "title": "F",
+    "headings": [
+      "Apply Form"
+    ],
+    "forms": [
+      {
+        "method": "post",
+        "action": null
+      }
+    ]
+  },
+  {
+    "route": "/form/",
+    "title": "Home",
+    "headings": [
+      "Featured Products",
+      "Copper Bus Bar",
+      "GIS / RMU Solutions",
+      "UL891 Switchboards",
+      "Custom Cable Whips",
+      "",
+      "Designed For Mission-Critical Electrical Programs",
+      "PES Line-Sheet",
+      "Copper Calculator",
+      "Electrical Procurement That Stays Ahead of Downtime",
+      "How PES Supports Your Project Flow",
+      "Scope Review",
+      "Quote and Validation",
+      "Fulfillment Coordination",
+      "Shop By Category",
+      "Need Fast Support For an Active Job?"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/hiring/",
+    "title": "Hiring",
+    "headings": [
+      "Hiring Jobs"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/locations/",
+    "title": "Locations",
+    "headings": [
+      "Locations",
+      "Dallas",
+      "Houston",
+      "San Antonio"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/login/",
+    "title": "Login",
+    "headings": [],
+    "forms": [
+      {
+        "method": "post",
+        "action": null
+      }
+    ]
+  },
+  {
+    "route": "/logistic-prices/",
+    "title": "Restricted content",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/logout/",
+    "title": "Logout",
+    "headings": [
+      "Logout"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/manufacturers/",
+    "title": "Manufacturers",
+    "headings": [
+      "LINE CARD",
+      "Approved Manufacturer Network",
+      "Approved Manufacturer Network",
+      "Manufacturers"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/members-2/",
+    "title": "Members",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/members/",
+    "title": "Restricted content",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/new-product-introduction/",
+    "title": "New Product Introduction",
+    "headings": [
+      "NPI TRACKER",
+      "Recently Released Electrical Components",
+      "Recently Released Electrical Components",
+      "New Product Introductions",
+      "Arc-Flash Ready Breaker Series",
+      "Tinned Copper Busbar Program",
+      "High-Density Distribution Enclosure"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/original-home.html",
+    "title": "Home",
+    "headings": [
+      "Featured Products",
+      "Copper Bus Bar",
+      "GIS / RMU Solutions",
+      "UL891 Switchboards",
+      "Custom Cable Whips",
+      "",
+      "Designed For Mission-Critical Electrical Programs",
+      "PES Line-Sheet",
+      "Copper Calculator",
+      "Electrical Procurement That Stays Ahead of Downtime",
+      "How PES Supports Your Project Flow",
+      "Scope Review",
+      "Quote and Validation",
+      "Fulfillment Coordination",
+      "Shop By Category",
+      "Need Fast Support For an Active Job?"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/password-reset/",
+    "title": "Password Reset",
+    "headings": [],
+    "forms": [
+      {
+        "method": "post",
+        "action": "index.html"
+      }
+    ]
+  },
+  {
+    "route": "/pending-approvals/",
+    "title": "Pending Approvals",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/pes-line-sheet/",
+    "title": "PES Line Sheet",
+    "headings": [
+      "Power Infrastructure From the High Side to the Rack",
+      "Power Distribution",
+      "Critical Power & Power Quality",
+      "Protection & Safety",
+      "Cabling & Connectivity",
+      "Need a full power package?"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/portal-invitation/",
+    "title": "Portal Invitation",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/price-management/",
+    "title": "Price Management",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/register/",
+    "title": "Register",
+    "headings": [],
+    "forms": [
+      {
+        "method": "post",
+        "action": "index.html"
+      }
+    ]
+  },
+  {
+    "route": "/registration/",
+    "title": "Registration",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/reset-password/",
+    "title": "Reset Password",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/rmu-line-card/",
+    "title": "RMU Line Card",
+    "headings": [
+      "GIS/RMUSOLUTIONS",
+      "WHAT IS RMU?",
+      "WHY GIS/RMU?",
+      "ONE PART OF A MUCH BIGGER POWER SOLUTION.",
+      "REQUEST AQUOTE TODAY"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/san-antonio/",
+    "title": "San Antonio",
+    "headings": [
+      "San Antonio",
+      "San Antonio"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/signup-requests/",
+    "title": "Signup Requests",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/size-selection/",
+    "title": "Size Selection",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/stocks/",
+    "title": "Stocks",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/test-lme-price/",
+    "title": "Test Lme Price",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/user-quotes/",
+    "title": "Restricted content",
+    "headings": [],
+    "forms": []
+  },
+  {
+    "route": "/user/",
+    "title": "Home",
+    "headings": [
+      "Featured Products",
+      "Copper Bus Bar",
+      "GIS / RMU Solutions",
+      "UL891 Switchboards",
+      "Custom Cable Whips",
+      "",
+      "Designed For Mission-Critical Electrical Programs",
+      "PES Line-Sheet",
+      "Copper Calculator",
+      "Electrical Procurement That Stays Ahead of Downtime",
+      "How PES Supports Your Project Flow",
+      "Scope Review",
+      "Quote and Validation",
+      "Fulfillment Coordination",
+      "Shop By Category",
+      "Need Fast Support For an Active Job?"
+    ],
+    "forms": []
+  }
+]

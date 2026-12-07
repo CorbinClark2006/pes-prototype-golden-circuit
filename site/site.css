@@ -1,0 +1,383 @@
+/* Shared navigation is isolated from the finalized scene and its viewport. */
+#pes-site-header {
+  width: 100%;
+  height: 86px;
+  position: relative;
+  z-index: 20;
+  background: #fff;
+  color: #000;
+  border-bottom: 1px solid #0003;
+  color-scheme: light;
+  font: 700 16px/1.4 "PES Barlow", Arial, sans-serif;
+}
+#pes-site-header *, #pes-site-header *::before, #pes-site-header *::after { box-sizing: border-box; }
+#pes-site-header a { color: inherit; text-decoration: none; }
+#pes-site-header :is(a, summary, input, button):focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+#pes-site-header .pes-header-inner { width: min(100% - 96px, 1320px); height: 100%; margin: auto; display: flex; align-items: center; gap: 28px; }
+#pes-site-header .pes-nav-brand { display: flex; flex-direction: column; flex: 0 0 158px; gap: 2px; }
+#pes-site-header .pes-nav-brand img { width: 134px; height: auto; display: block; }
+#pes-site-header .pes-nav-brand span { font-size: 12px; line-height: 1.2; text-transform: uppercase; letter-spacing: .055em; }
+#pes-site-header .pes-primary-nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+#pes-site-header .pes-primary-nav a { min-height: 44px; display: flex; align-items: center; white-space: nowrap; }
+#pes-site-header nav a:hover, #pes-site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: #d4af37; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+#pes-site-header summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; }
+#pes-site-header summary::-webkit-details-marker { display: none; }
+#pes-site-header .pes-search > summary { border-left: 1px solid #0003; padding-left: 22px; }
+#pes-site-header .pes-menu { display: none; }
+#pes-site-header .pes-menu > summary { display: flex; gap: 10px; padding: 8px 0; background: none; border: 0; color: inherit; font: inherit; text-transform: none; letter-spacing: normal; margin: 0; }
+#pes-site-header .pes-menu-mark { position: relative; width: 14px; height: 14px; }
+#pes-site-header .pes-menu-mark::before, #pes-site-header .pes-menu-mark::after { content: ""; position: absolute; background: currentColor; top: 6px; left: 0; width: 14px; height: 2px; transition: transform .2s; }
+#pes-site-header .pes-menu-mark::after { transform: rotate(90deg); }
+#pes-site-header .pes-menu[open] .pes-menu-mark::after { transform: rotate(0); }
+#pes-site-header :is(.pes-search-panel, .pes-menu nav) { position: absolute; top: calc(100% - 1px); right: max(24px, calc((100% - 1320px) / 2)); width: min(520px, calc(100vw - 48px)); padding: 26px; background: #fff; border: 1px solid #0003; border-top: 3px solid #d4af37; box-shadow: 0 12px 24px #0002; max-height: min(600px, 75svh); overflow-y: auto; }
+#pes-site-header label { display: block; margin-bottom: 12px; font-size: 18px; }
+#pes-site-header .pes-search-controls { display: flex; gap: 8px; }
+#pes-site-header input { min-width: 0; width: 100%; min-height: 48px; padding: 12px; border: 1px solid #99958b; border-radius: 0; background: #fff; color: #000; font: 400 16px/1.4 "PES Barlow", Arial, sans-serif; }
+#pes-site-header button { border: 0; border-radius: 0; padding: 10px 16px; background: #000; color: #fff; font: inherit; cursor: pointer; }
+#pes-site-header .pes-search-status { font-size: 16px; font-weight: 400; margin: 16px 0 0; }
+#pes-site-header .pes-search-results { list-style: none; padding: 0; margin: 8px 0 0; }
+#pes-site-header .pes-search-results a, #pes-site-header .pes-menu nav a { display: block; min-height: 44px; padding: 12px 0; border-bottom: 1px solid #0003; }
+#app .header.pes-integrated-header { padding: 0; gap: 0; background: #fff; border-bottom: 0; overflow: visible; }
+#app .header.pes-integrated-header > #pes-site-header { height: 100%; }
+.pes-site-skip { position: absolute; top: 8px; left: 16px; transform: translateY(-160%); z-index: 100; background: #000; color: white; padding: 12px 20px; font: 700 18px "PES Barlow", Arial, sans-serif; }
+.pes-site-skip:focus { transform: none; }
+
+/* Copied content keeps its markup, IDs, values and original interactive scripts. */
+body.pes-page { margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; font: 400 18px/1.6 "PES Barlow", Arial, sans-serif !important; color-scheme: light; }
+body.pes-page *, body.pes-page *::before, body.pes-page *::after { box-sizing: border-box; }
+body.pes-page :is(.elementor-location-header, .elementor-location-footer, #masthead, #colophon, #ast-scroll-top, #page > .site-footer) { display: none !important; }
+body.pes-page #page { background: transparent !important; min-height: 0 !important; }
+body.pes-page #content { padding: 0 !important; margin: 0 !important; }
+body.pes-page #content > .ast-container { width: min(100% - 96px, 1320px) !important; max-width: 1320px !important; padding: 0 !important; margin: 0 auto !important; display: block !important; }
+body.pes-page #primary { margin: 0 !important; padding: 48px 0 64px !important; width: 100% !important; }
+body.pes-page #primary, body.pes-page .pes-reformatted { animation: pes-page-enter .5s ease-out; }
+body.pes-page #secondary { display: none !important; }
+body.pes-page .site-main { min-height: 45svh; }
+body.pes-page #page :is(.entry-content, .elementor, .e-con, .e-con-inner, .elementor-widget-container) { font-family: "PES Barlow", Arial, sans-serif !important; color: #000; }
+body.pes-page #page .entry-content :is(h1, h2, h3, h4, h5, h6), body.pes-page #page .entry-title { font-family: "PES Anton", Impact, sans-serif !important; font-weight: 400 !important; font-style: normal !important; text-transform: uppercase; letter-spacing: .01em !important; line-height: 1.15 !important; color: #000 !important; text-wrap: balance; }
+body.pes-page #page .entry-title, body.pes-page #page .entry-content h1 { font-size: clamp(36px, 4.5vw, 64px) !important; margin: 0 0 24px !important; }
+body.pes-page #page .entry-content h2 { font-size: clamp(30px, 3.3vw, 46px) !important; margin-bottom: 20px !important; }
+body.pes-page #page .entry-content h3 { font-size: clamp(25px, 2.2vw, 32px) !important; margin-bottom: 16px !important; }
+body.pes-page #page .entry-content :is(h4,h5,h6) { font-size: 23px !important; }
+body.pes-page #page .entry-content :is(p, li, label, input, select, textarea, td, th) { font-family: "PES Barlow", Arial, sans-serif !important; font-size: 18px !important; line-height: 1.6 !important; letter-spacing: normal !important; }
+body.pes-page #page .entry-content :is(p, li) { color: #000 !important; }
+body.pes-page #page .entry-content a { color: #000; text-decoration-color: #d4af37; text-underline-offset: 6px; }
+body.pes-page #page .entry-content :is(p,li) a { text-decoration: underline; }
+body.pes-page #page .entry-content :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #000 !important; outline-offset: 4px; }
+body.pes-page #page .entry-content :is(.e-con, .elementor-widget-container) { border-radius: 0 !important; box-shadow: none !important; }
+body.pes-page #page .entry-content .e-con { --container-max-width: 1320px; --border-radius: 0; --gap: 28px; }
+body.pes-page #page .entry-content .e-con { min-width: 0 !important; }
+body.pes-page #page .entry-content > .elementor > .e-parent { padding: 24px 0 !important; margin: 0 !important; min-height: 0 !important; background-color: transparent !important; }
+body.pes-page #page .entry-content > .elementor > .e-parent { background-image: none !important; border: 0 !important; }
+body.pes-page #page .entry-content > .elementor > .e-parent::before { background: transparent !important; }
+body.pes-page #page .entry-content .elementor-widget-heading { width: auto !important; max-width: 100% !important; }
+body.pes-page #page .entry-content .elementor-widget-heading .elementor-widget-container { background: transparent !important; padding: 0 !important; border: 0 !important; }
+body.pes-page #page .entry-content .elementor-widget-text-editor :is(.elementor-widget-container,p) { background: transparent !important; }
+body.pes-page #page .entry-content .elementor-widget-text-editor :is(span,strong,em) { font-family: inherit !important; color: inherit !important; background: transparent !important; }
+body.pes-page #page .entry-content :is(h1,h2,h3,h4,h5,h6) :is(span,strong) { font: inherit !important; text-transform: inherit !important; letter-spacing: inherit !important; color: inherit !important; background: transparent !important; }
+body.pes-page #page .entry-content .e-con-inner > :is(.elementor-widget-heading,.elementor-widget-text-editor) { text-align: left !important; }
+body.pes-page #page .entry-content .page-banner { text-align: left !important; }
+body.pes-page #page .entry-content .elementor-element-725ce6a .elementor-widget-heading:first-child :is(h1,h2) { font-size: clamp(36px,4.5vw,64px) !important; }
+body.pes-page #page .entry-content .elementor-element-725ce6a .elementor-widget-heading + .elementor-widget-heading :is(h1,h2) { font: 700 20px/1.4 "PES Barlow", Arial, sans-serif !important; text-transform: none; }
+body.pes-page #page .entry-content .elementor-element-725ce6a { padding-block: 0 !important; }
+body.pes-page #page .entry-content .elementor-2441 { display: flex; flex-direction: column; }
+body.pes-page #page .entry-content .elementor-2441 > .elementor-element-85a7e5b { order: -1; }
+body.pes-page:is([data-pes-route="copper-bus-bar"],[data-pes-route="pes-line-sheet"],[data-pes-route="data-center"],[data-pes-route="calculator"],[data-pes-route="account-portal"],[data-pes-route="contact"],[data-pes-route="careers"],[data-pes-route="rmu-line-card"]) #page .entry-header { display: none; }
+body.pes-page #page .entry-header .entry-title { margin-bottom: 32px !important; }
+body.pes-page #page .entry-content .elementor-widget-image { min-width: 0 !important; max-width: 100% !important; }
+body.pes-page #page .entry-content .elementor-widget-image .elementor-widget-container { width: auto !important; max-width: 100% !important; }
+body.pes-page #page .entry-content .e-con-inner { width: 100%; max-width: 1320px; padding: 0 !important; }
+body.pes-page #page .entry-content .elementor-widget-html { width: 100%; }
+body.pes-page #page .entry-content .page-banner { padding: 0 !important; background: transparent !important; border: 0 !important; }
+body.pes-page #page .entry-content .page-banner p { max-width: 850px; margin-block: 0 24px; }
+body.pes-page #page .entry-content :is(.reveal, .elementor-invisible) { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+body.pes-page #page .entry-content :is(.card, .product-card, .media-tile, .pes-bb__card, .pes-dc__card, .pes-mfr__item, .pes-auth-card, .calc-config-card, :where(.pes-dc) .block, :where(.pes-dc) .seg) { border-radius: 0 !important; box-shadow: none !important; border-color: #0003 !important; background: #fff !important; color: #000 !important; }
+body.pes-page #page .entry-content img { max-width: 100%; border-radius: 0 !important; }
+body.pes-page #page .entry-content :is(.elementor-button, .pes-bb__btn, .pes-dc__btn, .pes-dc .btn, .btn, button, input[type="submit"], .um-button) { border-radius: 0 !important; box-shadow: none !important; min-height: 44px; background: #000 !important; color: #fff !important; border: 0 !important; border-bottom: 3px solid #d4af37 !important; padding: 10px 20px !important; font: 700 18px/1.3 "PES Barlow", Arial, sans-serif !important; text-decoration: none !important; }
+body.pes-page #page .entry-content :is(.elementor-button, .pes-bb__btn, .pes-dc__btn, .btn, button):hover { background: #d4af37 !important; color: #000 !important; }
+body.pes-page #page .entry-content .elementor-button :is(span,i) { color: inherit !important; }
+body.pes-page #page .entry-content :is(.pes-bb__eyebrow, .pes-dc__eyebrow, .pes-dc .kicker, .pes-dc .num, .pes-dc .bn) { color: #000 !important; font-family: "PES Barlow", Arial, sans-serif !important; }
+body.pes-page #page .entry-content :is(.pes-bb, .pes-dc, .pes-portal, .pes-mfr, #pes-calculator-container) { background: transparent !important; color: #000 !important; font-family: "PES Barlow", Arial, sans-serif !important; padding: 0 !important; width: 100% !important; max-width: none !important; }
+body.pes-page #page .entry-content :is(.pes-bb__inner, .pes-dc__inner, .pes-dc .wrap) { width: 100% !important; max-width: none !important; padding-inline: 0 !important; }
+body.pes-page #page .entry-content :is(.pes-bb__hero, .pes-dc__intro, .pes-dc .hero) { padding: 0 0 32px !important; background: transparent !important; }
+body.pes-page #page .entry-content :is(.pes-bb__specs, .pes-dc .stats, .pes-dc__jump) { border-block: 1px solid #0003 !important; background: transparent !important; border-radius: 0 !important; }
+body.pes-page #page .entry-content :is(.pes-bb__spec-value, .pes-dc .stat b) { font-family: "PES Anton", Impact, sans-serif !important; color: #000 !important; }
+body.pes-page #page .entry-content :is(.pes-bb__chip, .pes-dc__chip, .pes-dc .tags span) { background: #fff !important; border: 0 !important; border-radius: 0 !important; color: #000 !important; font: 400 16px/1.5 "PES Barlow", Arial, sans-serif !important; }
+body.pes-page #page .entry-content :is(.pes-bb__cta, .pes-dc__cta, .pes-dc .cta) { background: #d4af37 !important; color: #000 !important; border-radius: 0 !important; border: 0 !important; padding: 32px !important; }
+body.pes-page #page .entry-content :is(.pes-bb__cta, .pes-dc__cta, .pes-dc .cta) p { color: #000 !important; }
+body.pes-page #page .entry-content :is(.pes-bb__section, .pes-dc__group, .pes-dc section) { padding-block: 36px !important; }
+body.pes-page #page .entry-content .pes-bb__gallery { gap: 20px; }
+body.pes-page #page .entry-content .pes-dc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px !important; }
+body.pes-page #page .entry-content .pes-dc__media { min-width: 0; width: 100%; background: white !important; border-radius: 0 !important; height: 180px !important; padding: 20px; }
+body.pes-page #page .entry-content .pes-dc__media img { min-width: 0; height: 100% !important; width: 100% !important; max-width: 220px; margin-inline: auto; object-fit: contain !important; }
+body.pes-page #page .entry-content .pes-dc__body { padding: 22px !important; }
+body.pes-page #page .entry-content .pes-dc__tag { background: transparent !important; color: #000 !important; font-size: 16px !important; }
+body.pes-page #page .entry-content .pes-dc .nav { background: transparent !important; border-bottom: 1px solid #0003; padding: 12px 0 !important; }
+body.pes-page #page .entry-content .pes-dc .nav-links { display: flex; flex-wrap: wrap; gap: 16px; }
+body.pes-page #page .entry-content .pes-dc :is(.panel, .diagram, .chain-box, .callout, .std, .icon, .step .ico) { background: #fff !important; border-color: #0003 !important; border-radius: 0 !important; color: #000 !important; }
+body.pes-page #page .entry-content .pes-dc :is(.panel h4, .block h3, .card h3, .stat span, .step .lbl) { color: #000 !important; }
+body.pes-page #page .entry-content .pes-dc .arrow { display: none !important; }
+body.pes-page #page .entry-content .pes-dc .chain { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px !important; }
+body.pes-page #page .entry-content .pes-dc button.step { width: 100% !important; min-width: 0 !important; background: transparent !important; color: #000 !important; border: 1px solid #0003 !important; padding: 8px !important; }
+body.pes-page #page .entry-content .pes-dc button.step.active { background: #d4af37 !important; }
+body.pes-page #page .entry-content .pes-dc .step .lbl { font: 700 16px/1.4 "PES Barlow", Arial, sans-serif !important; width: 100%; white-space: normal !important; overflow-wrap: anywhere; text-transform: none !important; letter-spacing: normal !important; }
+body.pes-page #page .entry-content .pes-dc :is(.eyebrow,.gl,.hi) { color: #000 !important; }
+body.pes-page #page .entry-content .pes-dc :is(small,figcaption,.eyebrow) { font: 400 16px/1.5 "PES Barlow", Arial, sans-serif !important; color: #000 !important; }
+body.pes-page #page .entry-content .pes-dc h1 em { color: #000 !important; font-style: normal; }
+body.pes-page #page .entry-content .pes-dc :is(.stat,.eyebrow,.figure img) { border-radius: 0 !important; }
+body.pes-page #page .entry-content :is(.pes-dc__count,.pes-dc__tag,.pes-dc .stat span,.pes-mfr__tagline,.pes-rmu .sub,.pes-npi__id) { font: 400 16px/1.6 "PES Barlow", Arial, sans-serif !important; color: #000 !important; }
+body.pes-page #page .entry-content .pes-mfr__grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0 !important; border-top: 1px solid #0003; }
+body.pes-page #page .entry-content .pes-mfr__item { padding: 16px 20px !important; border: 0 !important; border-bottom: 1px solid #0003 !important; background: transparent !important; font-size: 18px !important; }
+body.pes-page #page .entry-content .pes-mfr__item:hover { background: #fff !important; }
+body.pes-page #page .entry-content .pes-mfr__toolbar { max-width: 640px; margin-block: 24px !important; }
+body.pes-page #page .entry-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]), select, textarea) { border: 1px solid #99958b !important; border-radius: 0 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; max-width: 100%; padding: 10px 12px !important; min-height: 44px; }
+body.pes-page #page .entry-content :is(input[type="checkbox"],input[type="radio"]) { accent-color: #000; }
+body.pes-page #page .entry-content :is(.pes-auth, .pes-auth-grid) { gap: 32px !important; }
+body.pes-page #page .entry-content :is(.pes-auth__card, .centered-login-form) { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; border: 1px solid #0003 !important; padding: 28px !important; }
+body.pes-page #page .entry-content .pes-card { min-width: 0 !important; width: auto !important; max-width: 100% !important; border-radius: 0 !important; box-shadow: none !important; padding: 24px !important; }
+body.pes-page #page .entry-content :is(.pes-auth__col,.pes-auth label) { color: #000 !important; }
+body.pes-page #page .entry-content .calculator-disclaimer-header { font: 400 18px/1.6 "PES Barlow", Arial, sans-serif !important; text-transform: none; background: #fff !important; color: #000 !important; border: 0 !important; border-left: 3px solid #d4af37 !important; border-radius: 0 !important; padding: 20px !important; }
+body.pes-page #page .entry-content .elementor-widget-spacer { display: none !important; }
+body.pes-page.page-id-1201 #page .elementor-element-16c1e89b { display: none !important; }
+body.pes-page #page .entry-content :is(.pes-notice, .login-warning, [data-local-preview-notice] > [role="status"]) { border-radius: 0 !important; background: #fff !important; border: 1px solid #0003 !important; border-left: 3px solid #d4af37 !important; color: #000 !important; font: 400 16px/1.6 "PES Barlow", Arial, sans-serif !important; }
+body.pes-page #page .entry-content table { border-collapse: collapse; color: #000 !important; background: #fff !important; }
+body.pes-page #page .entry-content :is(td,th) { border-color: #0003 !important; padding: 12px !important; font-size: 16px !important; }
+body.pes-page #page .entry-content th { background: #fff !important; color: #000 !important; }
+body.pes-page #page .entry-content .table-wrap { overflow-x: auto; }
+body.pes-page #page .entry-content #bus-table { display: block; width: 100%; overflow-x: auto; }
+body.pes-page #page .entry-content #bus-table :is(input,select) { min-width: 90px; }
+body.pes-page #page .entry-content :is(.calc-config-card, .calc-config-inner, .calc-config-group, .shape-selection) { border-radius: 0 !important; }
+body.pes-page #page .entry-content .wpforms-container { max-width: 900px; margin: 0 auto !important; }
+body.pes-page #page .entry-content .wpforms-field { padding-block: 12px !important; margin-block: 0 !important; }
+body.pes-page #page .entry-content .wpforms-container :is(input,textarea,select)::placeholder { color: #706c63 !important; opacity: 1; }
+body.pes-page #page .entry-content .wpforms-field-label { color: #000 !important; }
+body.pes-page #page .entry-content :is(.wpforms-field-sublabel,.elementor-field-label,.um-field-checkbox-option) { color: #000 !important; }
+body.pes-page #page .entry-content .wpforms-required-label { color: #a32323 !important; }
+body.pes-page[data-pes-route="password-reset"] #page .entry-content .um-form div { color: #000 !important; }
+body.pes-page #page .entry-content .wpforms-field-medium { max-width: 100% !important; }
+body.pes-page #page #content .entry-content .iti input[type="tel"] { padding-left: 64px !important; }
+body.pes-page #page .entry-content .iti button.iti__selected-country { background: transparent !important; color: #000 !important; border: 0 !important; padding: 8px !important; }
+body.pes-page #page .entry-content [hidden] { display: none !important; }
+body.pes-page #page .entry-content .hidden-template { display: none !important; }
+body.pes-page #page .entry-content .centered-login-wrapper { width: min(100%,560px); margin-inline: auto; text-align: left; }
+body.pes-page #page .entry-content .centered-login-form { width: 100%; max-width: none; text-align: left; }
+body.pes-page #page .entry-content .centered-login-form input:not([type="submit"]) { width: 100%; }
+body.pes-page #page .entry-content .centered-login-form .forgot-password-btn { display: inline-block; background: transparent !important; color: #000 !important; border: 0 !important; padding-inline: 0 !important; text-decoration: underline !important; text-decoration-color: #000 !important; text-underline-offset: 5px; font-size: 16px !important; }
+body.pes-page #page .entry-content .calc-config-card { padding: 24px !important; margin-block: 24px !important; }
+body.pes-page #page .entry-content .config-top-row { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 24px !important; margin: 0 !important; }
+body.pes-page #page .entry-content .plating-selection-wrapper { display: grid !important; gap: 8px !important; align-content: start; margin: 0 !important; }
+body.pes-page #page .entry-content .logistic-header { font: 700 18px/1.4 "PES Barlow", Arial, sans-serif !important; color: #000 !important; }
+body.pes-page #page .entry-content .unit-toggle-wrapper { display: flex !important; flex-wrap: wrap; gap: 16px; padding: 12px 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+body.pes-page #page .entry-content .unit-toggle-wrapper::before { display: none; }
+body.pes-page #page .entry-content .unit-toggle-wrapper label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; color: #000 !important; }
+body.pes-page #page .entry-content .corner-reference { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px !important; margin-top: 20px !important; padding: 20px 0 0 !important; background: transparent !important; border: 0 !important; border-top: 1px solid #0003 !important; border-radius: 0 !important; }
+body.pes-page #page .entry-content .corner-box { min-width: 0 !important; width: 100% !important; padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; }
+body.pes-page #page .entry-content .corner-shape { width: 100% !important; height: 24px !important; background: #0003 !important; border: 1px solid #99958b !important; margin-bottom: 10px !important; }
+body.pes-page #page .entry-content .corner-box:nth-child(1) .corner-shape { border-radius: 0; }
+body.pes-page #page .entry-content .corner-box:nth-child(2) .corner-shape { border-radius: 999px; }
+body.pes-page #page .entry-content .corner-box:nth-child(3) .corner-shape { border-radius: 6px; }
+body.pes-page #page .entry-content .corner-desc { font: 400 16px/1.4 "PES Barlow", Arial, sans-serif !important; margin: 0 !important; }
+body.pes-page #page .entry-content #bus-table { border-radius: 0 !important; }
+body.pes-page #page .entry-content .pes-table-hint { font-size: 16px !important; margin-block: 0 12px; }
+body.pes-page #page .entry-content .pes-dc .wrap.narrow { max-width: 900px !important; }
+body.pes-page #page .entry-content .pes-dc section.pes-collapsible { padding-block: 0 !important; background: transparent !important; }
+body.pes-page #page .entry-content .pes-article-detail { border-top: 1px solid #0003; }
+body.pes-page #page .entry-content .pes-article-detail > summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+body.pes-page #page .entry-content .pes-article-detail > summary::-webkit-details-marker { display: none; }
+body.pes-page #page .entry-content .pes-article-detail > summary::after { content: "+"; flex: 0 0 24px; font: 400 32px/1 "PES Barlow", Arial, sans-serif; color: #000; text-align: center; }
+body.pes-page #page .entry-content .pes-article-detail[open] > summary::after { content: "-"; }
+body.pes-page #page .entry-content .pes-article-detail > summary h2 { font-size: clamp(25px,2.4vw,34px) !important; margin: 0 !important; text-wrap: initial; }
+body.pes-page #page .entry-content .pes-article-detail > summary h2::after { display: none; }
+body.pes-page #page .entry-content .pes-article-detail > .wrap { padding-bottom: 32px !important; }
+body.pes-page #page .entry-content .pes-article-detail > .e-parent { min-height: 0 !important; margin: 0 !important; padding: 24px 0 !important; background: transparent !important; border: 0 !important; }
+body.pes-page #page .entry-content .pes-article-detail > .e-parent::before { background: transparent !important; }
+body.pes-page #page .entry-content .pes-dc .cta :is(h2,h2 span) { color: #000 !important; }
+body.pes-page #pes-page-main { display: block; scroll-margin-top: 20px; }
+body.pes-page > main { width: min(100% - 40px, 900px); margin: 48px auto; padding: 32px; border-radius: 0; background: transparent; }
+body.pes-page > main h1 { font: 400 48px/1.15 "PES Anton", Impact, sans-serif; text-transform: uppercase; }
+
+/* Reflow the original fixed-size line-card artwork into readable web sections. */
+body.pes-page #page .entry-content .pes-rmu-wrap { aspect-ratio: auto !important; overflow: visible !important; height: auto !important; }
+body.pes-page #page .entry-content .pes-rmu { width: 100% !important; height: auto !important; position: relative !important; transform: none !important; overflow: visible !important; background: transparent !important; font-family: "PES Barlow", Arial, sans-serif !important; }
+body.pes-page #page .entry-content .pes-rmu .hdr { height: auto !important; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+body.pes-page #page .entry-content .pes-rmu .hdr > :not(.hero):not(svg) { grid-column: 1; width: auto !important; margin: 0 !important; }
+body.pes-page #page .entry-content .pes-rmu .hero { position: relative !important; width: 100% !important; height: 440px !important; clip-path: none !important; grid-column: 2; grid-row: 1 / 6; }
+body.pes-page #page .entry-content .pes-rmu .hero::after { display: none; }
+body.pes-page #page .entry-content .pes-rmu .hdr > svg { display: none; }
+body.pes-page #page .entry-content .pes-rmu .logo { display: none; }
+body.pes-page #page .entry-content .pes-rmu h1 .g { font-size: inherit !important; }
+body.pes-page #page .entry-content .pes-rmu .tag { font-size: 20px !important; line-height: 1.4 !important; color: #000 !important; }
+body.pes-page #page .entry-content .pes-rmu .strip { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)); height: auto !important; margin-block: 32px !important; padding: 24px 0 !important; background: transparent !important; border-color: #0003 !important; gap: 24px; }
+body.pes-page #page .entry-content .pes-rmu .strip > div { text-align: left !important; padding: 0 !important; border: 0 !important; }
+body.pes-page #page .entry-content .pes-rmu .mid { height: auto !important; display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px; padding: 24px 0 !important; }
+body.pes-page #page .entry-content .pes-rmu :is(.left,.right,.hdr > *) { min-width: 0 !important; }
+body.pes-page #page .entry-content .pes-rmu :is(.left,.right) { width: 100% !important; padding: 0 !important; border: 0 !important; }
+body.pes-page #page .entry-content .pes-rmu .prod { width: 100% !important; height: 280px !important; background: white !important; border-radius: 0 !important; margin-top: 24px !important; }
+body.pes-page #page .entry-content .pes-rmu .prod::before { display: none; }
+body.pes-page #page .entry-content .pes-rmu .prod img { max-height: 240px; max-width: 100% !important; width: auto !important; filter: none !important; }
+body.pes-page #page .entry-content .pes-rmu :is(.strip,.grid) svg { display: none; }
+body.pes-page #page .entry-content .pes-rmu .grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 28px !important; }
+body.pes-page #page .entry-content .pes-rmu .grid > div { text-align: left !important; }
+body.pes-page #page .entry-content .pes-rmu .chain { height: auto !important; margin: 32px 0 !important; padding: 28px !important; background: #fff !important; border: 0 !important; border-radius: 0 !important; }
+body.pes-page #page .entry-content .pes-rmu .flow { gap: 12px; flex-wrap: wrap; }
+body.pes-page #page .entry-content .pes-rmu .st { flex: 1 1 100px; width: auto !important; }
+body.pes-page #page .entry-content .pes-rmu .st b { font: 700 16px/1.4 "PES Barlow", Arial, sans-serif !important; }
+body.pes-page #page .entry-content .pes-rmu .ar { display: none !important; }
+body.pes-page #page .entry-content .pes-rmu .ftr { position: relative !important; inset: auto !important; height: auto !important; padding: 28px !important; background: #d4af37 !important; border-radius: 0 !important; margin-top: 24px !important; }
+body.pes-page #page .entry-content .pes-rmu .ftr :is(p,span,a) { color: #000 !important; font-size: 18px !important; }
+body.pes-page #page .entry-content .pes-rmu .ftr .c { display: flex !important; flex-wrap: wrap; gap: 16px; width: 100% !important; min-width: 0; }
+body.pes-page #page .entry-content .pes-rmu .ftr span { white-space: normal !important; overflow-wrap: anywhere; min-width: 0; }
+body.pes-page #page .entry-content :is(.elementor-button-icon,.pes-pc__link svg) { display: none !important; }
+
+body.pes-reformatted-page #page { display: none !important; }
+body.pes-page .pes-reformatted { width: min(100% - 96px,1320px); max-width: none; margin: 0 auto; padding: 48px 0 64px; font: 400 18px/1.6 "PES Barlow", Arial, sans-serif; color: #000; }
+body.pes-page .pes-reformatted :is(h1,h2) { font-family: "PES Anton", Impact, sans-serif; font-weight: 400; line-height: 1.15; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; margin: 0 0 24px; }
+body.pes-page .pes-reformatted :is(h1,h2) { color: #000 !important; }
+body.pes-page .pes-reformatted h1 { font-size: clamp(36px,4.5vw,64px); }
+body.pes-page .pes-reformatted h2 { font-size: clamp(28px,3vw,42px); }
+body.pes-page .pes-reformatted p { color: #000; margin: 0 0 20px; }
+body.pes-page .pes-reformatted a { display: inline-block; min-height: 44px; padding-block: 8px; color: #000; font-weight: 700; text-decoration: underline; text-decoration-color: #d4af37; text-underline-offset: 6px; }
+body.pes-page .pes-reformatted :is(a,summary):focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+body.pes-page .pes-profile-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8%; padding-bottom: 48px; }
+body.pes-page .pes-profile-intro > div:last-child { padding: 32px; background: #fff; border-top: 3px solid #d4af37; }
+body.pes-page .pes-profile-section { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8%; border-top: 1px solid #0003; padding-block: 40px; }
+body.pes-page .pes-profile-section ul { padding-left: 22px; margin: 0 0 24px; color: #000; }
+body.pes-page .pes-profile-section li { margin-bottom: 12px; }
+body.pes-page .pes-profile-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 32px; }
+body.pes-page .pes-profile-links { display: flex; flex-wrap: wrap; gap: 24px; }
+body.pes-page .pes-original-profile { border-top: 1px solid #0003; padding-top: 24px; }
+body.pes-page .pes-original-profile summary { cursor: pointer; min-height: 44px; font-weight: 700; }
+body.pes-page .pes-original-gallery { display: grid; gap: 24px; padding-top: 24px; }
+body.pes-page .pes-original-gallery img { width: 100%; height: auto; display: block; background: #000; }
+body.pes-page .pes-location-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; margin-top: 40px; }
+body.pes-page .pes-location-copy { display: flex; flex-direction: column; align-items: start; padding-block: 24px; border-top: 3px solid #d4af37; min-width: 0; }
+body.pes-page .pes-location-copy address { font-style: normal; color: #000; margin-bottom: 20px; }
+body.pes-page .pes-location-copy a { overflow-wrap: anywhere; }
+body.pes-page .pes-location-detail { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8%; align-items: center; margin-block: 32px; }
+body.pes-page .pes-location-detail img { width: 100%; max-width: 512px; height: auto; display: block; }
+body.pes-page .pes-location-detail .pes-location-copy :is(h2,a:last-child) { display: none; }
+body.pes-page #page .entry-content :is(.pes-pc,.pes-pc__inner,.pc,.pc .wrap) { background: transparent !important; color: #000 !important; font-family: "PES Barlow", Arial, sans-serif !important; width: 100% !important; padding-inline: 0 !important; }
+body.pes-page #page .entry-content .pes-pc__card { border-radius: 0 !important; border-color: #0003 !important; box-shadow: none !important; }
+body.pes-page #page .entry-content .pes-pc__head { flex-wrap: wrap; gap: 16px; }
+body.pes-page #page .entry-content .pes-pc__head h2 { margin: 0 !important; }
+body.pes-page #page .entry-content .pes-pc__media { border-radius: 0 !important; background: #fff !important; height: 220px !important; padding: 14px; }
+body.pes-page #page .entry-content .pes-pc__media img { min-width: 0 !important; width: 100% !important; height: 100% !important; object-fit: contain !important; }
+body.pes-page #page .entry-content .pes-pc__media--photo { padding: 0; }
+body.pes-page #page .entry-content .pes-pc__media--photo img { object-fit: cover !important; }
+body.pes-page #page .entry-content button.pes-pc__btn { width: auto !important; height: auto !important; background: transparent !important; color: #000 !important; border: 1px solid #99958b !important; font-size: 16px !important; padding: 10px 12px !important; }
+body.pes-page #page .entry-content button.pes-pc__btn:hover { background: #fff !important; }
+body.pes-page #page .entry-content :is(.pes-pc__tag,.pes-pc__link) { font: 400 16px/1.5 "PES Barlow", Arial, sans-serif !important; color: #000 !important; }
+
+/* Original Elementor pages share typography, not their old poster-like layouts. */
+body.pes-page[data-pes-route="contact"] #page .entry-content > .elementor { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 24px 8%; align-items: start; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-738bbac { grid-column: 1 / -1; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-738bbac h2 { font: 700 20px/1.4 "PES Barlow", Arial, sans-serif !important; text-transform: none; margin-bottom: 12px !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-7548648 { grid-column: 1; grid-row: 2; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-129b744 { grid-column: 2; grid-row: 2; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-85a7e5b { grid-column: 1 / -1; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-748020d { grid-template-columns: 1fr !important; gap: 24px !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-748020d > .e-con { padding: 20px 0 0 !important; border: 0 !important; border-top: 1px solid #0003 !important; background: transparent !important; gap: 12px !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-748020d p { margin: 0 !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-748020d h3 { margin-bottom: 8px !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-129b744 > .e-con-inner { background: white; padding: 32px !important; border-top: 3px solid #d4af37; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-129b744 .e-con { padding: 0 !important; border: 0 !important; background: transparent !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-0f56a11 :is(h1,h2) { font-size: 30px !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-87c2bf8 { gap: 24px !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-87c2bf8 > .e-con { min-height: 0 !important; background: transparent !important; border: 0 !important; padding: 0 !important; gap: 12px !important; justify-content: start; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-a573f9c { --pes-photo: url("/wp-content/uploads/2026/10/image.png"); }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-2f034e5 { --pes-photo: url("/wp-content/uploads/2026/10/Beige-Brown-Simple-Minimalist-My-Birthday-Vlog-Youtube-Thubnail-2-2048x1152-1-e1793277537630.png"); }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-babd719 { --pes-photo: url("/wp-content/uploads/2026/10/image-2.png"); }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-87c2bf8 > .e-con::before { content: ""; display: block; position: static; width: 100%; height: 220px; background: #fff var(--pes-photo) center / cover no-repeat !important; opacity: 1 !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-87c2bf8 > .elementor-element-babd719::before { background-size: contain !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-87c2bf8 h3 { font-size: 24px !important; margin: 0 !important; }
+body.pes-page[data-pes-route="contact"] #page .elementor-element-87c2bf8 p { margin: 0 !important; background: transparent !important; }
+body.pes-page[data-pes-route="contact"] #page .entry-content .elementor-widget-text-editor :is(.card,.media-tile) { background: transparent !important; border: 0 !important; padding: 0 !important; }
+
+body.pes-page[data-pes-route="careers"] #page .entry-content > .elementor { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); grid-template-rows: auto 1fr; gap: 0 8%; align-items: start; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-aa561ee { grid-column: 1; text-align: left !important; }
+body.pes-page[data-pes-route="careers"] #page :is(.elementor-element-aa561ee,.elementor-element-eeb94b3) .elementor-widget { text-align: left !important; }
+body.pes-page[data-pes-route="careers"] #page .eael-dual-header { text-align: left; }
+body.pes-page[data-pes-route="careers"] #page .eael-dual-header h2 { font-size: clamp(40px,4vw,60px) !important; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-eeb94b3 { grid-column: 1; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-eeb94b3 > .e-con-inner { grid-template-columns: 1fr !important; gap: 0 !important; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-eeb94b3 > .e-con-inner > .e-con { padding: 24px 0 !important; border: 0 !important; border-top: 1px solid #0003 !important; background: transparent !important; text-align: left !important; gap: 8px !important; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-eeb94b3 .elementor-widget-icon { display: none; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-eeb94b3 h3 { margin: 0 !important; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-eeb94b3 p { margin: 0 !important; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-de5ee0d { grid-column: 2; grid-row: 1 / 3; }
+body.pes-page[data-pes-route="careers"] #page .elementor-element-de5ee0d > .e-con-inner { padding: 28px !important; background: white; border-top: 3px solid #d4af37; }
+body.pes-page[data-pes-route="hiring"] #page .elementor-element-91fc3dc img { width: min(100%,640px); display: block; margin-inline: auto; }
+body.pes-page[data-pes-route="hiring"] #page .elementor-element-337c9af2 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; width: 100%; }
+body.pes-page[data-pes-route="hiring"] #page .elementor-element-337c9af2 > .e-con { width: 100%; gap: 20px; }
+body.pes-page[data-pes-route="hiring"] #page .elementor-widget-image img { width: 100%; height: 220px; object-fit: cover; }
+body.pes-page[data-pes-route="f"] #page .elementor-element-6917cc6 img { width: 100%; height: 160px; object-fit: cover; object-position: center; }
+
+@media (min-width: 681px) and (max-width: 1000px) {
+  body.pes-page[data-pes-route="contact"] #page .entry-content > .elementor,
+  body.pes-page[data-pes-route="careers"] #page .entry-content > .elementor { gap: 0 32px; }
+  body.pes-page[data-pes-route="contact"] #page .elementor-element-129b744 > .e-con-inner,
+  body.pes-page[data-pes-route="careers"] #page .elementor-element-de5ee0d > .e-con-inner { padding: 20px !important; }
+  body.pes-page #page .entry-content .pes-rmu .strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.pes-page #page .entry-content .pes-rmu .grid { grid-template-columns: 1fr !important; }
+}
+@keyframes pes-page-enter {
+  from { opacity: .35; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1200px) {
+  #pes-site-header .pes-primary-nav { display: none; }
+  #pes-site-header .pes-menu { display: block; }
+  #pes-site-header .pes-search { margin-left: auto; }
+  #pes-site-header .pes-search > summary { border: 0; padding-left: 0; }
+}
+@media (max-width: 900px) {
+  body.pes-page #page .entry-content .pes-dc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body.pes-page #page .entry-content .pes-mfr__grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 680px) {
+  #pes-site-header { height: 70px; }
+  #pes-site-header .pes-header-inner { width: calc(100% - 40px); gap: 12px; }
+  #pes-site-header .pes-nav-brand { flex-basis: 140px; }
+  #pes-site-header .pes-nav-brand img { width: 116px; }
+  #pes-site-header .pes-nav-brand span { font-size: 10px; white-space: nowrap; }
+  #pes-site-header :is(.pes-search-panel, .pes-menu nav) { right: 20px; width: calc(100vw - 40px); padding: 20px; }
+  body.pes-page #content > .ast-container { width: calc(100% - 40px) !important; }
+  body.pes-page #primary { padding-block: 28px 48px !important; }
+  body.pes-page #page .entry-content .e-con-inner { flex-wrap: wrap; }
+  body.pes-page #page .entry-content .e-grid { grid-template-columns: 1fr !important; }
+  body.pes-page #page .entry-content :is(.pes-bb__hero, .pes-bb__grid2, .pes-bb__fab, .pes-dc .cards, .pes-dc .blocks, .pes-dc .segs, .pes-auth) { grid-template-columns: 1fr !important; }
+  body.pes-page #page .entry-content .pes-dc__grid { grid-template-columns: 1fr !important; }
+  body.pes-page #page .entry-content .pes-dc__card { display: grid; grid-template-columns: 88px minmax(0,1fr); padding: 20px 0 !important; border: 0 !important; border-top: 1px solid #0003 !important; background: transparent !important; align-items: start; gap: 20px; }
+  body.pes-page #page .entry-content .pes-dc__media { height: 116px !important; padding: 8px; }
+  body.pes-page #page .entry-content .pes-dc__body { padding: 0 !important; }
+  body.pes-page #page .entry-content .pes-dc__body h3 { font-size: 25px !important; }
+  body.pes-page #page .entry-content .pes-mfr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body.pes-page #page .entry-content .pes-mfr__item { padding: 14px 10px !important; overflow-wrap: anywhere; }
+  body.pes-page #page .entry-content :is(.pes-bb__cta, .pes-dc__cta, .pes-dc .cta) { padding: 24px !important; }
+  body.pes-page #page .entry-content .pes-dc .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body.pes-page #page .entry-content .pes-dc .chain { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.pes-page #page .entry-content .pes-dc .step { min-width: 80px; }
+  body.pes-page #page .entry-content .pes-rmu :is(.hdr,.mid) { grid-template-columns: 1fr !important; gap: 24px; }
+  body.pes-page #page .entry-content .pes-rmu .hero { grid-column: 1; grid-row: auto; height: 250px !important; }
+  body.pes-page #page .entry-content .pes-rmu .strip { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.pes-page #page .entry-content :is(.pes-dc .table-wrap, #bus-table) { max-width: calc(100vw - 40px); }
+  body.pes-page .pes-reformatted { width: calc(100% - 40px); padding-block: 32px 48px; }
+  body.pes-page :is(.pes-profile-intro,.pes-profile-section,.pes-location-grid,.pes-location-detail) { grid-template-columns: 1fr; gap: 24px; }
+  body.pes-page .pes-profile-list { grid-template-columns: 1fr; }
+  body.pes-page[data-pes-route="contact"] #page .entry-content > .elementor,
+  body.pes-page[data-pes-route="careers"] #page .entry-content > .elementor { display: flex; flex-direction: column; gap: 0; }
+  body.pes-page[data-pes-route="contact"] #page .elementor-element-129b744 { order: 2; }
+  body.pes-page[data-pes-route="contact"] #page .elementor-element-85a7e5b { order: 3; }
+  body.pes-page[data-pes-route="contact"] #page .elementor-element-129b744 > .e-con-inner,
+  body.pes-page[data-pes-route="careers"] #page .elementor-element-de5ee0d > .e-con-inner { padding: 20px !important; }
+  body.pes-page[data-pes-route="hiring"] #page .elementor-element-337c9af2 { grid-template-columns: 1fr; gap: 32px; }
+  body.pes-page[data-pes-route="hiring"] #page .elementor-element-337c9af2 > .e-con { max-width: 100%; }
+  body.pes-page #page .entry-content .calc-config-card { padding: 18px !important; }
+  body.pes-page #page .entry-content .corner-reference { gap: 12px !important; }
+  body.pes-page #page .entry-content .wpforms-field-name .wpforms-field-row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  body.pes-page #page .entry-content .wpforms-field-name .wpforms-field-row-block { width: 100%; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pes-site-header *, body.pes-page #primary, body.pes-page .pes-reformatted, body.pes-page #page .entry-content * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

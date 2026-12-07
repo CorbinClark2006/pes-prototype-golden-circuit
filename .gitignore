@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+test-results/
+playwright-report/
+_site/
+employee_bios/
+.env
+.env.*
+*.pem
+*.key
+*.xlsx
+*.csv
+*.log

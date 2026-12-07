@@ -1,0 +1,141 @@
+{
+  "_readme": "Attribution and licensing data for openly-licensed stock photography used illustratively on the Power Electric Supply site. None of these photos depict actual PES facilities, employees, equipment, or locations — they are generic industry imagery sourced from Wikimedia Commons under verified CC0 / CC BY-SA licenses. Keep this file in sync with any new images added to site/assets/.",
+  "images": [
+    {
+      "id": "datacenter-server-aisle-cern",
+      "intended_subject": "Data center server aisle / interior — illustrative use for data-center infrastructure page(s)",
+      "title": "Data storage Centre, CERN",
+      "description": "View into a data storage centre at CERN, showing server racks and aisle.",
+      "author": "Mramoeba",
+      "author_profile": "https://commons.wikimedia.org/wiki/User:Mramoeba",
+      "source_file_page": "https://commons.wikimedia.org/wiki/File:Data_storage_Centre,_CERN.jpg",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Data_storage_Centre%2C_CERN.jpg",
+      "native_dimensions": "4032x3024",
+      "date_captured": "2024-12-06",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attribution_required": false,
+      "suggested_credit_line": "Photo: Mramoeba / Wikimedia Commons (CC0 1.0)",
+      "modifications": "Rotated to correct EXIF orientation; resized (no upscaling, aspect ratio preserved) and re-encoded as WebP at two widths. No cropping, color, or content edits.",
+      "local_files": [
+        { "path": "site/assets/datacenter-server-aisle-cern-1600w.webp", "dimensions": "1600x1200", "format": "WebP" },
+        { "path": "site/assets/datacenter-server-aisle-cern-800w.webp", "dimensions": "800x600", "format": "WebP" }
+      ],
+      "local_original_kept_for_provenance": "site/assets/_src/datacenter-cern-original.jpg",
+      "caveat": "Illustrative stock imagery only — not a photo of a PES data center or facility."
+    },
+    {
+      "id": "substation-switchgear-750kv",
+      "intended_subject": "Electrical substation / high-voltage switchgear infrastructure — illustrative use for utility/infrastructure-facing pages",
+      "title": "High voltage switchgear",
+      "description": "750 kV open-air high-voltage switchgear (ОРУ) at a transmission substation.",
+      "author": "Dmitry Novoklimov (Wikimedia username: Novoklimov)",
+      "author_profile": "https://commons.wikimedia.org/wiki/User:Novoklimov",
+      "source_file_page": "https://commons.wikimedia.org/wiki/File:High_voltage_switchgear.jpg",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/High_voltage_switchgear.jpg",
+      "native_dimensions": "3648x2736",
+      "date_captured": "2009-04-20",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attribution_required": false,
+      "suggested_credit_line": "Photo: Dmitry Novoklimov / Wikimedia Commons (CC0 1.0)",
+      "modifications": "Rotated to correct EXIF orientation; resized (no upscaling, aspect ratio preserved) and re-encoded as WebP at two widths. No cropping, color, or content edits.",
+      "local_files": [
+        { "path": "site/assets/substation-switchgear-750kv-1600w.webp", "dimensions": "1600x1200", "format": "WebP" },
+        { "path": "site/assets/substation-switchgear-750kv-800w.webp", "dimensions": "800x600", "format": "WebP" }
+      ],
+      "local_original_kept_for_provenance": "site/assets/_src/substation-switchgear-original.jpg",
+      "caveat": "Illustrative stock imagery only — depicts a Russian transmission substation, not a PES or PES-customer facility."
+    },
+    {
+      "id": "copper-wire-rod-manufacturing",
+      "intended_subject": "Industrial copper processing / wire rod manufacturing — illustrative use for copper products / manufacturing-related pages",
+      "title": "Copper wire rod produced by LS Cable & System",
+      "description": "Copper wire rod product at the LS Cable & System copper wire rod factory in Gumi, South Korea.",
+      "author": "Lsgeeks",
+      "author_profile": "https://commons.wikimedia.org/w/index.php?title=User:Lsgeeks&action=edit&redlink=1",
+      "source_file_page": "https://commons.wikimedia.org/wiki/File:Copper_wire_rod_produced_by_LS_Cable_%26_System.jpg",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Copper_wire_rod_produced_by_LS_Cable_%26_System.jpg",
+      "native_dimensions": "3264x2448",
+      "date_captured": "2012-11-05",
+      "license": "CC BY-SA 3.0 (Attribution-ShareAlike)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution_required": true,
+      "suggested_credit_line": "Photo: Lsgeeks / Wikimedia Commons (CC BY-SA 3.0)",
+      "modifications": "Rotated to correct EXIF orientation; resized (no upscaling, aspect ratio preserved) and re-encoded as WebP at two widths. No cropping, color, or content edits.",
+      "local_files": [
+        { "path": "site/assets/copper-wire-rod-manufacturing-1600w.webp", "dimensions": "1600x1200", "format": "WebP" },
+        { "path": "site/assets/copper-wire-rod-manufacturing-800w.webp", "dimensions": "800x600", "format": "WebP" }
+      ],
+      "local_original_kept_for_provenance": "site/assets/_src/copper-wire-rod-original.jpg",
+      "caveat": "Illustrative stock imagery only — depicts an LS Cable & System facility in Gumi, South Korea, not a PES facility or product. Attribution required if reused/redistributed per CC BY-SA 3.0; keep this credit visible or linked wherever the image is published."
+    },
+    {
+      "id": "copper-busbar-control-panel",
+      "intended_subject": "Industrial precision electrical manufacturing / copper busbar hardware — illustrative use for copper bus bar product page",
+      "title": "2500A copper busbars in motor control panel",
+      "description": "Close-up of 2500A rated copper busbars installed inside an industrial motor control panel.",
+      "author": "ToT89",
+      "author_profile": "https://commons.wikimedia.org/w/index.php?title=User:ToT89&action=edit&redlink=1",
+      "source_file_page": "https://commons.wikimedia.org/wiki/File:2500A_copper_busbars_in_motor_control_panel.jpg",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/2500A_copper_busbars_in_motor_control_panel.jpg",
+      "native_dimensions": "2236x3976",
+      "date_captured": "2019-03-29",
+      "license": "CC BY-SA 4.0 (Attribution-ShareAlike)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution_required": true,
+      "suggested_credit_line": "Photo: ToT89 / Wikimedia Commons (CC BY-SA 4.0)",
+      "modifications": "Rotated to correct EXIF orientation; resized (no upscaling, aspect ratio preserved, portrait orientation kept) and re-encoded as WebP at two widths. No cropping, color, or content edits.",
+      "local_files": [
+        { "path": "site/assets/copper-busbar-control-panel-1600w.webp", "dimensions": "1600x2845", "format": "WebP" },
+        { "path": "site/assets/copper-busbar-control-panel-800w.webp", "dimensions": "800x1423", "format": "WebP" }
+      ],
+      "local_original_kept_for_provenance": "site/assets/_src/copper-busbar-panel-original.jpg",
+      "caveat": "Illustrative stock imagery only — not a PES-installed panel or product. Attribution required if reused/redistributed per CC BY-SA 4.0; keep this credit visible or linked wherever the image is published."
+    },
+    {
+      "id": "datacenter-aisle-frontier-ornl",
+      "intended_subject": "Primary/hero data-center server aisle — sharp, symmetrical cold-aisle corridor shot; recommended replacement for the hero-use-case previously filled by datacenter-server-aisle-cern (that entry and its files are left in place/unmodified; this is an additive, higher-quality alternative for hero placements).",
+      "title": "Frontier Supercomputer (1)",
+      "description": "Symmetrical view down the server-rack aisle of the Frontier exascale supercomputer (HPE Cray EX) at the Oak Ridge Leadership Computing Facility, Oak Ridge National Laboratory. Shot on a Sony ILCE-7RM4 and processed in Adobe Lightroom Classic by the OLCF communications/photography team — genuinely sharp, professional, centered vanishing-point composition with cabinets symmetric left/right.",
+      "author": "OLCF at ORNL (Oak Ridge Leadership Computing Facility / Oak Ridge National Laboratory)",
+      "author_profile": "https://www.flickr.com/photos/olcf/",
+      "source_file_page": "https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(1).jpg",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Frontier_Supercomputer_%281%29.jpg",
+      "original_flickr_url": "https://www.flickr.com/photos/olcf/52117839159/",
+      "native_dimensions": "3000x1992",
+      "date_captured": "2022-06-01",
+      "license": "CC BY 2.0 (Attribution)",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "attribution_required": true,
+      "license_verification_note": "Uploaded to Flickr by the official OLCF account, imported to Wikimedia Commons, and independently confirmed by FlickreviewR 2 bot review (per Commons file history) as genuinely licensed CC BY 2.0 on Flickr at the time of import — not just asserted by the uploader.",
+      "suggested_credit_line": "Photo: OLCF at ORNL / Oak Ridge National Laboratory (CC BY 2.0)",
+      "modifications": "Rotated to correct EXIF orientation; resized (no upscaling, aspect ratio preserved) and re-encoded as WebP at two widths. No cropping, color, or content edits.",
+      "local_files": [
+        { "path": "site/assets/datacenter-aisle-frontier-ornl-1600w.webp", "dimensions": "1600x1062", "format": "WebP" },
+        { "path": "site/assets/datacenter-aisle-frontier-ornl-800w.webp", "dimensions": "800x531", "format": "WebP" }
+      ],
+      "local_original_kept_for_provenance": "site/assets/_src/frontier-ornl-aisle-original.jpg",
+      "caveat": "Illustrative stock imagery only — this is the real Frontier supercomputer at Oak Ridge National Laboratory, not a PES data center, and the visible Oak Ridge/DOE/HPE/AMD/Frontier branding on the end-of-row panels belongs to those organizations. Do not caption or imply this is a PES-operated facility; if used, caption factually (e.g., 'Illustrative: a modern data center server aisle') and keep the required CC BY 2.0 credit line attached."
+    },
+    {
+      "id": "datacenter-unbranded-racks",
+      "title": "GIP Servers (unbranded cabinet-side crop)",
+      "author": "Acirmandello",
+      "source_file_page": "https://commons.wikimedia.org/wiki/File:GIP_Servers.jpg",
+      "original_file_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/GIP_Servers.jpg",
+      "native_dimensions": "6000x4000",
+      "license": "CC BY-SA 4.0 (Attribution-ShareAlike)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution_required": true,
+      "suggested_credit_line": "Photo: Acirmandello / Wikimedia Commons (CC BY-SA 4.0), cropped",
+      "modifications": "Cropped to the cabinet sides at source rectangle x=3800, y=400, width=2200, height=3300 to exclude visible equipment logos. Resized without upscaling to 1600x2400 and 800x1200 and encoded as WebP. No retouching or color edits. Derivatives distributed under CC BY-SA 4.0.",
+      "local_files": [
+        { "path": "site/assets/datacenter-unbranded-racks-1600w.webp", "dimensions": "1600x2400", "format": "WebP" },
+        { "path": "site/assets/datacenter-unbranded-racks-800w.webp", "dimensions": "800x1200", "format": "WebP" }
+      ],
+      "local_original_kept_for_provenance": "site/assets/_src/datacenter-gip-servers-original.jpg",
+      "caveat": "Illustrative industry photograph, not a PES facility. The crop excludes visible company logos; credit and share-alike terms still apply."
+    }
+  ]
+}

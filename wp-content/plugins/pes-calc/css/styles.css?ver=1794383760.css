@@ -1,0 +1,469 @@
+/* =============================================================
+   PES Copper Calculator — all styling for this plugin
+   1. Calculator page          [spf_price_calculator]
+   2. Saved-quotes page        [view_user_quotes_frontend]
+   pes-calc.php has no inline styles for the website. The quote PDFs
+   keep their own <style> block inside pes-calc.php, because Dompdf
+   cannot load this file.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ---- Colours (scoped to this plugin's two pages) --------------- */
+#pes-calculator-container,
+.pes-quote-view-container,
+.pes-quotes-message{
+  --pes-bg:#ffffff;
+  --pes-surface:#f6f8fa;
+  --pes-surface-2:#eef2f6;
+  --pes-ink:#0f2438;
+  --pes-ink-soft:#51657a;
+  --pes-ink-table:#475569;
+  --pes-line:#e2e8f0;
+  --pes-line-strong:#cbd6e0;
+  --pes-primary:#0b6aa0;
+  --pes-cream:#fdf8ec;
+  --pes-cream-line:#efe6c8;
+  --pes-cream-ink:#4b4636;
+  --pes-radius:12px;
+  --pes-radius-sm:8px;
+}
+
+/* =============================================================
+   1. CALCULATOR PAGE — [spf_price_calculator]
+   ============================================================= */
+
+/* ---- Container -------------------------------------------------- */
+#pes-calculator-container{
+  position:relative;
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:transparent;
+  color:var(--pes-ink);
+  padding:0;
+  width:100%;
+  max-width:1200px;
+  box-sizing:border-box;
+  margin:20px auto;
+}
+#pes-calculator-container *{box-sizing:border-box;}
+
+/* ---- Page title ------------------------------------------------ */
+#pes-calculator-container .calc-page-title{
+  font-size:2.25rem !important;
+  font-weight:800;
+  line-height:1.15;
+  color:var(--pes-ink);
+  margin:0 0 20px;
+  letter-spacing:-.01em;
+}
+
+/* ---- Disclaimer (flat cream banner, no accent bar) ------------- */
+#pes-calculator-container .calculator-disclaimer-header{
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+  color:#374151;
+  background:var(--pes-cream);
+  border:1px solid var(--pes-cream-line);
+  font-size:14px;
+  font-weight:500;
+  line-height:1.5;
+  padding:14px 18px;
+  border-radius:var(--pes-radius-sm);
+  margin:0 0 24px;
+  text-align:left;
+}
+
+/* ---- Login notice ---------------------------------------------- */
+#pes-calculator-container .login-warning{
+  background:#fff7ed;
+  border:1px solid #fed7aa;
+  color:#9a3412;
+  padding:12px 16px;
+  border-radius:var(--pes-radius-sm);
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+#pes-calculator-container .login-warning a{color:var(--pes-primary);font-weight:700;}
+
+/* ---- Keep the "+ Add Row" template row hidden (critical) -------- */
+#pes-calculator-container .hidden-template{display:none;}
+
+/* ---- Config card: plating + units on top, shape cards below ---- */
+#pes-calculator-container .calc-config-card{
+  border:1px solid var(--pes-line);
+  border-radius:var(--pes-radius);
+  padding:24px;
+  margin-bottom:24px;
+  background:var(--pes-bg);
+}
+#pes-calculator-container .calc-config-card .corner-reference{margin-bottom:0;}
+#pes-calculator-container .config-top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+#pes-calculator-container .calc-config-card:hover{
+  background:var(--pes-surface);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+}
+#pes-calculator-container .config-top-row .plating-selection-wrapper,
+#pes-calculator-container .config-top-row .unit-toggle-wrapper{margin-bottom:0;}
+
+/* ---- Plating selection (label stacked above the dropdown) ------ */
+#pes-calculator-container .plating-selection-wrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  margin-bottom:22px;
+}
+#pes-calculator-container .plating-selection-wrapper .logistic-header{
+  color:var(--pes-ink);
+  font-size:.95rem !important;
+  font-weight:600;
+  text-transform:none;
+  letter-spacing:0;
+  border-bottom:none;
+  text-decoration:none;
+}
+#pes-calculator-container .custom-plating-btn{
+  background:var(--pes-bg);
+  color:var(--pes-ink);
+  border:1px solid var(--pes-line-strong);
+  padding:9px 14px;
+  min-width:180px;
+  font-weight:600;
+  border-radius:var(--pes-radius-sm);
+  font-family:inherit;
+  cursor:pointer;
+}
+#pes-calculator-container .custom-plating-btn:focus{
+  outline:2px solid var(--pes-primary);
+  outline-offset:1px;
+}
+
+/* ---- Units (boxed, with a fieldset-style caption) -------------- */
+#pes-calculator-container .unit-toggle-wrapper{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:24px;
+  border:1px solid var(--pes-line-strong);
+  border-radius:var(--pes-radius-sm);
+  padding:16px 20px 12px;
+  margin-bottom:22px;
+  color:var(--pes-ink);
+}
+#pes-calculator-container .unit-toggle-wrapper::before{
+  content:"Units";
+  position:absolute;
+  top:-8px;
+  left:14px;
+  background:var(--pes-bg);
+  padding:0 6px;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--pes-ink-soft);
+}
+#pes-calculator-container .unit-toggle-wrapper label{
+  cursor:pointer;
+  font-weight:600;
+  font-size:.95rem;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+}
+#pes-calculator-container .unit-toggle-wrapper input[type=radio]{accent-color:var(--pes-primary);}
+
+/* ---- Shape reference cards (real diagrams, left-aligned caption) */
+#pes-calculator-container .corner-reference{
+  display:flex;
+  justify-content:flex-start;
+  align-items:stretch;
+  background:var(--pes-surface);
+  border:1px solid var(--pes-line);
+  padding:22px;
+  border-radius:var(--pes-radius-sm);
+  margin-bottom:22px;
+  gap:16px;
+  flex-wrap:wrap;
+}
+#pes-calculator-container .corner-box{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  text-align:left;
+  flex:1 1 210px;
+  min-width:200px;
+  background:var(--pes-bg);
+  border:1px solid var(--pes-line);
+  border-radius:var(--pes-radius-sm);
+  padding:16px;
+}
+/* Shape picture: a grey bar whose corner radius shows the shape */
+#pes-calculator-container .corner-shape{
+  height:42px;
+  width:100%;
+  background:#eef2f6;
+  border:1px solid var(--pes-line);
+  margin-bottom:14px;
+  box-sizing:border-box;
+}
+
+/* different radius per shape (order: S.C. → F.R.E. → R.C.) */
+#pes-calculator-container .corner-box:nth-child(1) .corner-shape{ border-radius:0px; }    /* Square Corner */
+#pes-calculator-container .corner-box:nth-child(2) .corner-shape{ border-radius:999px; }  /* Full Rounded Edge */
+#pes-calculator-container .corner-box:nth-child(3) .corner-shape{ border-radius:12px; }   /* Rounded Corner */
+
+/* Caption below the shape picture */
+#pes-calculator-container .corner-desc{
+  color:var(--pes-ink-soft);
+  font-weight:700;
+  font-size:.9rem;
+  text-align:left;
+  margin:0;
+}
+
+/* ---- Main table ------------------------------------------------ */
+#pes-calculator-container .form-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  border:1px solid var(--pes-line-strong);
+  border-radius:10px;
+  overflow:hidden;
+}
+#pes-calculator-container .form-table th{
+  background:#f8fafc;
+  color:var(--pes-ink-table);
+  padding:12px 10px;
+  text-transform:uppercase;
+  font-size:.72rem;
+  letter-spacing:.03em;
+  font-weight:700;
+  border-bottom:1px solid var(--pes-line-strong);
+  border-right:1px solid var(--pes-line);
+}
+#pes-calculator-container .form-table th:last-child{border-right:none;}
+#pes-calculator-container .form-table td{
+  padding:10px;
+  border-bottom:1px solid var(--pes-line);
+  border-right:1px solid var(--pes-line);
+  text-align:center;
+  font-size:.9rem;
+  color:var(--pes-ink);
+}
+#pes-calculator-container .form-table td:last-child{border-right:none;}
+#pes-calculator-container .form-table tbody tr:hover{background:var(--pes-surface);}
+
+#pes-calculator-container .form-table select,
+#pes-calculator-container .form-table input{
+  background:var(--pes-bg);
+  color:var(--pes-ink);
+  border:1px solid var(--pes-line-strong);
+  padding:8px;
+  border-radius:6px;
+  font-family:inherit;
+  font-size:.9rem;
+}
+#pes-calculator-container .form-table select:focus,
+#pes-calculator-container .form-table input:focus{
+  outline:2px solid var(--pes-primary);
+  outline-offset:1px;
+  border-color:var(--pes-primary);
+}
+#pes-calculator-container .form-table input.qty{width:72px;}
+
+#pes-calculator-container .weight-lb,
+#pes-calculator-container .total-weight{font-weight:600;}
+/* Stock count: the page script adds in-stock / out-of-stock */
+#pes-calculator-container .row-availability{font-weight:700;}
+#pes-calculator-container .row-availability.in-stock{color:#c5a059;}
+#pes-calculator-container .row-availability.out-of-stock{color:#ff4d4d;}
+
+/* ---- Footer totals row ("Total" label aligned right) ------------ */
+#pes-calculator-container .table-total-row td{
+  background:#f8fafc;
+  color:var(--pes-ink-table);
+  border-top:2px solid var(--pes-line-strong);
+  font-weight:800;
+}
+#pes-calculator-container .table-total-row td:first-child{ text-align:right; }
+
+/* ---- Buttons (neutral outline, matching the reference) --------- */
+#pes-calculator-container .button-container{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  margin-top:26px;
+  gap:16px;
+  flex-wrap:wrap;
+}
+#pes-calculator-container .add-row-btn,
+#pes-calculator-container .main-calc-btn{
+  background:var(--pes-bg);
+  color:var(--pes-ink);
+  border:1px solid var(--pes-line-strong);
+  padding:11px 22px;
+  cursor:pointer;
+  font-weight:700;
+  font-family:inherit;
+  border-radius:var(--pes-radius-sm);
+  text-transform:none;
+  letter-spacing:0;
+  transition:background .15s ease, border-color .15s ease;
+}
+#pes-calculator-container .main-calc-btn{font-weight:800;padding:12px 32px;}
+#pes-calculator-container .add-row-btn:hover,
+#pes-calculator-container .main-calc-btn:hover{
+  background:var(--pes-surface);
+  border-color:var(--pes-ink-soft);
+}
+/* "Download Price" switched off (order under the minimum): greyed out, no hover, can't click */
+#pes-calculator-container .main-calc-btn:disabled,
+#pes-calculator-container .main-calc-btn:disabled:hover{
+  background:var(--pes-surface-2);
+  color:#94a3b8;
+  border-color:var(--pes-line);
+  cursor:not-allowed;
+  opacity:.7;
+}
+
+#pes-calculator-container .remove-row-btn{
+  background:var(--pes-bg);
+  color:var(--pes-ink-soft);
+  border:1px solid var(--pes-line-strong);
+  padding:6px 14px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.78rem;
+  font-family:inherit;
+  text-transform:none;
+}
+#pes-calculator-container .remove-row-btn:hover{
+  background:var(--pes-surface);
+  color:var(--pes-ink);
+}
+
+/* ---- Phones: the wide table scrolls instead of overflowing ------ */
+@media (max-width:768px){
+  #pes-calculator-container{padding:20px;}
+  #pes-calculator-container .config-top-row{flex-direction:column;}
+  #pes-calculator-container .unit-toggle-wrapper{width:100%;}
+  #pes-calculator-container .form-table{display:block;overflow-x:auto;white-space:nowrap;}
+}
+/* =============================================================
+   2. SAVED-QUOTES PAGE — [view_user_quotes_frontend]
+   ============================================================= */
+
+/* Short messages: login needed / access restricted / no quotes yet */
+.pes-quotes-message{
+  color:var(--pes-ink) !important;
+  background:var(--pes-surface);
+  border:1px solid var(--pes-line-strong);
+  border-radius:var(--pes-radius-sm);
+  padding:16px 20px;
+  margin:20px 0;
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+  font-size:16px;
+  font-weight:600;
+}
+
+/* ---- Quote cards --------------------------------------------------------------
+   Light design, matching the calculator. Text colors use !important because the
+   page/theme was forcing white text on this view (left over from the old dark
+   design), which made every quote invisible on the white page.
+   ---------------------------------------------------------------------------- */
+.pes-quote-view-container,
+.pes-quote-view-container *{
+  color:#0f2438 !important;
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+}
+
+/* One card per quote */
+.pes-quote-view-container{
+  background:#ffffff !important;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  padding:24px;
+  margin:0 0 32px;
+  box-shadow:0 1px 2px rgba(15,36,56,.04), 0 8px 24px rgba(15,36,56,.06);
+  box-sizing:border-box;
+}
+
+/* Quote ID and section headings */
+.pes-quote-view-container .pes-quote-id{
+  font-size:1.35rem !important;
+  font-weight:800 !important;
+  line-height:1.2;
+  margin:0 0 10px;
+}
+.pes-quote-view-container h4{
+  font-size:1rem !important;
+  font-weight:700 !important;
+  margin:24px 0 10px;
+}
+
+/* Customer / company / email / phone / date line */
+.pes-quote-view-container .quote-info-line{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 24px;
+  font-size:.9rem;
+  padding-bottom:14px;
+  margin-bottom:14px;
+  border-bottom:1px solid #e2e8f0;
+}
+.pes-quote-view-container .quote-info-line span{ white-space:nowrap; }
+.pes-quote-view-container .quote-info-line strong{ color:#475569 !important; font-weight:700; }
+
+.pes-quote-view-container .pes-quote-plating{
+  font-weight:700;
+  font-size:.95rem;
+  margin-bottom:4px;
+}
+
+/* Tables: scroll sideways on small screens instead of overflowing */
+.pes-quote-view-container .pes-quote-scroll{
+  overflow-x:auto;
+  border:1px solid #cbd6e0;
+  border-radius:10px;
+}
+.pes-quote-view-container table{
+  width:100%;
+  border-collapse:collapse;
+  margin:0;
+  background:#ffffff !important;
+}
+.pes-quote-view-container th{
+  background:#f8fafc !important;
+  color:#475569 !important;
+  font-size:.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  padding:10px;
+  border:1px solid #e2e8f0;
+  text-align:center;
+  white-space:nowrap;
+}
+.pes-quote-view-container td{
+  background:#ffffff !important;
+  padding:9px 10px;
+  border:1px solid #e2e8f0;
+  text-align:center;
+  font-size:.85rem;
+}
+
+/* Highlighted cells */
+.pes-quote-view-container td.pes-cost-ddp{ background:#f8fafc !important; }
+.pes-quote-view-container th.pes-grand-th{ background:#0f2438 !important; color:#ffffff !important; }
+.pes-quote-view-container td.pes-grand-td{ font-weight:800; font-size:1.05rem; }

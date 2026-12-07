@@ -1,0 +1,201 @@
+/* =============================================================
+   Company / User Manager — light reskin (gold kept)
+   Drop-in replacement for THIS plugin's  css/style.css  (singular)
+   Colours, font, sizes only — no markup or logic changes.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --pes-bg:#ffffff;
+  --pes-surface:#f8fafc;
+  --pes-ink:#0f2438;
+  --pes-ink-soft:#475569;
+  --pes-line:#e2e8f0;
+  --pes-line-strong:#cbd6e0;
+  --pes-gold:#d7b13a;
+  --pes-gold-dark:#b8912a;
+  --pes-danger:#c0392b;
+}
+
+/* ---- Search ---------------------------------------------------- */
+#company-search{
+  display:block;
+  margin:20px auto;
+  padding:10px 12px;
+  width:90%;
+  max-width:500px;
+  font-size:16px;
+  border:1px solid var(--pes-line-strong);
+  border-radius:6px;
+  background:#fff;
+  color:var(--pes-ink);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* ---- Company box ---------------------------------------------- */
+.company-box{
+  border:1px solid var(--pes-line);
+  border-radius:10px;
+  padding:16px;
+  margin-bottom:22px;
+  background:#fff;
+  box-shadow:0 1px 2px rgba(15,36,56,.04), 0 6px 18px rgba(15,36,56,.06);
+  color:var(--pes-ink);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.company-toggle{display:flex;justify-content:space-between;align-items:center;cursor:default;}
+.company-name{font-size:20px;font-weight:800;color:var(--pes-gold-dark);}
+.toggle-icon{
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer !important;
+  color:var(--pes-gold-dark);
+  margin-left:10px;
+  user-select:none;
+}
+
+/* ---- Company table -------------------------------------------- */
+.company-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+  background:#fff;
+  color:var(--pes-ink);
+}
+.company-table th,
+.company-table td{
+  border:1px solid var(--pes-line);
+  padding:8px;
+  text-align:center;
+  font-size:14px;
+  color:var(--pes-ink);
+}
+.company-table th{
+  background:#f8fafc;
+  color:#475569;
+  font-weight:700;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+/* ---- Filters -------------------------------------------------- */
+.search-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
+.search-filters input[type="text"]{
+  padding:8px 10px;
+  font-size:14px;
+  border:1px solid var(--pes-line-strong);
+  border-radius:6px;
+  min-width:200px;
+  background:#fff;
+  color:var(--pes-ink);
+  font-family:inherit;
+}
+
+/* ---- Add-user form -------------------------------------------- */
+.global-add-user-box{margin-bottom:30px;}
+.add-user-form{
+  background:var(--pes-surface);
+  padding:16px;
+  margin-top:15px;
+  border:1px solid var(--pes-line);
+  border-radius:8px;
+  color:var(--pes-ink);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.add-user-form h4{margin:0 0 12px;font-size:16px;color:var(--pes-gold-dark);}
+.add-user-form input[type="text"],
+.add-user-form input[type="email"],
+.add-user-form input[type="tel"]{
+  width:100%;
+  padding:8px 10px;
+  margin-bottom:10px;
+  border:1px solid var(--pes-line-strong);
+  background:#fff;
+  color:var(--pes-ink);
+  border-radius:6px;
+  font-size:14px;
+  font-family:inherit;
+}
+.add-user-form button{
+  background:var(--pes-gold);
+  color:#1a1a1a;
+  border:none;
+  padding:8px 16px;
+  font-size:14px;
+  font-weight:700;
+  border-radius:6px;
+  cursor:pointer;
+  transition:background .2s;
+  font-family:inherit;
+}
+.add-user-form button:hover{background:var(--pes-gold-dark);}
+
+/* ---- Action buttons (gold with dark text for readability) ----- */
+.user-action,
+.change-role-btn-company{
+  background:var(--pes-gold);
+  color:#1a1a1a !important;
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  margin:2px 4px;
+  transition:none !important;
+  font-family:inherit;
+}
+/* Delete = red, white text */
+.delete-user-btn{
+  background:var(--pes-danger) !important;
+  color:#fff !important;
+}
+/* Deactivate keeps its red inline bg — force white text (must come after .user-action) */
+.deactivate-user-btn{color:#fff !important;}
+
+/* ---- Selects & small inputs ----------------------------------- */
+.role-select,
+.cmm-input{
+  padding:6px 10px;
+  font-size:13px;
+  border-radius:6px;
+  border:1px solid var(--pes-line-strong);
+  height:34px;
+  margin-right:4px;
+  vertical-align:middle;
+  background:#fff;
+  color:var(--pes-ink);
+  font-family:inherit;
+}
+.cmm-input{margin-bottom:10px;}
+.company-margin-input{
+  border:1px solid var(--pes-line-strong);
+  border-radius:4px;
+  background:#fff;
+  color:var(--pes-ink);
+  font-family:inherit;
+}
+
+/* ---- Gold utility buttons (override inline white text) -------- */
+.save-margin-btn{
+  background:var(--pes-gold) !important;
+  border:none;
+  color:#1a1a1a !important;
+  border-radius:4px;
+  cursor:pointer;
+  font-weight:700;
+  font-family:inherit;
+}
+.toggle-add-user-btn{
+  background:var(--pes-gold);
+  color:#1a1a1a;
+  padding:6px 12px;
+  border-radius:6px;
+  border:none;
+  margin-bottom:10px;
+  cursor:pointer;
+  font-weight:700;
+  font-family:inherit;
+}
+.toggle-add-user-btn:hover{background:var(--pes-gold-dark);}

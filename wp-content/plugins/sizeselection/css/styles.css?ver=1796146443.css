@@ -1,0 +1,163 @@
+/* =============================================================
+   Specialized Size Selection Manager — light reskin (gold kept)
+   Drop-in replacement for THIS plugin's  css/styles.css
+   Colours, font, sizes only — no markup or logic changes.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --pes-bg:#ffffff;
+  --pes-surface:#f8fafc;
+  --pes-ink:#0f2438;
+  --pes-ink-soft:#475569;
+  --pes-line:#e2e8f0;
+  --pes-line-strong:#cbd6e0;
+  --pes-gold:#d7b13a;
+  --pes-gold-dark:#b8912a;   /* deeper gold for small text on white */
+}
+
+/* ---- Wrapper --------------------------------------------------- */
+.full-width-manager{
+  background:#ffffff !important;
+  color:var(--pes-ink);
+  padding:24px;
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box;
+  border:1px solid var(--pes-line);
+  border-radius:12px;
+}
+
+/* ---- Heading (h2) --------------------------------------------- */
+.logistic-header{
+  color:var(--pes-ink);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+  text-transform:uppercase;
+  font-size:1.5rem !important;
+  font-weight:800;
+  border-bottom:2px solid var(--pes-gold);
+  padding-bottom:12px;
+  margin-bottom:28px;
+}
+
+/* ---- Thickness grid ------------------------------------------- */
+.thickness-grid-container{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  width:100%;
+}
+@media (max-width:1024px){ .thickness-grid-container{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:768px){ .thickness-grid-container{grid-template-columns:1fr;} }
+
+.thickness-card-wrap{
+  background:var(--pes-bg);
+  border:1px solid var(--pes-line);
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.thickness-card-header{padding:18px;}
+.thk-controls-inline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  gap:12px;
+}
+
+/* ---- Toggle button (gold) ------------------------------------- */
+.yellow-toggle-btn{
+  background:var(--pes-gold) !important;
+  color:#ffffff !important;
+  border:none;
+  padding:8px 15px;
+  font-weight:700;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:6px;
+  font-size:12px;
+  white-space:nowrap;
+  font-family:inherit;
+}
+.yellow-toggle-btn:hover{background:var(--pes-gold-dark) !important;}
+
+/* ---- Custom checkboxes ---------------------------------------- */
+.custom-checkbox-container{
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding-left:30px;
+  cursor:pointer;
+  font-size:14px;
+  color:var(--pes-ink);
+}
+.label-text{
+  color:var(--pes-ink);
+  font-weight:700;
+}
+.custom-checkbox-container input{position:absolute;opacity:0;}
+.checkmark{
+  position:absolute;
+  left:0;
+  height:20px;
+  width:20px;
+  background:#ffffff;
+  border:1px solid var(--pes-line-strong);
+  border-radius:4px;
+}
+.custom-checkbox-container input:checked ~ .checkmark{
+  background:var(--pes-gold);
+  border-color:var(--pes-gold);
+}
+.checkmark:after{
+  content:"";
+  position:absolute;
+  display:none;
+  left:7px;
+  top:3px;
+  width:4px;
+  height:9px;
+  border:solid #ffffff;
+  border-width:0 3px 3px 0;
+  transform:rotate(45deg);
+}
+.custom-checkbox-container input:checked ~ .checkmark:after{display:block;}
+
+/* ---- Width expansion panel ------------------------------------ */
+.width-expansion-panel{
+  background:var(--pes-surface);
+  border-top:1px solid var(--pes-line);
+  padding:15px;
+}
+.hide-width-title{
+  display:block;
+  color:var(--pes-gold-dark);
+  font-weight:700;
+  margin-bottom:10px;
+  font-size:13px;
+}
+.width-checkbox-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(60px,1fr));
+  gap:10px;
+}
+
+/* ---- Save button ---------------------------------------------- */
+.save-footer{margin-top:36px;text-align:left;}
+.pes-save-btn{
+  background:var(--spf-bg) !important;
+  color:#0f2438 !important;
+  font-weight:800 !important;
+  padding:14px 34px !important;
+  border:1px solid var(--pes-line-strong);
+  border-radius:8px !important;
+  cursor:pointer;
+  text-transform:uppercase;
+  font-size:15px;
+  font-family:inherit;
+}
+.pes-save-btn:hover{background:var(--spf-surface) !important;}
