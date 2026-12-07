@@ -5,7 +5,7 @@ import { chromium } from '../journey/node_modules/playwright/index.mjs';
 import { pageHeroes, renderPageHero, renderBrochurePreview } from './page-heroes.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const excluded = new Set(['site', 'homepage', 'journey', 'journey-build', 'wp-content', 'wp-includes', 'employee_bios']);
+const excluded = new Set(['site', 'homepage', 'journey', 'journey-build', 'wp-content', 'wp-includes', 'employee_bios', '_site']);
 const routes = [];
 const locations = [
   { name: 'Dallas', route: '/dallas/', address: '8120 Jetstar Drive suite 150', city: 'Irving, TX 75063', phone: '972-620-2600' },
@@ -63,7 +63,7 @@ for (const markup of [header, footer, ...Object.values(reformatted), ...Object.k
     await access(path.join(root, pathname, pathname.endsWith('/') ? 'index.html' : ''));
   }
 }
-const publicRoutes = new Set(['copper-bus-bar', 'manufacturers', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'calculator', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile']);
+const publicRoutes = new Set(['components', 'copper-bus-bar', 'manufacturers', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'calculator', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile']);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
 const index = [];

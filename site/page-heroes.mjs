@@ -7,6 +7,15 @@ export function renderBrochurePreview() {
 }
 
 export const pageHeroes = {
+  'components': {
+    title: 'Components',
+    copy: 'Protection, connections, grounding and controls.',
+    image: `${homepage}components-detail-1536.webp`,
+    small: `${homepage}components-detail-800.webp`,
+    alt: 'Electrical components and connections',
+    action: ['Explore components', '#pes-product-details'],
+    links: [['Protection & safety', '#components-protection'], ['Cabling & connectivity', '#components-connectivity'], ['Manufacturers', '/manufacturers/']],
+  },
   'copper-bus-bar': {
     title: 'Copper bus bar & fabrication services',
     copy: 'High-quality copper bus bar supplied as bulk material or fabricated to your drawings.',

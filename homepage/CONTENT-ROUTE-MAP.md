@@ -1,5 +1,15 @@
 # Homepage content and route map
 
+## Components route correction
+
+Components now leads to the dedicated `/components/` page from the homepage
+image/CTA, shared header/mobile menu, secondary navigation and footer.
+Manufacturers remains `/manufacturers/`. The new landing page reuses confirmed
+line-sheet protection/safety and cabling/connectivity categories and descriptions,
+with links to `/pes-line-sheet/#dc-protection` and `#dc-cabling`. No product
+specifications were invented. Search now indexes 18 public destinations.
+This supersedes earlier mappings of Components to Manufacturers.
+
 ## Developer handoff presentation
 
 Visitor-facing preview annotations and PDF-not-connected notes are removed.

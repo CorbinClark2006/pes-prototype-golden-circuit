@@ -78,6 +78,16 @@
     "forms": []
   },
   {
+    "route": "/components/",
+    "title": "Components",
+    "headings": [
+      "Protection & safety",
+      "Cabling & connectivity",
+      "Manufacturer directory"
+    ],
+    "forms": []
+  },
+  {
     "route": "/contact/",
     "title": "Contact",
     "headings": [

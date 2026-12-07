@@ -39,6 +39,15 @@ alongside the original page routes, styles, scripts, and accessible assets.
 
 ## Unified copied-site design
 
+### Components destination
+
+The Components division now has a dedicated `/components/` landing page instead
+of linking to Manufacturers. Homepage photo/CTA, secondary navigation, desktop
+mega-menu, mobile navigation and footer all use that destination. Manufacturers
+remains a separate directory. The new page reuses existing protection/safety
+and cabling/connectivity product names and descriptions from the line sheet,
+with working links to its detailed groups. Search includes the new page.
+
 ### Developer handoff presentation
 
 Visitor-facing development notices are removed: brochure buttons no longer

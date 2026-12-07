@@ -20,7 +20,7 @@ test('three divisions immediately follow the unchanged-size journey', async ({ p
   await expect(page.locator('.pes-division-grid > article')).toHaveCount(3);
   await expect(page.locator('.pes-division h3')).toHaveText(['Copper', 'Components', 'Equipment Packages']);
   await expect(page.locator('#pes-copper .pes-home-cta')).toHaveAttribute('href', '/copper-bus-bar/');
-  await expect(page.locator('#pes-components .pes-home-cta')).toHaveAttribute('href', '/manufacturers/');
+  await expect(page.locator('#pes-components .pes-home-cta')).toHaveAttribute('href', '/components/');
   await expect(page.locator('#pes-equipment .pes-home-cta')).toHaveAttribute('href', '/pes-line-sheet/');
   expect(errors).toEqual([]);
 });
@@ -40,7 +40,7 @@ test('all division destinations and deep links exist, including the calculator',
 
 test('all three division links, keyboard focus and destination clicks work', async ({ page }) => {
   await page.goto('/');
-  for (const [id, route] of [['pes-copper', '/copper-bus-bar/'], ['pes-components', '/manufacturers/']]) {
+  for (const [id, route] of [['pes-copper', '/copper-bus-bar/'], ['pes-components', '/components/']]) {
     await page.locator(`#${id} .pes-home-cta`).click();
     expect(new URL(page.url()).pathname).toBe(route);
     await page.goto('/');

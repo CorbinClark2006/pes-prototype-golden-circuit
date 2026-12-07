@@ -60,7 +60,7 @@ try {
   if (errors.size || missing.size) console.error(JSON.stringify({ errors: [...errors].slice(0, 15), missing: [...missing].slice(0, 30) }, null, 2));
   assert.deepEqual([...errors].slice(0, 15), [], `${errors.size} uncaught browser errors`);
   assert.deepEqual([...missing].slice(0, 15), [], `${missing.size} missing local assets`);
-  console.log(`Verified 44 documents, 3D startup, search and project-prefix navigation at ${url}; no uncaught errors or missing local assets.`);
+  console.log(`Verified ${routes.length + 2} documents, 3D startup, search and project-prefix navigation at ${url}; no uncaught errors or missing local assets.`);
   if (backend.size) console.log('Expected static-host limit: the retained WordPress AJAX endpoint is unavailable; live account/pricing services require the production backend.');
 } finally {
   await browser.close();

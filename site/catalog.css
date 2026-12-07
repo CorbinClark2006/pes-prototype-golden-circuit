@@ -62,6 +62,9 @@ body.pes-page .pes-reformatted :is(p,ul,address) { color: #000; }
 body.pes-page .pes-profile-section { padding-block: 48px; border-top-color: #0003; }
 body.pes-page .pes-profile-section:nth-of-type(even) { background: #000; color: #fff; padding: 48px 0; --pes-band-color: #000; }
 body.pes-page .pes-profile-section:nth-of-type(even) :is(h2,p,li,ul,a) { color: #fff !important; }
+body.pes-page #components-connectivity .pes-primary-action { background: #fff; border-color: #fff; color: #000 !important; }
+body.pes-page #components-connectivity .pes-primary-action:hover { background: #d4af37; border-color: #d4af37; }
+body.pes-page #components-connectivity .pes-primary-action:focus-visible { outline-color: #d4af37; }
 body.pes-page .pes-profile-list { list-style: none; padding: 0; gap: 0 32px; }
 body.pes-page .pes-profile-list li { border-top: 1px solid #0003; padding-block: 16px; margin: 0; }
 body.pes-page .pes-profile-section:nth-of-type(even) li { border-color: #fff5; }

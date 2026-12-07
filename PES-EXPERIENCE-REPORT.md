@@ -4,6 +4,24 @@ Updated: December 7, 2026
 
 ## Status
 
+### Components destination correction
+
+Added `/components/` as a dedicated division landing page, separate from the
+manufacturer directory. Updated both homepage entry links, secondary navigation,
+desktop mega-menu, mobile menu and footer. The page reuses existing source
+protection/safety and cabling/connectivity product categories and descriptions;
+its detail links resolve to the original line-sheet groups. Manufacturers
+remains independently accessible. Search indexes the new Components page.
+
+Verification: 12 focused checks passed across all four browser profiles, plus
+24 Chrome site regression checks and six homepage checks. The project-path
+export now verifies all 45 documents, including 3D startup, search and navigation,
+without missing local assets or uncaught errors. The builder excludes `_site/`
+so generated exports cannot be mistaken for additional source routes.
+An independent visual review identified a CTA blending into the black
+connectivity section. Its button now uses white/black with gold hover/focus
+feedback; the readable surface colors are covered by the focused tests.
+
 ### GitHub repository and live prototype
 
 - Published the complete website source to

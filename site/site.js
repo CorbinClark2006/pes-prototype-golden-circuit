@@ -165,7 +165,6 @@ function initializeHeader(header) {
   });
   for (const nav of header.querySelectorAll('nav')) {
     const matches = [...nav.querySelectorAll('a')].filter((link) => link.pathname === location.pathname && !link.hash);
-    // Components and Manufacturers share the source directory, not separate pages.
     matches.at(-1)?.setAttribute('aria-current', 'page');
   }
   const runSearch = async () => {
