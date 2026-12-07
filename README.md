@@ -39,7 +39,34 @@ alongside the original page routes, styles, scripts, and accessible assets.
 
 ## Unified copied-site design
 
-### Components destination
+### Product catalogs
+
+`/equipment-packages/` presents the 26 equipment types supplied in the
+PES Equipment Packages materials, grouped into electrical distribution, modular
+power, backup power and resilience, and data hall and cooling. Each product has
+a crawlable detail page with its supplied description, configurations, RFQ inputs,
+related equipment and a sales email action. Overview cards use the first sentence
+of the supplied descriptions; full wording remains on each detail page.
+
+`site/equipment.json` contains public editorial fields only. Internal sourcing
+worksheets, unverified manufacturer candidates and purchasing notes were not
+imported or published. The 27 supplied WebP images live in
+`site/assets/equipment/`; they are representative supplied artwork, not newly
+licensed stock or evidence of installed PES projects. OEM/image permissions and
+final model selection remain production-handoff responsibilities.
+
+`site/product-pages.mjs`, called by `node site/build.mjs`, rebuilds the equipment
+pages and Components product grid. Components shows all ten original line-sheet
+products directly, retaining each original image, name, technical tag and
+description. The original `/pes-line-sheet/` and its four anchors remain intact.
+Homepage, header, mobile navigation and footer link Equipment Packages to the
+new hub while PES Line Sheet resource links retain the original destination.
+Search now indexes 45 public destinations. The public export has 72 documents.
+
+Brochure controls remain deliberately disabled until real PDFs are connected.
+The existing 3D source and compiled assets are unchanged by this catalog update.
+
+### Components destination (earlier correction)
 
 The Components division now has a dedicated `/components/` landing page instead
 of linking to Manufacturers. Homepage photo/CTA, secondary navigation, desktop

@@ -1,5 +1,26 @@
 # Homepage content and route map
 
+## Current product destinations
+
+- Copper: `/copper-bus-bar/` (unchanged).
+- Components: `/components/`, showing six protection/safety products and four
+  cabling/connectivity products individually, with original photos, specifications
+  and descriptions. Category navigation stays on this page.
+- Equipment Packages: `/equipment-packages/`, showing the 26 supplied products
+  across electrical distribution, modular power, backup power and resilience,
+  and data hall and cooling. Detail routes follow
+  `/equipment-packages/{supplied-product-slug}/`.
+- PES Line Sheet: `/pes-line-sheet/` remains a separate resource. Existing
+  `#dc-distribution`, `#dc-critical`, `#dc-protection` and `#dc-cabling` anchors
+  and all original source content are preserved.
+
+The shared navigation, homepage photo/CTA, secondary navigation and footer use
+the new Equipment Packages destination. Search covers 45 public destinations,
+including all 26 detail pages. These mappings supersede the earlier category-only
+Components page and use of the line sheet as the Equipment Packages landing page.
+Only public equipment editorial fields and representative supplied images were
+imported; internal sourcing notes and worksheets are not published.
+
 ## Components route correction
 
 Components now leads to the dedicated `/components/` page from the homepage

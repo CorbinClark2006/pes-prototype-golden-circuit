@@ -1,0 +1,598 @@
+{
+  "groups": [
+    {
+      "id": "distribution",
+      "title": "Electrical distribution",
+      "description": "Utility service, campus feeders and power distribution to the data hall."
+    },
+    {
+      "id": "modular",
+      "title": "Modular power",
+      "description": "Factory-built packages that bring electrical equipment together before it reaches the site."
+    },
+    {
+      "id": "backup",
+      "title": "Backup power & resilience",
+      "description": "Keep critical loads supported, transfer between sources and test available capacity."
+    },
+    {
+      "id": "cooling",
+      "title": "Data hall & cooling",
+      "description": "Power and thermal infrastructure for conventional and high-density deployments."
+    }
+  ],
+  "equipment": [
+    {
+      "slug": "transformers",
+      "group": "distribution",
+      "title": "Transformers",
+      "description": "Step incoming power up or down to match the voltage required by campus distribution, electrical rooms and downstream equipment. Select the transformer around the load, installation environment and utility requirements.",
+      "configurations": [
+        "Dry-type and cast-resin configurations",
+        "Pad-mounted liquid-filled configurations",
+        "Indoor and outdoor installations"
+      ],
+      "rfq": [
+        "Primary and secondary voltages",
+        "kVA, impedance and winding requirements",
+        "Utility spec, footprint and required-on-site date"
+      ],
+      "related": [
+        "mv-switchgear",
+        "lv-switchboards",
+        "busway"
+      ],
+      "alt": "Green pad-mounted transformer with an exterior cooling radiator"
+    },
+    {
+      "slug": "lv-panelboards",
+      "group": "distribution",
+      "title": "LV Panelboards",
+      "description": "Distribute low-voltage power to branch circuits for lighting, receptacles, mechanical equipment and auxiliary loads. Specify main protection, branch breakers, enclosure and metering to suit the installation.",
+      "configurations": [
+        "Main breaker or main lug arrangements",
+        "Lighting and power panelboards",
+        "Surface or flush mounting"
+      ],
+      "rfq": [
+        "Panel schedules and one-line",
+        "Voltage, ampacity and available fault current",
+        "Enclosure, feed direction and breaker schedule"
+      ],
+      "related": [
+        "lv-switchboards",
+        "rpp",
+        "cable-whips"
+      ],
+      "alt": "Wall-mounted low-voltage panelboard with door open to show branch breakers"
+    },
+    {
+      "slug": "lv-switchboards",
+      "group": "distribution",
+      "title": "LV Switchboards",
+      "description": "Receive and distribute low-voltage power at the service entrance or downstream of a transformer. A lineup can bring mains, feeder protection, metering and tie sections together around the project one-line.",
+      "configurations": [
+        "Main and feeder lineups",
+        "Main-tie-main arrangements",
+        "Utility metering and busway interfaces"
+      ],
+      "rfq": [
+        "One-line and load schedule",
+        "Bus ratings, fault duty and service requirements",
+        "Section layout and cable or busway entry"
+      ],
+      "related": [
+        "transformers",
+        "lv-panelboards",
+        "busway"
+      ],
+      "alt": "Low-voltage switchboard lineup with individual distribution sections"
+    },
+    {
+      "slug": "rpp",
+      "group": "distribution",
+      "title": "Remote Power Panels",
+      "description": "Bring branch-circuit distribution closer to the IT rows. Remote power panels receive upstream power and distribute it to downstream circuits, with monitoring options for tracking circuit loads and planning capacity.",
+      "configurations": [
+        "Single- or dual-input concepts",
+        "Branch-circuit monitoring",
+        "Top or bottom cable entry"
+      ],
+      "rfq": [
+        "Feeders and panel schedules",
+        "Circuit count, voltage and breaker types",
+        "Metering protocol and cable entry"
+      ],
+      "related": [
+        "pdu",
+        "busway",
+        "cable-whips"
+      ],
+      "alt": "Open remote power panel with two rows of branch breakers"
+    },
+    {
+      "slug": "pdu",
+      "group": "distribution",
+      "title": "Power Distribution Units",
+      "description": "Distribute facility power to downstream panels, busway or IT loads with floor-standing data hall PDUs. Depending on the design, the unit can combine voltage transformation, distribution, metering and monitoring.",
+      "configurations": [
+        "Transformer-based and transformerless designs",
+        "Floor-standing distribution cabinets",
+        "Branch monitoring options"
+      ],
+      "rfq": [
+        "Input and output voltage and kVA",
+        "Output breaker or panel schedule",
+        "Redundancy, metering and footprint"
+      ],
+      "related": [
+        "rpp",
+        "ups",
+        "busway"
+      ],
+      "alt": "Floor-standing power distribution cabinet with underside conduit connections"
+    },
+    {
+      "slug": "mv-switchgear",
+      "group": "distribution",
+      "title": "MV Switchgear",
+      "description": "Switch, protect and isolate medium-voltage circuits at the service entrance, substation or campus distribution level. Configure the lineup around source and feeder protection, fault duty, metering and the facility operating sequence.",
+      "configurations": [
+        "Metal-clad vacuum breaker lineups",
+        "Incoming, tie and feeder sections",
+        "Protection relays and metering"
+      ],
+      "rfq": [
+        "One-line, voltage class, bus rating and fault duty",
+        "Relay and arc-resistance requirements",
+        "Footprint, access, testing and delivery milestones"
+      ],
+      "related": [
+        "transformers",
+        "gis-rmu",
+        "ais-rmu"
+      ],
+      "alt": "Metal-clad medium-voltage switchgear lineup with protective relay compartments"
+    },
+    {
+      "slug": "gis-rmu",
+      "group": "distribution",
+      "title": "Gas-Insulated Ring Main Units",
+      "description": "Switch and sectionalize medium-voltage loop feeders in a compact footprint. A gas-insulated ring main unit uses a sealed insulating-gas compartment. Select the gas technology, configuration and utility approvals for the site.",
+      "configurations": [
+        "Loop switch and transformer feeder ways",
+        "Breaker or fused protection by design",
+        "Motorization and remote indications where specified"
+      ],
+      "rfq": [
+        "Loop one-line, voltage and fault duty",
+        "Insulating gas policy and utility approvals",
+        "Cable interfaces, operating scheme and enclosure"
+      ],
+      "related": [
+        "ais-rmu",
+        "mv-switchgear",
+        "transformers"
+      ],
+      "alt": "Compact gas-insulated ring main unit with three operating compartments"
+    },
+    {
+      "slug": "ais-rmu",
+      "group": "distribution",
+      "title": "Air-Insulated Ring Main Units",
+      "description": "Sectionalize medium-voltage loop feeders using air-insulated primary compartments. Confirm the actual insulation medium, switching technology and enclosure clearances against the utility specification and project footprint.",
+      "configurations": [
+        "Loop switching and transformer protection",
+        "Switch or breaker arrangements by design",
+        "Indoor or outdoor configuration review"
+      ],
+      "rfq": [
+        "Loop one-line, voltage and fault duty",
+        "Insulation requirements and utility approvals",
+        "Cable interfaces, room layout and access"
+      ],
+      "related": [
+        "gis-rmu",
+        "mv-switchgear",
+        "transformers"
+      ],
+      "alt": "Air-insulated medium-voltage feeder cabinet with doors open"
+    },
+    {
+      "slug": "busway",
+      "group": "distribution",
+      "title": "Busway",
+      "description": "Move power between equipment or along data hall rows through enclosed bus conductors. Pair feeder runs with plug-in distribution where the layout calls for tap-offs and phased capacity additions.",
+      "configurations": [
+        "Feeder and plug-in busway",
+        "Elbows, offsets and equipment transitions",
+        "Tap-off units and rack-row drops"
+      ],
+      "rfq": [
+        "Layout, run lengths and routing",
+        "Voltage, amperage and fault duty",
+        "Tap-off schedule, interfaces and supports"
+      ],
+      "related": [
+        "lv-switchboards",
+        "rpp",
+        "cable-whips"
+      ],
+      "alt": "Overhead enclosed busway and attached tap-off box"
+    },
+    {
+      "slug": "skids",
+      "group": "modular",
+      "title": "Electrical Skid Solutions",
+      "description": "Mount coordinated electrical equipment to a common structural base for factory assembly. An open skid can bring switchboards, transformers, controls and cable interfaces into one transportable package, with scope defined around the site installation plan.",
+      "configurations": [
+        "Open-base distribution skids",
+        "Transformer and switchboard skids",
+        "Project-specific interface and test scope"
+      ],
+      "rfq": [
+        "Equipment list and one-line",
+        "Shipping envelope, lifting and access constraints",
+        "Factory test scope and field installation boundaries"
+      ],
+      "related": [
+        "e-houses",
+        "pdc",
+        "lv-switchboards"
+      ],
+      "alt": "Factory-assembled power distribution equipment on a steel skid"
+    },
+    {
+      "slug": "e-houses",
+      "group": "modular",
+      "title": "E-House Solutions",
+      "description": "Bring electrical gear, building services and wiring into a prefabricated enclosure. Scope the structure and integration together so the equipment arrangement, cable entry and site connections are considered early.",
+      "configurations": [
+        "Prefabricated electrical rooms",
+        "Indoor gear in an outdoor enclosure",
+        "HVAC, lighting and auxiliary interfaces"
+      ],
+      "rfq": [
+        "One-line, building layout and site conditions",
+        "Equipment, HVAC and fire protection scope",
+        "Division of work for FAT, delivery and hookup"
+      ],
+      "related": [
+        "skids",
+        "pdc",
+        "mv-switchgear"
+      ],
+      "alt": "Prefabricated metal electrical e-house in an industrial yard"
+    },
+    {
+      "slug": "pdc",
+      "group": "modular",
+      "title": "Power Distribution Centers",
+      "description": "Package distribution and protection for a dedicated area, building or load block. A PDC can integrate incoming gear, feeders, metering and control systems in a modular enclosure tailored to the project’s power architecture.",
+      "configurations": [
+        "MV/LV distribution blocks",
+        "Integrated protection, metering and controls",
+        "Project-specific enclosure and utility interfaces"
+      ],
+      "rfq": [
+        "Distribution one-line and load blocks",
+        "Equipment and protection schedules",
+        "Expansion, transport and factory test requirements"
+      ],
+      "related": [
+        "e-houses",
+        "skids",
+        "mv-switchgear"
+      ],
+      "alt": "Power distribution center interior with cabinets along both sides"
+    },
+    {
+      "slug": "800vdc-sidecar",
+      "group": "cooling",
+      "title": "800 VDC Power Sidecars",
+      "description": "Evaluate rack-adjacent power architectures for high-density AI deployments. A sidecar can house power conversion, DC distribution or protection depending on where the platform places each function. Scope the sidecar with the rack and power architecture teams.",
+      "configurations": [
+        "Architecture and interface review",
+        "DC protection component evaluation",
+        "Rack, cooling and service boundary definition"
+      ],
+      "rfq": [
+        "Rack power and voltage architecture",
+        "Fault, disconnect and protection requirements",
+        "Mechanical envelope, cooling and qualification plan"
+      ],
+      "related": [
+        "pdu",
+        "liquid-cooling",
+        "custom-control-panels"
+      ],
+      "alt": "Rack-adjacent power sidecar installed beside a black server rack"
+    },
+    {
+      "slug": "ups",
+      "group": "backup",
+      "title": "UPS Systems",
+      "description": "Support critical loads during upstream disturbances and bridge interruptions while standby power starts or systems shut down in a controlled sequence. Size the UPS around load, runtime, bypass and redundancy requirements.",
+      "configurations": [
+        "Three-phase and modular UPS concepts",
+        "Battery cabinets and runtime options",
+        "Maintenance bypass and monitoring"
+      ],
+      "rfq": [
+        "Critical kW/kVA and runtime",
+        "Redundancy and bypass arrangement",
+        "Battery preference, room layout and installation date"
+      ],
+      "related": [
+        "sts",
+        "ats",
+        "energy-storage"
+      ],
+      "alt": "Three floor-standing uninterruptible power supply cabinets"
+    },
+    {
+      "slug": "hot-aisle-containment",
+      "group": "cooling",
+      "title": "Hot Aisle Containment",
+      "description": "Capture hot server exhaust in a dedicated return path to reduce mixing with supply air. Coordinate doors, roof or duct transitions and rack interfaces with the air-handling and life-safety design.",
+      "configurations": [
+        "Rack-supported or independent framing",
+        "Aisle doors, ceiling panels and transitions",
+        "Retrofit and new-build layouts"
+      ],
+      "rfq": [
+        "Rack rows, heights and ceiling conditions",
+        "Airflow and return path",
+        "Fire protection and service clearances"
+      ],
+      "related": [
+        "it-cooling",
+        "liquid-cooling",
+        "cdu"
+      ],
+      "alt": "Enclosed data center aisle between two rows of server racks"
+    },
+    {
+      "slug": "liquid-cooling",
+      "group": "cooling",
+      "title": "Liquid Cooling",
+      "description": "Capture heat at or near high-density IT equipment with a liquid loop sized for the rack platform. Coordinate cold plates or other liquid-cooled equipment with manifolds, CDUs and the facility water system.",
+      "configurations": [
+        "Direct-to-chip cooling systems",
+        "Rack manifolds and fluid connections",
+        "Facility-water interface review"
+      ],
+      "rfq": [
+        "Rack heat load and platform requirements",
+        "Supply/return temperatures and flow",
+        "Water chemistry, redundancy and service boundaries"
+      ],
+      "related": [
+        "cdu",
+        "it-cooling",
+        "800vdc-sidecar"
+      ],
+      "alt": "Liquid-cooled server rack with a manifold and coolant lines"
+    },
+    {
+      "slug": "it-cooling",
+      "group": "cooling",
+      "title": "IT Cooling",
+      "description": "Match air-side cooling to the data hall heat load, airflow plan and redundancy targets. Evaluate room-level, in-row or rack-adjacent configurations around the available facility infrastructure and service clearances.",
+      "configurations": [
+        "In-row or room-level precision cooling",
+        "Chilled-water or direct-expansion concepts",
+        "Airflow and monitoring interfaces"
+      ],
+      "rfq": [
+        "Sensible heat load and rack layout",
+        "Facility water or refrigerant design",
+        "Airflow, redundancy and controls requirements"
+      ],
+      "related": [
+        "hot-aisle-containment",
+        "liquid-cooling",
+        "cdu"
+      ],
+      "alt": "In-row air cooling cabinet installed beside server racks"
+    },
+    {
+      "slug": "cdu",
+      "group": "cooling",
+      "title": "Coolant Distribution Units",
+      "description": "Control and circulate coolant to liquid-cooled IT equipment. Liquid-to-liquid CDUs typically transfer heat between facility and IT loops while managing flow, temperature and pressure on the IT side.",
+      "configurations": [
+        "Rack-mounted and row-level formats",
+        "Liquid-to-liquid configurations",
+        "Pump redundancy and monitoring options"
+      ],
+      "rfq": [
+        "Rack and aggregate thermal loads",
+        "Entering water temperature, flow and pressure",
+        "Coolant specification, redundancy and controls"
+      ],
+      "related": [
+        "liquid-cooling",
+        "it-cooling",
+        "800vdc-sidecar"
+      ],
+      "alt": "Coolant distribution unit with visible pumps and piping"
+    },
+    {
+      "slug": "energy-storage",
+      "group": "backup",
+      "title": "Energy Storage Systems",
+      "description": "Store electrical energy for dispatch based on the site operating plan, such as demand management, microgrid support or backup when the system is designed for it. Define storage, conversion, controls and interconnection together.",
+      "configurations": [
+        "Indoor cabinets or outdoor enclosures",
+        "Battery and power conversion scope",
+        "Microgrid and site-control interfaces"
+      ],
+      "rfq": [
+        "Power, energy and discharge duration",
+        "Operating use case and interconnection",
+        "Site, permitting and fire protection requirements"
+      ],
+      "related": [
+        "ups",
+        "generators",
+        "custom-control-panels"
+      ],
+      "alt": "Open battery energy storage enclosure with battery racks"
+    },
+    {
+      "slug": "load-banks",
+      "group": "backup",
+      "title": "Load Banks",
+      "description": "Apply a controlled electrical load to verify the response of generators, UPS systems or other power equipment during commissioning and maintenance. Select the load type, step resolution and cooling environment for the test plan.",
+      "configurations": [
+        "Resistive or reactive configurations",
+        "Portable and fixed installation formats",
+        "Local or remote control options"
+      ],
+      "rfq": [
+        "Voltage, frequency, kW/kVAR and steps",
+        "Duty cycle, airflow and installation location",
+        "Connection details and test sequence"
+      ],
+      "related": [
+        "generators",
+        "generator-docking-stations",
+        "ups"
+      ],
+      "alt": "Industrial load bank with vent grilles on a steel base"
+    },
+    {
+      "slug": "generators",
+      "group": "backup",
+      "title": "Generator Packages",
+      "description": "Scope standby or prime power around facility loads, starting sequences and site constraints. Coordinate the generator set with enclosure, fuel, exhaust, controls and transfer or paralleling interfaces as required.",
+      "configurations": [
+        "Standby or prime-power configurations",
+        "Open or enclosed sets",
+        "Single-set or paralleling architectures"
+      ],
+      "rfq": [
+        "Critical load and starting characteristics",
+        "Fuel, runtime and emissions requirements",
+        "Site layout, noise and transfer strategy"
+      ],
+      "related": [
+        "ats",
+        "generator-docking-stations",
+        "load-banks"
+      ],
+      "alt": "Outdoor enclosed standby generator with ventilation louvers"
+    },
+    {
+      "slug": "generator-docking-stations",
+      "group": "backup",
+      "title": "Generator Docking Stations",
+      "description": "Provide a dedicated connection point for a temporary generator. Depending on the design, a docking station can also support load-bank connections or integrate with transfer equipment.",
+      "configurations": [
+        "Generator connection panels",
+        "Combined generator and load-bank connection concepts",
+        "Standalone or transfer-integrated formats"
+      ],
+      "rfq": [
+        "Voltage, amperage and connection requirements",
+        "Site enclosure and interlock requirements",
+        "One-line and placement relative to transfer equipment"
+      ],
+      "related": [
+        "generators",
+        "ats",
+        "load-banks"
+      ],
+      "alt": "Generator docking station with color-coded power connectors"
+    },
+    {
+      "slug": "ats",
+      "group": "backup",
+      "title": "Automatic Transfer Switches",
+      "description": "Automatically transfer designated loads between normal and alternate sources. Specify transition type, withstand and closing ratings, and bypass needs to fit the standby power design.",
+      "configurations": [
+        "Open or closed transition as specified",
+        "Bypass-isolation options",
+        "Generator and utility source configurations"
+      ],
+      "rfq": [
+        "Source one-line, voltage and current",
+        "Fault duty and preferred transition mode",
+        "Service entrance, bypass and enclosure needs"
+      ],
+      "related": [
+        "generators",
+        "ups",
+        "sts"
+      ],
+      "alt": "Open automatic transfer switch cabinet showing internal transfer equipment"
+    },
+    {
+      "slug": "sts",
+      "group": "backup",
+      "title": "Static Transfer Switches",
+      "description": "Transfer sensitive loads between two available AC sources using solid-state switching. STS equipment is typically specified for dual-source critical distribution where the load has a short transfer tolerance.",
+      "configurations": [
+        "Dual-source critical load transfer",
+        "Floor-standing data hall configurations",
+        "Monitoring and maintenance interfaces"
+      ],
+      "rfq": [
+        "Source characteristics and synchronization",
+        "Load current, fault duty and transfer tolerance",
+        "Bypass, monitoring and distribution interfaces"
+      ],
+      "related": [
+        "ups",
+        "pdu",
+        "ats"
+      ],
+      "alt": "Open static transfer switch cabinet showing power assemblies"
+    },
+    {
+      "slug": "custom-control-panels",
+      "group": "modular",
+      "title": "Custom Control Panel Solutions",
+      "description": "Bring automation, monitoring and control functions into equipment-specific panels. Define the control narrative, field interfaces, enclosure and panel documentation with the project OEM or panel builder.",
+      "configurations": [
+        "PLC and HMI control panels",
+        "Equipment sequencing and interlocks",
+        "I/O, communications and monitoring"
+      ],
+      "rfq": [
+        "Control narrative, schematics and I/O list",
+        "Preferred component platforms and protocols",
+        "Enclosure, marking and documentation requirements"
+      ],
+      "related": [
+        "skids",
+        "e-houses",
+        "energy-storage"
+      ],
+      "alt": "Open custom automation control panel with terminals and wiring duct"
+    },
+    {
+      "slug": "cable-whips",
+      "group": "distribution",
+      "title": "Cable Whips",
+      "description": "Connect upstream distribution to racks or equipment with preconfigured power cable assemblies. Specify end connections, length, conductor configuration and routing for the installation and equipment interfaces.",
+      "configurations": [
+        "Busway-to-rack and PDU/RPP-to-load assemblies",
+        "Straight or angled connectors as specified",
+        "Project-specific lengths and terminations"
+      ],
+      "rfq": [
+        "Whip schedule, lengths and quantities",
+        "Source/load connector models and electrical ratings",
+        "Required listing, labeling and delivery sequence"
+      ],
+      "related": [
+        "busway",
+        "pdu",
+        "rpp"
+      ],
+      "alt": "Coiled prefabricated cable whip with industrial plug and connector"
+    }
+  ]
+}

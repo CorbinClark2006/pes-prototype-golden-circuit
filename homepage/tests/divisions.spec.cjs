@@ -21,7 +21,7 @@ test('three divisions immediately follow the unchanged-size journey', async ({ p
   await expect(page.locator('.pes-division h3')).toHaveText(['Copper', 'Components', 'Equipment Packages']);
   await expect(page.locator('#pes-copper .pes-home-cta')).toHaveAttribute('href', '/copper-bus-bar/');
   await expect(page.locator('#pes-components .pes-home-cta')).toHaveAttribute('href', '/components/');
-  await expect(page.locator('#pes-equipment .pes-home-cta')).toHaveAttribute('href', '/pes-line-sheet/');
+  await expect(page.locator('#pes-equipment .pes-home-cta')).toHaveAttribute('href', '/equipment-packages/');
   expect(errors).toEqual([]);
 });
 
@@ -51,7 +51,7 @@ test('all three division links, keyboard focus and destination clicks work', asy
   await expect(primary).toBeFocused();
   await expect(primary).toHaveCSS('outline-style', 'solid');
   await primary.press('Enter');
-  await expect(page).toHaveURL(/\/pes-line-sheet\/$/);
+  await expect(page).toHaveURL(/\/equipment-packages\/$/);
   await expect(page.getByRole('heading', { name: 'Equipment packages', exact: true })).toBeVisible();
 });
 

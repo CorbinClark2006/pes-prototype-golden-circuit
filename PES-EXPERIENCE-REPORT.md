@@ -4,6 +4,43 @@ Updated: December 7, 2026
 
 ## Status
 
+### Supplied equipment catalog and on-page Components products
+
+Integrated all 26 supplied equipment records into a new `/equipment-packages/`
+hub and individual crawlable detail pages. Preserved supplied descriptions,
+configurations, RFQ requirements and related-product relationships. Overview
+cards use source-derived opening sentences rather than full text blocks.
+Imported all 27 supplied WebP images without upscaling the source files.
+Public data excludes internal sourcing/approval worksheets and unverified OEM
+candidates. Supplied equipment imagery is representative; production requires
+approved model selection and image permissions.
+
+Components now displays ten individual product cards directly on the page,
+with exact original names, technical tags, descriptions and product artwork:
+six protection/safety products and four cabling/connectivity products. The
+earlier category-summary layout is superseded. Both catalogs retain styled,
+disabled brochure controls until real PDFs are supplied.
+
+Updated homepage, header/mobile navigation and footer Equipment Packages links.
+The original PES Line Sheet, original anchors and manufacturer directory remain
+available. Search includes 45 public destinations; export covers 72 documents.
+No journey source or compiled 3D asset was modified.
+
+Validation includes exact source-content comparison for all ten Components
+products, all 26 supplied equipment descriptions/configurations/RFQ lists and
+related links, desktop/tablet/390px/320px layouts, product image loading, email
+quote actions, search navigation, original route/content preservation and
+project-prefix export checks. Focused catalog checks pass across Chrome, Firefox,
+desktop WebKit and mobile WebKit. Export verification reports no missing local
+assets or uncaught browser errors across all 72 documents.
+Final focused run: 32 catalog checks across four browser profiles, 16 original-site
+Chrome integration checks, and six homepage division checks passed. Shared builder
+lint and diff whitespace checks passed. An independent visual review led to tighter
+native-resolution Components image frames, compact mobile equipment listings and
+a sticky category menu. Its overlap with the returning header was fixed and is
+covered by actual header/menu/target-heading bounding-box assertions in all four
+browser profiles.
+
 ### Components destination correction
 
 Added `/components/` as a dedicated division landing page, separate from the

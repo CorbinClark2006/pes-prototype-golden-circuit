@@ -81,9 +81,19 @@
     "route": "/components/",
     "title": "Components",
     "headings": [
-      "Protection & safety",
-      "Cabling & connectivity",
-      "Manufacturer directory"
+      "Protection & Safety",
+      "Protection Equipment",
+      "Ground Fault Systems",
+      "Interlocking Systems",
+      "IR Windows",
+      "Partial Discharge Testing",
+      "GracePorts & GraceSense",
+      "Cabling & Connectivity",
+      "Cabling",
+      "Cable Tray",
+      "Cable Cleats",
+      "LV Plugs & Receptacles",
+      "Find the right component."
     ],
     "forms": []
   },
@@ -202,6 +212,407 @@
         "action": null
       }
     ]
+  },
+  {
+    "route": "/equipment-packages/800vdc-sidecar/",
+    "title": "800 VDC Power Sidecars",
+    "headings": [
+      "800 VDC Power Sidecars",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Power Distribution Units",
+      "Liquid Cooling",
+      "Custom Control Panel Solutions"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/ais-rmu/",
+    "title": "Air-Insulated Ring Main Units",
+    "headings": [
+      "Air-Insulated Ring Main Units",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Gas-Insulated Ring Main Units",
+      "MV Switchgear",
+      "Transformers"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/ats/",
+    "title": "Automatic Transfer Switches",
+    "headings": [
+      "Automatic Transfer Switches",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Generator Packages",
+      "UPS Systems",
+      "Static Transfer Switches"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/busway/",
+    "title": "Busway",
+    "headings": [
+      "Busway",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "LV Switchboards",
+      "Remote Power Panels",
+      "Cable Whips"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/cable-whips/",
+    "title": "Cable Whips",
+    "headings": [
+      "Cable Whips",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Busway",
+      "Power Distribution Units",
+      "Remote Power Panels"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/cdu/",
+    "title": "Coolant Distribution Units",
+    "headings": [
+      "Coolant Distribution Units",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Liquid Cooling",
+      "IT Cooling",
+      "800 VDC Power Sidecars"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/custom-control-panels/",
+    "title": "Custom Control Panel Solutions",
+    "headings": [
+      "Custom Control Panel Solutions",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Electrical Skid Solutions",
+      "E-House Solutions",
+      "Energy Storage Systems"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/e-houses/",
+    "title": "E-House Solutions",
+    "headings": [
+      "E-House Solutions",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Electrical Skid Solutions",
+      "Power Distribution Centers",
+      "MV Switchgear"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/energy-storage/",
+    "title": "Energy Storage Systems",
+    "headings": [
+      "Energy Storage Systems",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "UPS Systems",
+      "Generator Packages",
+      "Custom Control Panel Solutions"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/generator-docking-stations/",
+    "title": "Generator Docking Stations",
+    "headings": [
+      "Generator Docking Stations",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Generator Packages",
+      "Automatic Transfer Switches",
+      "Load Banks"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/generators/",
+    "title": "Generator Packages",
+    "headings": [
+      "Generator Packages",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Automatic Transfer Switches",
+      "Generator Docking Stations",
+      "Load Banks"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/gis-rmu/",
+    "title": "Gas-Insulated Ring Main Units",
+    "headings": [
+      "Gas-Insulated Ring Main Units",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Air-Insulated Ring Main Units",
+      "MV Switchgear",
+      "Transformers"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/hot-aisle-containment/",
+    "title": "Hot Aisle Containment",
+    "headings": [
+      "Hot Aisle Containment",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "IT Cooling",
+      "Liquid Cooling",
+      "Coolant Distribution Units"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/",
+    "title": "Equipment packages",
+    "headings": [
+      "Electrical distribution",
+      "Transformers",
+      "LV Panelboards",
+      "LV Switchboards",
+      "Remote Power Panels",
+      "Power Distribution Units",
+      "MV Switchgear",
+      "Gas-Insulated Ring Main Units",
+      "Air-Insulated Ring Main Units",
+      "Busway",
+      "Cable Whips",
+      "Modular power",
+      "Electrical Skid Solutions",
+      "E-House Solutions",
+      "Power Distribution Centers",
+      "Custom Control Panel Solutions",
+      "Backup power & resilience",
+      "UPS Systems",
+      "Energy Storage Systems",
+      "Load Banks",
+      "Generator Packages",
+      "Generator Docking Stations",
+      "Automatic Transfer Switches",
+      "Static Transfer Switches",
+      "Data hall & cooling",
+      "800 VDC Power Sidecars",
+      "Hot Aisle Containment",
+      "Liquid Cooling",
+      "IT Cooling",
+      "Coolant Distribution Units"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/it-cooling/",
+    "title": "IT Cooling",
+    "headings": [
+      "IT Cooling",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Hot Aisle Containment",
+      "Liquid Cooling",
+      "Coolant Distribution Units"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/liquid-cooling/",
+    "title": "Liquid Cooling",
+    "headings": [
+      "Liquid Cooling",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Coolant Distribution Units",
+      "IT Cooling",
+      "800 VDC Power Sidecars"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/load-banks/",
+    "title": "Load Banks",
+    "headings": [
+      "Load Banks",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Generator Packages",
+      "Generator Docking Stations",
+      "UPS Systems"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/lv-panelboards/",
+    "title": "LV Panelboards",
+    "headings": [
+      "LV Panelboards",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "LV Switchboards",
+      "Remote Power Panels",
+      "Cable Whips"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/lv-switchboards/",
+    "title": "LV Switchboards",
+    "headings": [
+      "LV Switchboards",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Transformers",
+      "LV Panelboards",
+      "Busway"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/mv-switchgear/",
+    "title": "MV Switchgear",
+    "headings": [
+      "MV Switchgear",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Transformers",
+      "Gas-Insulated Ring Main Units",
+      "Air-Insulated Ring Main Units"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/pdc/",
+    "title": "Power Distribution Centers",
+    "headings": [
+      "Power Distribution Centers",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "E-House Solutions",
+      "Electrical Skid Solutions",
+      "MV Switchgear"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/pdu/",
+    "title": "Power Distribution Units",
+    "headings": [
+      "Power Distribution Units",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Remote Power Panels",
+      "UPS Systems",
+      "Busway"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/rpp/",
+    "title": "Remote Power Panels",
+    "headings": [
+      "Remote Power Panels",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Power Distribution Units",
+      "Busway",
+      "Cable Whips"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/skids/",
+    "title": "Electrical Skid Solutions",
+    "headings": [
+      "Electrical Skid Solutions",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "E-House Solutions",
+      "Power Distribution Centers",
+      "LV Switchboards"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/sts/",
+    "title": "Static Transfer Switches",
+    "headings": [
+      "Static Transfer Switches",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "UPS Systems",
+      "Power Distribution Units",
+      "Automatic Transfer Switches"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/transformers/",
+    "title": "Transformers",
+    "headings": [
+      "Transformers",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "MV Switchgear",
+      "LV Switchboards",
+      "Busway"
+    ],
+    "forms": []
+  },
+  {
+    "route": "/equipment-packages/ups/",
+    "title": "UPS Systems",
+    "headings": [
+      "UPS Systems",
+      "Configurations",
+      "What to include in your RFQ",
+      "Related equipment",
+      "Static Transfer Switches",
+      "Automatic Transfer Switches",
+      "Energy Storage Systems"
+    ],
+    "forms": []
   },
   {
     "route": "/f/",

@@ -7,6 +7,14 @@ export function renderBrochurePreview() {
 }
 
 export const pageHeroes = {
+  'equipment-packages': {
+    title: 'Equipment packages',
+    copy: 'Source electrical distribution, backup power, factory-built modules and data hall equipment through Power Electric Supply.',
+    image: `${assets}equipment/electrical-gallery.webp`,
+    alt: 'Electrical switchgear lineup in a distribution facility',
+    action: ['Explore equipment', '#pes-product-details'],
+    links: [['Electrical distribution', '#equipment-distribution'], ['Modular power', '#equipment-modular'], ['Backup power', '#equipment-backup'], ['Data hall & cooling', '#equipment-cooling']],
+  },
   'components': {
     title: 'Components',
     copy: 'Protection, connections, grounding and controls.',
@@ -27,7 +35,7 @@ export const pageHeroes = {
     links: [['Copper calculator', '/calculator/'], ['Material & finishes', '#pes-product-details'], ['Fabrication services', '#pes-product-details']],
   },
   'pes-line-sheet': {
-    title: 'Equipment packages',
+    title: 'PES line sheet',
     copy: 'Distribution, critical power, protection and cabling for mission-critical facilities, sourced and coordinated by one U.S.-based team.',
     image: `${homepage}equipment-lineup-1600.webp`,
     small: `${homepage}equipment-lineup-800.webp`,
@@ -62,7 +70,7 @@ export const pageHeroes = {
     small: `${homepage}equipment-room-1000.webp`,
     alt: 'Medium-voltage electrical distribution equipment',
     action: ['Request a quote', '/contact/'],
-    links: [['Why GIS / RMU?', '#pes-product-details'], ['Equipment packages', '/pes-line-sheet/'], ['Data center', '/data-center/']],
+    links: [['Why GIS / RMU?', '#pes-product-details'], ['Equipment packages', '/equipment-packages/'], ['Data center', '/data-center/']],
   },
   'company-profile': {
     title: 'Where innovation meets power.',

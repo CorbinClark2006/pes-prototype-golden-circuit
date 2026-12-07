@@ -3,8 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '../journey/node_modules/playwright/index.mjs';
 import { pageHeroes, renderPageHero, renderBrochurePreview } from './page-heroes.mjs';
+import { buildProductPages } from './product-pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const productRoutes = await buildProductPages(root);
 const excluded = new Set(['site', 'homepage', 'journey', 'journey-build', 'wp-content', 'wp-includes', 'employee_bios', '_site']);
 const routes = [];
 const locations = [
@@ -31,6 +33,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   }
 }
 routes.push('original-home.html');
+routes.push(...productRoutes);
 routes.sort();
 const header = await readFile(path.join(root, 'site/header.html'), 'utf8');
 const footer = (await readFile(path.join(root, 'homepage/partials/footer.html'), 'utf8'))
@@ -63,7 +66,7 @@ for (const markup of [header, footer, ...Object.values(reformatted), ...Object.k
     await access(path.join(root, pathname, pathname.endsWith('/') ? 'index.html' : ''));
   }
 }
-const publicRoutes = new Set(['components', 'copper-bus-bar', 'manufacturers', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'calculator', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile']);
+const publicRoutes = new Set(['equipment-packages', 'components', 'copper-bus-bar', 'manufacturers', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'calculator', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile']);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
 const index = [];
@@ -87,7 +90,7 @@ try {
         forms: [...doc.querySelectorAll('form')].map((el) => ({ method: el.method, action: el.getAttribute('action') })),
       };
     }, { source: html, formatted: reformatted[file] });
-    const route = file === 'original-home.html' ? '/original-home.html' : `/${file.split('/')[0]}/`;
+    const route = file === 'original-home.html' ? '/original-home.html' : `/${file.slice(0, -'index.html'.length)}`;
     inventory.push({ route, title: info.title, headings: info.headings, forms: info.forms });
     if (publicRoutes.has(file.split('/')[0])) {
       index.push({ title: info.title, url: route, text: info.text });
@@ -112,7 +115,7 @@ try {
         ? attributes.replace(/\bclass=(["'])(.*?)\1/, (match, quote, classes) => `class=${quote}${classes.replace(/\bpes-(?:page|reformatted-page)\b/g, '').trim()} pes-page${reformatted[file] ? ' pes-reformatted-page' : ''}${quote}`)
         : `${attributes} class="pes-page"`;
       const cleanAttrs = attrs.replace(/\sdata-pes-(?:route|image-page)="[^"]*"/g, '');
-      const routeName = file.split('/')[0].replace('.html', '');
+      const routeName = file.replace(/\/index\.html$|\.html$/g, '');
       return `<body${cleanAttrs} data-pes-route="${routeName}"${pageHeroes[routeName] ? ' data-pes-image-page="true"' : ''}>${block('header', `<a class="pes-site-skip" href="#pes-page-main">Skip to content</a><header id="pes-site-header">${header}</header>${renderPageHero(routeName)}${routeName === 'pes-line-sheet' ? `<template id="pes-brochure-template">${renderBrochurePreview()}</template>` : ''}${pageHeroes[routeName] ? '<span id="pes-product-details" tabindex="-1"></span>' : ''}${reformatted[file] ?? ''}`)}`;
     });
     const contentMatch = html.match(/<main\b[^>]*>/);
