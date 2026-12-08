@@ -133,7 +133,8 @@ test('shared homepage header changes no scene styles or viewport dimensions', as
   await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'false');
   const result = await page.evaluate(() => {
     const world = document.querySelector('.world');
-    const elements = [world, ...world.querySelectorAll('*')];
+    // The headline deliberately uses the header offset so it stays above the fold; it is checked separately below.
+    const elements = [world, ...world.querySelectorAll('*')].filter((el) => !el.closest('.stage-caption'));
     const snapshot = () => elements.map((el) => ({
       bounds: (() => {
         const bounds = el.getBoundingClientRect();
@@ -152,6 +153,10 @@ test('shared homepage header changes no scene styles or viewport dimensions', as
     return JSON.stringify(before) === JSON.stringify(after);
   });
   expect(result).toBe(true);
+  const headline = await page.locator('#stage-caption').boundingBox();
+  const viewport = page.viewportSize();
+  expect(headline.y + headline.height).toBeLessThanOrEqual(viewport.height);
+  expect(headline.x + headline.width).toBeLessThanOrEqual(viewport.width);
 });
 
 test('image-only location content is readable text using the verified original addresses', async ({ page }) => {

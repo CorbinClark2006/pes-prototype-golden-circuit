@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@font-face { font-family: "PES Journey Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("/homepage/assets/anton-400.woff2") format("woff2"); }
 
 :root { font-family: "DM Sans", Arial, sans-serif; color: #d6d6d6; background: #fff; font-synthesis: none; color-scheme: dark; accent-color: #d2ae36; }
 * { box-sizing: border-box; }
@@ -26,9 +27,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d2ae36; outline-offs
 .world { position: relative; flex: 1; min-height: 0; isolation: isolate; }
 .scene { position: absolute; inset: 0; overflow: hidden; }
 .scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
-.stage-caption { position: absolute; z-index: 1; left: 5%; bottom: max(42px, env(safe-area-inset-bottom)); max-width: min(950px, 80%); pointer-events: none; opacity: 0; }
-.caption-logo { display: block; width: clamp(82px, 7vw, 108px); height: auto; margin: 0 0 20px -14px; }
-.stage-title { margin: 0; font-family: Manrope, Arial, sans-serif; font-size: clamp(42px, 6.4vw, 100px); font-weight: 800; line-height: 1.02; letter-spacing: -.055em; color: #f0f0f0; text-wrap: balance; text-shadow: 0 2px 24px #0009; }
+.stage-caption { position: absolute; z-index: 1; right: clamp(24px, 5vw, 88px); bottom: calc(max(clamp(28px, 5vh, 56px), env(safe-area-inset-bottom)) + var(--pes-header-extra, 0px)); display: flex; flex-direction: column; align-items: flex-start; max-width: calc(100% - 48px); pointer-events: none; opacity: 0; transition: opacity .9s ease .15s; }
+.stage-caption.is-ready { opacity: 1; }
+.caption-logo { display: block; width: clamp(76px, 6.4vw, 112px); height: auto; margin: 0 0 clamp(12px, 1.3vw, 20px) -6px; }
+.stage-title { margin: 0; font-family: "PES Journey Anton", Anton, Impact, "Arial Narrow", sans-serif; font-size: clamp(64px, 8vw, 132px); font-weight: 400; line-height: .9; letter-spacing: .01em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 30px #000b; }
+.stage-title span { display: block; color: #d4af37; }
 .scene-loading { position: absolute; inset: 0; z-index: 3; background: #000; display: grid; place-items: center; }
 .loading-mark { width: 35px; height: 35px; border: 1px solid #333; border-top-color: #d2ae36; border-radius: 50%; animation: loading-turn 1.2s linear infinite; }
 @keyframes loading-turn { to { transform: rotate(360deg); } }
@@ -48,8 +51,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d2ae36; outline-offs
   .navigation { display: none; }
   .menu-toggle { display: grid; gap: 5px; margin-left: auto; }
   .menu-toggle span { width: 23px; height: 1px; background: #ddd; }
-  .stage-caption { max-width: calc(90% - 54px); bottom: max(30px, env(safe-area-inset-bottom)); }
-  .stage-title { font-size: clamp(38px, 10.5vw, 64px); }
-  .caption-logo { margin-bottom: 14px; }
+  .stage-caption { right: 20px; max-width: calc(100% - 40px); bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--pes-header-extra, 0px)); }
+  .stage-title { font-size: clamp(48px, 15vw, 76px); }
+  .caption-logo { width: 64px; margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; animation: none !important; } }

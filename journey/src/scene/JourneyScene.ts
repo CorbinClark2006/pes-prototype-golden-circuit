@@ -4,11 +4,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createMaterials } from './materials';
 import { createInfrastructure } from './infrastructure';
 import { EnergyPath } from './energy';
-import { JourneyTimeline, revealStart, type TimelineState } from './timeline';
+import { JourneyTimeline, loopDuration, loopStart, loopStartStage, playbackSpeed, revealStart, type TimelineState } from './timeline';
 import { CameraDirector, cameraFieldOfView } from './camera';
 import { ElectricalRoute } from './route';
 import type { Equipment } from './equipment';
-import { journeyDuration, stages } from '../content';
+import { stages } from '../content';
 import { renderQuality } from './quality';
 import { CameraPathError } from './camera-space';
 import { FocusLighting, loopVisibility } from './focus-lighting';
@@ -164,7 +164,7 @@ export class JourneyScene {
       this.followLight.position.copy(this.camera.position).add(new THREE.Vector3(0, 2, 0));
       this.focusLighting.center.value.copy(this.manual ? this.selected?.center ?? this.controls.target : pulse);
       this.focusLighting.radius.value.set(this.manual ? 8 : 3, this.manual ? 20 : 9);
-      this.focusLighting.visibility.value = this.manual ? 1 : loopVisibility(state.elapsed, journeyDuration);
+      this.focusLighting.visibility.value = this.manual ? 1 : loopVisibility(state.elapsed - loopStart, loopDuration);
       const active = this.selected ?? this.equipment.find((item) => item.id === state.equipmentId);
       const activeRun = this.route.runs.find((run) => routeProgress >= run.start && routeProgress <= run.end);
       const flowMode = activeRun?.kind === 'magnetic' ? 'magnetic' : activeRun?.kind === 'internal' ? 'internal' : 'external';
@@ -220,7 +220,7 @@ export class JourneyScene {
 
   previous(): void {
     const state = this.timeline.state;
-    this.seekStage(state.elapsed >= revealStart ? stages.length - 1 : Math.max(0, state.stage - 1));
+    this.seekStage(state.elapsed >= revealStart ? stages.length - 1 : Math.max(loopStartStage, state.stage - 1));
   }
 
   start(): void {
@@ -260,7 +260,7 @@ export class JourneyScene {
     this.container.classList.remove('is-manual');
   }
 
-  cycleSpeed(): void { this.timeline.speed = this.timeline.speed === 1 ? 2 : this.timeline.speed === 2 ? 4 : 1; }
+  cycleSpeed(): void { this.timeline.speed = this.timeline.speed === playbackSpeed ? playbackSpeed * 2 : this.timeline.speed === playbackSpeed * 2 ? playbackSpeed * 4 : playbackSpeed; }
 
   get inspectableEquipment(): readonly Equipment[] { return this.equipment; }
 

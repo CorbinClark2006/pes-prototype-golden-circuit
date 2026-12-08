@@ -18,6 +18,11 @@ export interface TimelineState {
 
 export const stageStarts = stages.map((_, index) => stages.slice(0, index).reduce((sum, stage) => sum + stage.duration, 0));
 export const revealStart = stages.reduce((sum, stage) => sum + stage.duration, 0);
+// The homepage loop runs from the transformer to the rack; earlier chapters remain in the world but are not replayed.
+export const loopStartStage = stages.findIndex((stage) => stage.id === 'transformation');
+export const loopStart = stageStarts[loopStartStage];
+export const loopDuration = journeyDuration - loopStart;
+export const playbackSpeed = 1.5;
 const durations = stages.map((stage, index) => index === stages.length - 1 ? journeyDuration - stageStarts[index] : stage.duration);
 const speeds = routeSections.map((section, index) => section.length / durations[index]);
 const boundarySpeeds = [speeds[0], ...speeds.slice(1).map((speed, index) => 2 * speed * speeds[index] / (speed + speeds[index])), speeds.at(-1)!];
@@ -48,20 +53,23 @@ export function sampleTimeline(elapsed: number, playing = false): TimelineState 
 }
 
 export class JourneyTimeline {
-  elapsed = 0;
+  elapsed = loopStart;
   playing: boolean;
-  speed = 1;
+  speed = playbackSpeed;
 
   constructor(reducedMotion: boolean) { this.playing = !reducedMotion; }
 
   update(delta: number): TimelineState {
-    if (this.playing) this.elapsed = (this.elapsed + delta * this.speed) % journeyDuration;
+    if (this.playing) {
+      this.elapsed += delta * this.speed;
+      if (this.elapsed >= journeyDuration) this.elapsed = loopStart + (this.elapsed - journeyDuration) % loopDuration;
+    }
     return this.state;
   }
 
   get state(): TimelineState { return sampleTimeline(this.elapsed, this.playing); }
 
-  seek(time: number): void { this.elapsed = clamp(time, 0, journeyDuration); }
-  seekStage(index: number): void { this.seek(index >= stages.length ? revealStart : stageStarts[clamp(index, 0, stages.length - 1)]); }
-  restart(): void { this.elapsed = 0; this.playing = true; }
+  seek(time: number): void { this.elapsed = clamp(time, loopStart, journeyDuration); }
+  seekStage(index: number): void { this.seek(index >= stages.length ? loopStart : stageStarts[clamp(index, loopStartStage, stages.length - 1)]); }
+  restart(): void { this.elapsed = loopStart; this.playing = true; }
 }

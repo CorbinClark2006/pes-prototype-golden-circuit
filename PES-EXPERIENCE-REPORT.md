@@ -104,6 +104,20 @@ feedback; the readable surface colors are covered by the focused tests.
   before launch. These requirements remain documented here, not displayed
   as annotations on the initial visitor-facing layouts.
 
+### Latest authorized change: From Plant to Plug loop and Data Center diagram
+
+- The journey now opens on the transformation stage and loops transformation ->
+  data center at 1.5x speed. One fixed bottom-right headline, "From Plant to
+  Plug", with the POWER logo replaces per-stage titles. Renderer, models, camera
+  rail and lighting are unchanged. The earlier protected-file hash baseline is
+  intentionally superseded for the wrapper and timeline files.
+- The Data Center power-path diagram is moved directly below the hero at runtime.
+- Homepage polish: black navigation strip, framed featured products (phone
+  carousel), white manufacturer tiles, entrance reveals; no content removed.
+- Verified: 27 unit tests, lint, typecheck, 32 journey browser checks, 64
+  homepage browser checks and the full site suite across Chrome, Firefox,
+  WebKit and mobile WebKit.
+
 ### Latest authorized change: remove pause button and open up the header
 
 - Removed the visible pause/resume button and its DOM references/styles from

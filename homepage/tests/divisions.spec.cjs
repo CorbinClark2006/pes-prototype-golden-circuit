@@ -65,10 +65,20 @@ test('responsive content is readable and original images load without layout ove
       await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
     const result = await page.locator('#pes-home-content').evaluate((root) => {
-      const outside = [...root.querySelectorAll('h2, h3, p, a, img')].filter((el) => {
+      // Phone carousels may place later cards off-screen, but only inside a scroller that itself fits.
+      const scroller = (el) => {
+        for (let node = el.parentElement; node && node !== root; node = node.parentElement) {
+          if (/auto|scroll/.test(getComputedStyle(node).overflowX)) return node;
+        }
+        return null;
+      };
+      const outsideViewport = (el) => {
         const bounds = el.getBoundingClientRect();
         return bounds.width > 0 && (bounds.left < -1 || bounds.right > innerWidth + 1);
-      }).map((el) => el.tagName + ':' + (el.textContent || el.getAttribute('alt')).slice(0, 60));
+      };
+      const outside = [...root.querySelectorAll('h2, h3, p, a, img')].map((el) => scroller(el) || el)
+        .filter(outsideViewport)
+        .map((el) => el.tagName + ':' + (el.textContent || el.getAttribute('alt') || el.getAttribute('aria-label') || el.className).slice(0, 60));
       return { overflow: document.documentElement.scrollWidth > innerWidth, outside };
     });
     expect(result, `Viewport ${width}px`).toEqual({ overflow: false, outside: [] });

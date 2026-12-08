@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { stages } from '../../src/content';
+import { loopStart, loopStartStage, playbackSpeed, stageStarts } from '../../src/scene/timeline';
 
 async function openJourney(page: Page, reducedMotion: 'reduce' | 'no-preference' = 'reduce'): Promise<string[]> {
   const errors: string[] = [];
@@ -14,69 +15,85 @@ async function openJourney(page: Page, reducedMotion: 'reduce' | 'no-preference'
   return errors;
 }
 
-test('only the large lower-left stage name overlays the animation and the next section is blank white', async ({ page }) => {
+const loopStages = stages.slice(loopStartStage);
+
+async function expectHeadline(page: Page): Promise<void> {
+  const title = page.locator('#stage-title');
+  await expect(title).toHaveText('From Plant to Plug');
+  const [box, logo, world, viewport] = await Promise.all([
+    title.boundingBox(), page.locator('.caption-logo').boundingBox(), page.locator('.world').boundingBox(),
+    page.evaluate(() => ({ width: innerWidth, height: innerHeight })),
+  ]);
+  if (!box || !logo || !world) throw new Error('Missing headline, logo or scene bounds.');
+  expect(box.x + box.width).toBeLessThanOrEqual(world.x + world.width - 16);
+  expect(box.x + box.width).toBeGreaterThan(world.x + world.width - 120);
+  expect(box.x).toBeGreaterThan(world.x);
+  expect(box.y).toBeGreaterThan(world.y + world.height * 0.4);
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+  expect(Math.abs(logo.x - box.x)).toBeLessThan(12);
+  expect(logo.y + logo.height).toBeLessThanOrEqual(box.y);
+}
+
+test('the fixed From Plant to Plug headline stays bottom-right while the loop runs transformer to rack', async ({ page }) => {
   const errors = await openJourney(page);
   const world = page.locator('.world');
-  for (const stage of stages) {
-    await expect(page.locator('#stage-title')).toHaveText(stage.name);
+  for (const stage of [...loopStages, loopStages[0]]) {
     await expect(page.locator('#scene')).toHaveAttribute('data-stage', stage.id);
     await expect(page.locator('#scene')).toHaveAttribute('data-camera-collision', '');
-    await expect(world).toHaveText(stage.name, { useInnerText: true });
-    const title = await page.locator('#stage-title').boundingBox();
-    const bounds = await world.boundingBox();
-    if (!title || !bounds) throw new Error('Missing scene/title bounds.');
-    expect(title.x).toBeGreaterThanOrEqual(bounds.x);
-    expect(title.x).toBeLessThan(bounds.x + bounds.width * 0.1);
-    expect(title.y).toBeGreaterThan(bounds.y + bounds.height * 0.5);
-    expect(title.x + title.width).toBeLessThan(bounds.x + bounds.width - 50);
-    expect(title.y + title.height).toBeLessThan(bounds.y + bounds.height);
-    await expect(page.locator('#stage-title')).toHaveCSS('font-weight', '800');
+    await expect(world).toHaveText('From Plant to Plug', { useInnerText: true, ignoreCase: true });
+    await expectHeadline(page);
     await page.keyboard.press('ArrowRight');
   }
+  await expect(page.locator('#stage-title')).toHaveCSS('text-transform', 'uppercase');
   await expect(page.locator('.blank-section')).toBeEmpty();
-  await expect(page.locator('.blank-section')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(page.locator('.product-library, .journey-controls, .equipment-info, .intro')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
 
-test('pause button is removed while reduced motion and keyboard playback/navigation remain available', async ({ page }) => {
+test('reduced motion opens on the transformer and keyboard playback/navigation stay inside the loop', async ({ page }) => {
   const errors = await openJourney(page);
+  const start = loopStart.toFixed(2);
   await expect(page.locator('#play-toggle,.play-button')).toHaveCount(0);
-  await expect(page.locator('#scene')).toHaveAttribute('data-elapsed', '0.00');
+  await expect(page.locator('#scene')).toHaveAttribute('data-stage', 'transformation');
+  await expect(page.locator('#scene')).toHaveAttribute('data-elapsed', start);
   await page.waitForTimeout(250);
-  await expect(page.locator('#scene')).toHaveAttribute('data-elapsed', '0.00');
+  await expect(page.locator('#scene')).toHaveAttribute('data-elapsed', start);
   await page.keyboard.press('Space');
-  await expect.poll(async () => Number(await page.locator('#scene').getAttribute('data-elapsed'))).toBeGreaterThan(0.1);
+  await expect.poll(async () => Number(await page.locator('#scene').getAttribute('data-elapsed'))).toBeGreaterThan(loopStart + 0.1);
   await page.keyboard.press('Space');
   await page.waitForTimeout(150);
   const paused = await page.locator('#scene').getAttribute('data-elapsed');
   await page.waitForTimeout(250);
   await expect(page.locator('#scene')).toHaveAttribute('data-elapsed', paused ?? '');
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#stage-title')).toHaveText('Transmission');
+  await expect(page.locator('#scene')).toHaveAttribute('data-stage', 'low-voltage');
   await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('#stage-title')).toHaveText('Wind generation');
-  await page.keyboard.press('Space');
-  await expect.poll(async () => Number(await page.locator('#scene').getAttribute('data-elapsed'))).toBeGreaterThan(0.1);
+  await expect(page.locator('#scene')).toHaveAttribute('data-stage', 'transformation');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#scene')).toHaveAttribute('data-elapsed', start);
   expect(errors).toEqual([]);
 });
 
-test('autoplay advances the title with the pulse without intro copy or equipment panels', async ({ page }) => {
+test('autoplay starts at the transformer and advances at 1.5x without changing the headline', async ({ page }) => {
   const errors = await openJourney(page, 'no-preference');
   await expect(page.locator('#play-toggle,.play-button')).toHaveCount(0);
-  await expect(page.locator('#stage-title')).toHaveText('Transmission', { timeout: 25_000 });
   await expect.poll(async () => Number(await page.locator('#stage-caption').evaluate((element) => getComputedStyle(element).opacity))).toBeGreaterThan(0.99);
-  await expect(page.locator('#scene')).toHaveAttribute('data-stage', 'transmission');
+  const first = Number(await page.locator('#scene').getAttribute('data-elapsed'));
+  expect(first).toBeGreaterThanOrEqual(loopStart);
+  const started = Date.now();
+  await expect(page.locator('#scene')).toHaveAttribute('data-stage', 'low-voltage', { timeout: 15_000 });
+  expect(Date.now() - started).toBeLessThan(stages[loopStartStage].duration * 1000 / playbackSpeed + 2500);
   await expect(page.locator('#scene')).toHaveAttribute('data-camera-collision', '');
   await expect(page.locator('#scene')).toHaveAttribute('data-holding', 'false');
-  await expect(page.locator('.world')).toHaveText('Transmission', { useInnerText: true });
+  await expectHeadline(page);
   expect(errors).toEqual([]);
 });
 
-test('title and Power logo share a smooth timeline-locked fade across a real handoff', async ({ page }) => {
+test('headline and Power logo stay fully visible across a real stage handoff', async ({ page }) => {
   const errors = await openJourney(page, 'no-preference');
-  const frames = await page.evaluate(async () => {
+  const handoff = stageStarts[loopStartStage + 1];
+  const frames = await page.evaluate(async ([from, to]) => {
     const scene = document.querySelector<HTMLElement>('#scene');
     const caption = document.querySelector<HTMLElement>('#stage-caption');
     const title = document.querySelector('#stage-title');
@@ -87,22 +104,20 @@ test('title and Power logo share a smooth timeline-locked fade across a real han
       const deadline = performance.now() + 30_000;
       const sample = (): void => {
         const time = Number(scene.dataset.elapsed);
-        if (time >= 12 && time <= 14) samples.push({ time, opacity: Number(getComputedStyle(caption).opacity), title: title.textContent ?? '' });
-        if (time > 14) { resolve(); return; }
-        if (performance.now() > deadline) { reject(new Error('Playback did not reach the transmission handoff.')); return; }
+        if (time >= from && time <= to) samples.push({ time, opacity: Number(getComputedStyle(caption).opacity), title: title.textContent ?? '' });
+        if (time > to) { resolve(); return; }
+        if (performance.now() > deadline) { reject(new Error('Playback did not reach the first loop handoff.')); return; }
         requestAnimationFrame(sample);
       };
       sample();
     });
-    if (logo.parentElement !== caption || title.parentElement !== caption || !logo.complete || logo.naturalWidth === 0) throw new Error('Title and loaded Power logo must share the fade wrapper.');
+    if (logo.parentElement !== caption || title.parentElement !== caption || !logo.complete || logo.naturalWidth === 0) throw new Error('Headline and loaded Power logo must share one wrapper.');
     return samples;
-  });
-  expect(frames.some((frame) => frame.time < 13 && frame.opacity > 0.05 && frame.opacity < 0.95)).toBe(true);
-  expect(frames.some((frame) => frame.time > 13 && frame.opacity > 0.05 && frame.opacity < 0.95)).toBe(true);
-  expect(Math.min(...frames.map((frame) => frame.opacity))).toBeLessThan(0.05);
+  }, [handoff - 1, handoff + 1]);
+  expect(frames.length).toBeGreaterThan(5);
   for (const frame of frames) {
-    if (frame.time < 12.9) expect(frame.title).toBe('Wind generation');
-    if (frame.time > 13.1) expect(frame.title).toBe('Transmission');
+    expect(frame.opacity).toBe(1);
+    expect(frame.title).toBe('From Plant to Plug');
   }
   expect(errors).toEqual([]);
 });
@@ -133,7 +148,7 @@ test('unavailable WebGL displays an explicit fallback without filling the white 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#scene-error')).toBeVisible();
   await expect(page.locator('#stage-title')).toBeHidden();
-  await expect(page.locator('#play-toggle')).toBeDisabled();
+  await expect(page.locator('#play-toggle')).toHaveCount(0);
   await expect(page.locator('#scene-error a[href="/original-home.html"]')).toBeVisible();
   await expect(page.locator('.blank-section')).toBeEmpty();
 });

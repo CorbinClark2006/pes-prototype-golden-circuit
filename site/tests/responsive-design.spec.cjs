@@ -25,7 +25,7 @@ test('phone products keep images separate and line-sheet descriptions use full-w
         const image = card.querySelector('.pes-solution-image,.pes-dc__media').getBoundingClientRect();
         const copy = card.querySelector('h3,h4').getBoundingClientRect();
         const paragraph = card.querySelector('p:not(.pes-dc__tag)').getBoundingClientRect();
-        return { separate: card.classList.contains('pes-solution') ? image.right <= copy.left : image.bottom <= copy.top, copyWidth: paragraph.width, cardWidth: card.getBoundingClientRect().width };
+        return { separate: image.bottom <= copy.top, copyWidth: paragraph.width, cardWidth: card.getBoundingClientRect().width };
       }));
       expect(results.length).toBeGreaterThan(0);
       for (const result of results) {

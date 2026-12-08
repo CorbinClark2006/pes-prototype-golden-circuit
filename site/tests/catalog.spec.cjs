@@ -152,7 +152,7 @@ test('header hides on down-scroll, reveals on a small up-scroll and keeps engage
 
 test('narrow-phone introductions expose useful content and directory names stay whole',async({page})=>{
   await page.setViewportSize({width:320,height:740});
-  for(const [route,selector]of [['pes-line-sheet','.pes-dc__group-head'],['data-center','.pes-dc .stats']]){
+  for(const [route,selector]of [['pes-line-sheet','.pes-dc__group-head'],['data-center','.pes-dc .pes-dc-power-path']]){
     await page.goto(`/${route}/`);
     const first=page.locator(selector).first();
     expect(await first.evaluate(e=>e.getBoundingClientRect().top),`${route} useful content begins in the first viewport`).toBeLessThan(740);

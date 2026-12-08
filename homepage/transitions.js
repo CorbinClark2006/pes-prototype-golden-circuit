@@ -17,7 +17,13 @@ if (root && 'IntersectionObserver' in window) {
       observer.unobserve(target);
       entered.add(target);
       target.classList.add('pes-enter');
-      target.addEventListener('animationend', () => target.classList.remove('pes-enter'), { once: true });
+      const finish = (event) => {
+        // Child reveals also fire animationend; only the entrance on the target itself ends the state.
+        if (event.target !== target) return;
+        target.removeEventListener('animationend', finish);
+        target.classList.remove('pes-enter');
+      };
+      target.addEventListener('animationend', finish);
     }
   }, { threshold: 0.08 });
 

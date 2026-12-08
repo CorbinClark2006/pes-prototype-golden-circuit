@@ -381,3 +381,6 @@ body.pes-page[data-pes-route="f"] #page .elementor-element-6917cc6 img { width: 
 @media (prefers-reduced-motion: reduce) {
   #pes-site-header *, body.pes-page #primary, body.pes-page .pes-reformatted, body.pes-page #page .entry-content * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+body.pes-page #page .entry-content .pes-dc > .pes-dc-power-path > .wrap > .narrow > .num { display: none !important; }
+body.pes-page #page .entry-content .pes-dc .chain { align-items: stretch !important; }
+body.pes-page #page .entry-content .pes-dc .chain > button.step { height: 100% !important; justify-content: flex-start; }

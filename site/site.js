@@ -60,6 +60,13 @@ function initializePageContent() {
     section.classList.add('pes-collapsible');
     section.append(details);
   }
+  const hero = article.querySelector(':scope > .hero');
+  const powerPath = [...article.querySelectorAll(':scope > section')].find((section) => section.querySelector('.chain'));
+  if (hero && powerPath) {
+    // Lead with the interactive power-path drawing, ahead of the stats; the original markup and copy are unchanged.
+    powerPath.classList.add('pes-dc-power-path');
+    hero.before(powerPath);
+  }
 }
 
 initializePageContent();

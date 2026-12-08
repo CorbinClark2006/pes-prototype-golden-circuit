@@ -1,5 +1,3 @@
-import { stages } from './content';
-
 export const view = `
   <div class="experience" id="experience">
     <header class="header">
@@ -26,7 +24,7 @@ export const view = `
       </div>
       <div class="stage-caption" id="stage-caption">
         <img class="caption-logo" src="/wp-content/uploads/2026/04/cropped-Untitled-design-10-scaled-188x63.png" alt="Power">
-        <h1 class="stage-title" id="stage-title">${stages[0].name}</h1>
+        <h1 class="stage-title" id="stage-title">From Plant <span>to Plug</span></h1>
       </div>
       <div class="scene-error" id="scene-error" role="alert" hidden>
         <p id="error-message"></p>

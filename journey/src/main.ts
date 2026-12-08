@@ -1,5 +1,4 @@
 import './style.css';
-import { stages } from './content';
 import { view } from './view';
 import type { JourneyScene, JourneyState } from './scene/JourneyScene';
 
@@ -16,7 +15,6 @@ const container = required<HTMLDivElement>('#scene');
 const experience = required<HTMLDivElement>('#experience');
 const error = required<HTMLDivElement>('#scene-error');
 const loading = required<HTMLDivElement>('#scene-loading');
-const title = required<HTMLHeadingElement>('#stage-title');
 const caption = required<HTMLDivElement>('#stage-caption');
 const menuToggle = required<HTMLButtonElement>('.menu-toggle');
 const mobileMenu = required<HTMLElement>('#mobile-menu');
@@ -34,15 +32,13 @@ function showError(message: string): void {
   experience.classList.add('has-error');
 }
 
-function update(state: JourneyState): void {
+function update(_state: JourneyState): void {
   if (failed || disposed) return;
   if (!loading.hidden) {
     loading.hidden = true;
     container.setAttribute('aria-busy', 'false');
   }
-  const name = stages[state.caption.stage].name;
-  if (title.textContent !== name) title.textContent = name;
-  caption.style.opacity = String(state.caption.opacity);
+  if (!caption.classList.contains('is-ready')) caption.classList.add('is-ready');
 }
 
 menuToggle.addEventListener('click', () => {

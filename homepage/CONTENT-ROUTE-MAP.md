@@ -44,6 +44,8 @@ This supersedes earlier descriptions of visible preview notes below.
 ## Latest authorized header/control adjustment
 
 The visible journey pause/resume button is removed at the user's request.
+The journey now loops transformation -> data center at 1.5x with a single fixed
+"From Plant to Plug" headline (user-authorized change to the 3D opening).
 Reduced-motion behavior, keyboard playback and chapter navigation remain.
 Scene renderer, camera, lighting and models are unchanged.
 

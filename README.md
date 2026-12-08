@@ -95,6 +95,25 @@ homepage aliases and restricted/account pages). A shared header, search,
 mobile menu and footer use the same local Anton/Barlow fonts and
 white/black/gold palette. All existing routes remain.
 
+### Current journey: From Plant to Plug
+
+The user explicitly authorized changes to the 3D opening. It now starts at the
+transformation (power plant/transformer) stage and loops from there to the data
+center, skipping the earlier generation, transmission and substation chapters
+(`loopStart` = 48s of the 101s timeline; earlier route geometry stays in the
+world). Playback runs at 1.5x. Per-stage titles were replaced by one fixed
+headline, "From Plant to Plug" (second line gold, Anton), with the POWER logo
+above its left edge, held at the bottom right of the visible viewport for the
+whole loop. The journey declares its own font face so homepage styles cannot
+change it. Space still pauses/plays; arrow keys move between chapters inside
+the loop.
+
+The Data Center page moves its interactive "One partner for the entire power
+path" diagram directly under the hero at runtime (`site/site.js`); the copied
+HTML is unchanged. Homepage sections below the divisions gained a black
+navigation strip, framed product imagery (a swipe carousel on phones), white
+manufacturer tiles and restrained entrance reveals. Nothing was removed.
+
 ### Current header spacing and journey controls
 
 The latest user-authorized update removes the visible pause/resume button from
@@ -226,8 +245,8 @@ placement, visible career descriptions, distinct calculator shapes, actual
 text/surface contrast, keyboard disclosures and every copied route at desktop,
 tablet and phone widths.
 
-The finalized 3D scene is protected. Its source, compiled assets,
-viewport and behavior are unchanged; the header exception is described above.
+The 3D scene's renderer, models, camera rail and lighting are unchanged; the
+authorized loop, speed and headline changes and the header exception are described above.
 The new editorial content
 is a static sibling below the application, not part of the Three.js renderer.
 It introduces Copper, Components and Equipment Packages together immediately
@@ -334,15 +353,11 @@ require remote automation, developer settings or browser extensions.
 
 ## Cinematic journey
 
-The 1 minute 41 second cycle plays automatically, except when the device
-requests reduced motion. The current minimal presentation shows only the
-current section name in large bold type at the lower left of the animation,
-with the existing gold POWER logo above its left edge and an icon-only
-pause/resume button at the lower right. Title and logo fade out together
-over 0.65 seconds before each route handoff, then fade in over 0.65 seconds
-after it. Their opacity uses journey time, not CSS delays or independent
-timers: pausing freezes the fade, seeking selects the current cue immediately,
-and reduced motion displays labels without fades.
+The journey plays automatically at 1.5x, looping the 53-second transformation
+to data-center span (about 35 seconds), except when the device requests reduced
+motion. The only overlay is the fixed "From Plant to Plug" headline with the
+POWER logo, at the bottom right; it fades in once when the scene is ready.
+(Historical: the full cycle was 1 minute 41 seconds with per-stage titles.)
 
 Title cues follow the pulse's route rather than the camera chapter clock.
 Connecting feeders belong to their destination section: the transformer

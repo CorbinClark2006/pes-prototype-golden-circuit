@@ -195,6 +195,7 @@ body.pes-page .pes-image-credits a { color: #000; text-underline-offset: 4px; }
   .pes-hero-visual { min-height: 0; height: 144px; }
   .pes-hero-links { padding-inline: 20px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 20px; }
   .pes-hero-links a { font-size: 16px; line-height: 1.4; min-height: 44px; padding-block: 10px; }
+  .pes-hero-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   #pes-product-details,body.pes-page :is(.pes-dc__group,.pes-image-credits section) { scroll-margin-top: 90px; }
   body.pes-page #page .entry-content .pes-dc__group { padding-block: 36px !important; }
   body.pes-page[data-pes-route="pes-line-sheet"] #primary { padding-top: 16px !important; }

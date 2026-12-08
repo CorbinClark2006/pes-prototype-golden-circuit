@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { journeyDuration, stages } from '../src/content.ts';
-import { JourneyTimeline, sampleTimeline, stageStarts, revealStart } from '../src/scene/timeline.ts';
+import { JourneyTimeline, sampleTimeline, stageStarts, loopDuration, loopStart, loopStartStage, playbackSpeed } from '../src/scene/timeline.ts';
 import { ElectricalRoute, routeSections } from '../src/scene/route.ts';
 import { CameraDirector } from '../src/scene/camera.ts';
 
@@ -42,16 +42,22 @@ test('equipment internal paths connect, transformer windings have a non-conducti
   assert.ok(protectedFeeder?.points.some((point) => point[1] === 1.7), 'The LV feeder must pass through the breaker compartment, not just its top bus.');
 });
 
-test('automatic playback crosses all stages and wraps indefinitely with overflow preserved', () => {
+test('automatic playback starts at the transformer, loops to the rack and wraps with overflow preserved', () => {
   const timeline = new JourneyTimeline(false);
+  assert.equal(stages[loopStartStage].id, 'transformation');
+  assert.equal(timeline.elapsed, loopStart);
+  assert.equal(timeline.state.stage, loopStartStage);
+  assert.equal(timeline.speed, playbackSpeed);
+  assert.equal(playbackSpeed, 1.5);
+  timeline.speed = 1;
   const visited = new Set<number>();
-  for (let frame = 0; frame < journeyDuration * 60 * 2 + 10; frame++) visited.add(timeline.update(1 / 60).stage);
-  assert.equal(visited.size, 8);
-  assert.ok(Math.abs(timeline.elapsed - 1 / 6) < 1e-8);
+  for (let frame = 0; frame < loopDuration * 60 * 2 + 10; frame++) visited.add(timeline.update(1 / 60).stage);
+  assert.deepEqual([...visited].sort(), stages.map((_, index) => index).slice(loopStartStage));
+  assert.ok(Math.abs(timeline.elapsed - (loopStart + 1 / 6)) < 1e-8);
   assert.equal(timeline.playing, true);
   assert.equal(timeline.state.complete, false);
   timeline.seek(journeyDuration - 0.1);
-  assert.ok(Math.abs(timeline.update(0.35).elapsed - 0.25) < 1e-8);
+  assert.ok(Math.abs(timeline.update(0.35).elapsed - (loopStart + 0.25)) < 1e-8);
 });
 
 test('pulse speed remains positive and matches across chapter joins through the final rack', () => {
@@ -72,22 +78,24 @@ test('pulse speed remains positive and matches across chapter joins through the 
   }
 });
 
-test('pause, speed, seek, restart and reduced motion preserve timing', () => {
+test('pause, speed, seek, restart and reduced motion preserve timing within the loop', () => {
   const timeline = new JourneyTimeline(true);
-  assert.equal(timeline.update(1).elapsed, 0);
+  assert.equal(timeline.update(1).elapsed, loopStart);
   timeline.playing = true;
   timeline.speed = 4;
-  assert.equal(timeline.update(2).elapsed, 8);
+  assert.equal(timeline.update(2).elapsed, loopStart + 8);
   timeline.playing = false;
-  assert.equal(timeline.update(3).elapsed, 8);
-  timeline.seekStage(4);
-  assert.equal(timeline.state.stage, 4);
-  timeline.seekStage(8);
-  assert.equal(timeline.elapsed, revealStart);
+  assert.equal(timeline.update(3).elapsed, loopStart + 8);
+  timeline.seekStage(5);
+  assert.equal(timeline.state.stage, 5);
+  timeline.seekStage(0);
+  assert.equal(timeline.state.stage, loopStartStage);
+  timeline.seekStage(stages.length);
+  assert.equal(timeline.elapsed, loopStart);
   timeline.seek(10000);
   assert.equal(timeline.state.complete, false);
   timeline.restart();
-  assert.equal(timeline.elapsed, 0);
+  assert.equal(timeline.elapsed, loopStart);
   assert.equal(timeline.playing, true);
 });
 
