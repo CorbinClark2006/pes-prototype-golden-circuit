@@ -22,7 +22,7 @@ export const revealStart = stages.reduce((sum, stage) => sum + stage.duration, 0
 export const loopStartStage = stages.findIndex((stage) => stage.id === 'transformation');
 export const loopStart = stageStarts[loopStartStage];
 export const loopDuration = journeyDuration - loopStart;
-export const playbackSpeed = 1.5;
+export const playbackSpeed = 2.25;
 const durations = stages.map((stage, index) => index === stages.length - 1 ? journeyDuration - stageStarts[index] : stage.duration);
 const speeds = routeSections.map((section, index) => section.length / durations[index]);
 const boundarySpeeds = [speeds[0], ...speeds.slice(1).map((speed, index) => 2 * speed * speeds[index] / (speed + speeds[index])), speeds.at(-1)!];

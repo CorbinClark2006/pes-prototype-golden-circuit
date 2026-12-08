@@ -107,7 +107,7 @@ feedback; the readable surface colors are covered by the focused tests.
 ### Latest authorized change: From Plant to Plug loop and Data Center diagram
 
 - The journey now opens on the transformation stage and loops transformation ->
-  data center at 1.5x speed. One fixed bottom-right headline, "From Plant to
+  data center at 2.25x speed. One fixed bottom-left headline, "From Plant to
   Plug", with the POWER logo replaces per-stage titles. Renderer, models, camera
   rail and lighting are unchanged. The earlier protected-file hash baseline is
   intentionally superseded for the wrapper and timeline files.

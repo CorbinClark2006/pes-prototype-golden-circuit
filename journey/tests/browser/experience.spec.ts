@@ -25,16 +25,17 @@ async function expectHeadline(page: Page): Promise<void> {
     page.evaluate(() => ({ width: innerWidth, height: innerHeight })),
   ]);
   if (!box || !logo || !world) throw new Error('Missing headline, logo or scene bounds.');
+  expect(box.x).toBeGreaterThanOrEqual(world.x + 16);
+  expect(box.x).toBeLessThan(world.x + 100);
   expect(box.x + box.width).toBeLessThanOrEqual(world.x + world.width - 16);
-  expect(box.x + box.width).toBeGreaterThan(world.x + world.width - 120);
-  expect(box.x).toBeGreaterThan(world.x);
   expect(box.y).toBeGreaterThan(world.y + world.height * 0.4);
   expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
-  expect(Math.abs(logo.x - box.x)).toBeLessThan(12);
+  // The logo artwork has transparent side padding, so its box is shifted left to align the visible mark with the text.
+  expect(Math.abs(logo.x + logo.width * 0.13 - box.x)).toBeLessThan(6);
   expect(logo.y + logo.height).toBeLessThanOrEqual(box.y);
 }
 
-test('the fixed From Plant to Plug headline stays bottom-right while the loop runs transformer to rack', async ({ page }) => {
+test('the fixed From Plant to Plug headline stays bottom-left while the loop runs transformer to rack', async ({ page }) => {
   const errors = await openJourney(page);
   const world = page.locator('.world');
   for (const stage of [...loopStages, loopStages[0]]) {
@@ -75,7 +76,7 @@ test('reduced motion opens on the transformer and keyboard playback/navigation s
   expect(errors).toEqual([]);
 });
 
-test('autoplay starts at the transformer and advances at 1.5x without changing the headline', async ({ page }) => {
+test('autoplay starts at the transformer and advances at 2.25x without changing the headline', async ({ page }) => {
   const errors = await openJourney(page, 'no-preference');
   await expect(page.locator('#play-toggle,.play-button')).toHaveCount(0);
   await expect.poll(async () => Number(await page.locator('#stage-caption').evaluate((element) => getComputedStyle(element).opacity))).toBeGreaterThan(0.99);

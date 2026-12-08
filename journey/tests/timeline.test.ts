@@ -48,7 +48,7 @@ test('automatic playback starts at the transformer, loops to the rack and wraps 
   assert.equal(timeline.elapsed, loopStart);
   assert.equal(timeline.state.stage, loopStartStage);
   assert.equal(timeline.speed, playbackSpeed);
-  assert.equal(playbackSpeed, 1.5);
+  assert.equal(playbackSpeed, 2.25);
   timeline.speed = 1;
   const visited = new Set<number>();
   for (let frame = 0; frame < loopDuration * 60 * 2 + 10; frame++) visited.add(timeline.update(1 / 60).stage);
