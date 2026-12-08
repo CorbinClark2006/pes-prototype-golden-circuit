@@ -129,6 +129,29 @@ The gold top strip and hide-down/reveal-up behavior remain.
 The All products disclosure fills the navigation row so its text aligns with
 the adjacent navigation links, whether the mega-menu is closed or open.
 
+### About Us and Our Team
+
+The header ends with an **About Us** dropdown (`.pes-about` in
+`site/header.html`) that opens on mouse hover, click or keyboard. It links to
+Our Story (`/company-profile/`), Our Team (`/our-team/`) and Careers
+(`/careers/`). It shares the All products open/close, Escape and outside-click
+behavior in `site/site.js`. The phone menu shows the same three links under an
+About Us heading.
+
+`/our-team/` is a new page (`our-team/index.html` shell plus
+`site/partials/our-team.html`). Until team profiles exist, it repeats the
+original company-profile highlights and a "Team profiles coming soon." band
+with the sales phone number and email address. To add people later, replace
+that band in the partial. Employee bio source files are never published.
+
+### Copper bus bar specification layout
+
+The copper page's specifications, Material & Finishes and Ideal For blocks
+use CSS-only spec-sheet styling in `site/catalog.css` (`.pes-bb__*`). Values
+sit in a ruled strip with gold markers, finishes form a label/value table, and
+applications are gold-edged tiles. It collapses to three columns on tablets
+and two on phones. The copy is unchanged.
+
 ### RS-inspired catalog redesign
 
 The shared header now has a logo-only identity, a permanently visible search

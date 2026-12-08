@@ -755,6 +755,15 @@
     "forms": []
   },
   {
+    "route": "/our-team/",
+    "title": "Our Team",
+    "headings": [
+      "Meet the team.",
+      "Team profiles coming soon."
+    ],
+    "forms": []
+  },
+  {
     "route": "/password-reset/",
     "title": "Password Reset",
     "headings": [],

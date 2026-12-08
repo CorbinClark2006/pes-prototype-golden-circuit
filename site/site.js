@@ -74,6 +74,8 @@ initializePageContent();
 function initializeHeader(header) {
   const menu = header.querySelector('.pes-menu');
   const products = header.querySelector('.pes-products');
+  const about = header.querySelector('.pes-about');
+  const dropdowns = [products, about];
   const search = header.querySelector('.pes-catalog-search');
   const panel = header.querySelector('#pes-search-panel');
   const input = header.querySelector('input[type="search"]');
@@ -92,7 +94,7 @@ function initializeHeader(header) {
     const scroll = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
     const delta = scroll - lastScroll;
     lastScroll = scroll;
-    const engaged = menu.open || products.open || !panel.hidden || header.contains(document.activeElement);
+    const engaged = menu.open || dropdowns.some((item) => item.open) || !panel.hidden || header.contains(document.activeElement);
     if (scroll <= header.offsetHeight || engaged) {
       revealHeader();
       return;
@@ -127,28 +129,30 @@ function initializeHeader(header) {
     panel.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     menu.open = false;
-    products.open = false;
+    for (const item of dropdowns) item.open = false;
   };
-  for (const details of [menu, products]) {
+  for (const details of [menu, ...dropdowns]) {
     details.addEventListener('toggle', () => {
       if (!details.open) return;
-      (details === menu ? products : menu).open = false;
+      for (const other of [menu, ...dropdowns]) if (other !== details) other.open = false;
       closeSearch();
     });
   }
-  products.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') products.open = true;
-  });
-  products.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse' && !products.contains(document.activeElement)) products.open = false;
-  });
-  products.addEventListener('focusout', (event) => {
-    if (!products.contains(event.relatedTarget)) products.open = false;
-  });
+  for (const item of dropdowns) {
+    item.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') item.open = true;
+    });
+    item.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !item.contains(document.activeElement)) item.open = false;
+    });
+    item.addEventListener('focusout', (event) => {
+      if (!item.contains(event.relatedTarget)) item.open = false;
+    });
+  }
   header.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     event.preventDefault();
-    const open = menu.open ? menu : products.open ? products : null;
+    const open = [menu, ...dropdowns].find((item) => item.open) ?? null;
     if (open) {
       open.open = false;
       open.querySelector('summary').focus();
@@ -162,9 +166,9 @@ function initializeHeader(header) {
     input.focus();
   });
   document.addEventListener('click', (event) => {
+    for (const item of dropdowns) if (!item.contains(event.target)) item.open = false;
     if (!header.contains(event.target)) {
       menu.open = false;
-      products.open = false;
       closeSearch();
     } else if (!search.contains(event.target)) {
       closeSearch();

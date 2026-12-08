@@ -82,6 +82,14 @@ export const pageHeroes = {
     action: ['Work with PES', '/contact/'],
     links: [['Our products & services', '#pes-product-details'], ['Manufacturers', '/manufacturers/'], ['Our locations', '/locations/']],
   },
+  'our-team': {
+    title: 'Our Team',
+    copy: 'A new name with deep roots in the industry. Founded by an industry veteran with 20+ years of experience.',
+    image: '/wp-content/uploads/2026/10/Beige-Brown-Simple-Minimalist-My-Birthday-Vlog-Youtube-Thubnail-2-2048x1152-1-e1793277537630.png',
+    alt: 'Power Electric Supply building in Irving, Texas',
+    action: ['Contact sales', '/contact/'],
+    links: [['Our Story', '/company-profile/'], ['Careers', '/careers/'], ['Locations', '/locations/']],
+  },
   'contact': {
     title: 'Contact and locations',
     copy: 'Connect with Power Electric Supply for account questions, project sourcing, and quote validation.',

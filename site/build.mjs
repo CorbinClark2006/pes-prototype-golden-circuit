@@ -17,6 +17,7 @@ const locations = [
 const locationContent = (location) => `<article class="pes-location-copy"><h2>${location.name}</h2><address>${location.address}<br>${location.city}</address><a href="tel:${location.phone.replaceAll('-', '')}">${location.phone}</a><a href="mailto:sales@powerelectricsupply.com">sales@powerelectricsupply.com</a><a href="${location.route}">View location</a></article>`;
 const reformatted = {
   'company-profile/index.html': await readFile(path.join(root, 'site/partials/company-profile.html'), 'utf8'),
+  'our-team/index.html': await readFile(path.join(root, 'site/partials/our-team.html'), 'utf8'),
   'locations/index.html': `<main class="pes-reformatted" id="pes-page-main"><h1>Locations</h1><div class="pes-location-grid">${locations.map(locationContent).join('')}</div></main>`,
 };
 for (const location of locations) {
@@ -66,7 +67,7 @@ for (const markup of [header, footer, ...Object.values(reformatted), ...Object.k
     await access(path.join(root, pathname, pathname.endsWith('/') ? 'index.html' : ''));
   }
 }
-const publicRoutes = new Set(['equipment-packages', 'components', 'copper-bus-bar', 'manufacturers', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'calculator', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile']);
+const publicRoutes = new Set(['equipment-packages', 'components', 'copper-bus-bar', 'manufacturers', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'calculator', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile', 'our-team']);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
 const index = [];

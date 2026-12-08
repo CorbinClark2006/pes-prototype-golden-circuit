@@ -19,6 +19,13 @@ body.pes-page > #pes-site-header { position: sticky; top: 0; }
 #pes-site-header .pes-desktop-nav { display: flex; grid-column: 2 / 4; grid-row: 2; gap: 36px; align-self: stretch; align-items: stretch; }
 #pes-site-header .pes-desktop-nav > a, #pes-site-header .pes-products > summary { display: flex; align-items: center; min-height: 36px; font-size: 16px; white-space: nowrap; gap: 12px; }
 #pes-site-header .pes-products { position: static; }
+#pes-site-header .pes-about { position: relative; display: flex; }
+#pes-site-header .pes-about > summary { display: flex; align-items: center; gap: 12px; min-height: 36px; font-size: 16px; font-weight: 700; white-space: nowrap; cursor: pointer; list-style: none; }
+#pes-site-header .pes-about > summary::-webkit-details-marker { display: none; }
+#pes-site-header .pes-about-panel { position: absolute; top: calc(100% + 2px); right: -24px; z-index: 5; display: grid; min-width: 240px; padding: 8px 24px 12px; background: #fff; border: 1px solid #000; border-top: 4px solid #d4af37; }
+#pes-site-header .pes-about-panel a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid #0002; font-size: 17px; font-weight: 400; }
+#pes-site-header .pes-about-panel a:last-child { border-bottom: 0; }
+#pes-site-header .pes-about-panel a:hover { text-decoration: underline; text-decoration-color: #d4af37; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 #pes-site-header .pes-products > summary { height: 100%; padding-right: 20px; font-weight: 700; }
 #pes-site-header .pes-disclosure-mark { position: relative; display: inline-block; flex: 0 0 12px; width: 12px; height: 12px; }
 #pes-site-header .pes-disclosure-mark::before, #pes-site-header .pes-disclosure-mark::after { content: ""; position: absolute; width: 12px; height: 2px; left: 0; top: 5px; background: currentColor; }
@@ -45,6 +52,8 @@ body.pes-page > #pes-site-header { position: sticky; top: 0; }
 #pes-site-header .pes-mobile-divisions a { font: 400 26px/1.2 "PES Anton",Impact,sans-serif; text-transform: uppercase; }
 #pes-site-header .pes-mobile-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; margin-top: 16px; }
 #pes-site-header .pes-menu nav a { border-bottom-color: #0002; }
+#pes-site-header .pes-mobile-about { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; margin-top: 24px; }
+#pes-site-header .pes-mobile-about p { grid-column: 1 / -1; margin: 0; padding-bottom: 8px; border-bottom: 2px solid #000; font: 400 26px/1.2 "PES Anton",Impact,sans-serif; text-transform: uppercase; }
 .pes-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0 !important; margin: -1px !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 #pes-site-header .pes-search-nojs { position: absolute; background: #fff; font-size: 12px; }
 #app { --pes-header-extra: 58px; --pes-home-header-height: 144px; }
