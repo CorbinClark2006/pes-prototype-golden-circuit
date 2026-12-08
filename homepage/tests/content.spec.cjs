@@ -16,18 +16,41 @@ test('complete homepage retains product facts, source order and local navigation
   await expect(page.locator('#pes-featured')).toContainText('125A, with IP67/IP69K options');
   await expect(page.locator('.pes-process-steps h3')).toHaveText(['Scope review', 'Quote and validation', 'Fulfillment coordination']);
   await expect(page.locator('.pes-resource-list h3')).toHaveText(['PES Line Sheet', 'Copper Calculator', 'Manufacturer Directory', 'RMU Line Card']);
-  await expect(page.locator('.pes-maker-logos img[loading="lazy"]')).toHaveCount(3);
-  await expect(page.locator('.pes-maker-logos img')).toHaveCount(3);
+  await expect(page.locator('.pes-maker-logos img[loading="lazy"]')).toHaveCount(6);
+  expect(await page.locator('.pes-maker-logos img').evaluateAll((els) => els.every((img) => img.alt.trim()))).toBe(true);
+  await expect(page.getByRole('region', { name: 'Manufacturer partners' })).toHaveCount(1);
+  // Firefox's driver crashes on evaluateAll chained from role locators; query the region by class.
+  const marquee = page.locator('.pes-maker-marquee');
+  await expect(marquee.locator('.pes-maker-track')).toHaveCount(2);
+  await expect(marquee.locator('.pes-maker-track').first().locator('img')).toHaveCount(14);
+  await expect(marquee.locator('.pes-maker-track[aria-hidden="true"] img')).toHaveCount(14);
+  await expect(marquee.locator('.pes-maker-track[aria-hidden="true"] a:not([tabindex="-1"])')).toHaveCount(0);
+  const alts = await marquee.locator('.pes-maker-track:not([aria-hidden]) img').evaluateAll((els) => els.map((img) => img.alt));
+  expect(await marquee.locator('.pes-maker-track[aria-hidden="true"] img').evaluateAll((els) => els.every((img) => img.alt === ''))).toBe(true);
+  for (const name of ['Eaton', 'Service Wire', 'PowerBar Copper', 'Burndy', 'Amphenol', 'ABB', 'Brady', 'Danfoss', 'IEWC', 'Kingspan', 'Sprecher', 'WAGO']) {
+    expect(alts.filter((alt) => alt.includes(name))).toHaveLength(1);
+  }
+  const still = await marquee.evaluate((el) => ({
+    animation: getComputedStyle(el.querySelector('.pes-maker-track')).animationName,
+    duplicate: getComputedStyle(el.querySelector('.pes-maker-track[aria-hidden]')).display,
+    overflow: getComputedStyle(el).overflowX,
+  }));
+  expect(still).toEqual({ animation: 'none', duplicate: 'none', overflow: 'auto' });
   await expect(page.locator('.pes-footer a[href="/careers/"]')).toHaveCount(2);
   for (const [label, target] of [['Resources', 'pes-resources'], ['Contact', 'pes-sales'], ['Manufacturers', 'pes-network']]) {
     await page.getByRole('navigation', { name: 'Homepage navigation', exact: true }).getByRole('link', { name: label }).click();
     await expect(page).toHaveURL(new RegExp(`#${target}$`));
     await expect(page.locator(`#${target}`)).toBeInViewport();
   }
-  const external = await page.locator('#pes-home-content a[target="_blank"]').evaluateAll((els) => els.map((el) => ({
+  const external = await page.locator('#pes-home-content a[target="_blank"]:not(.pes-maker-marquee a, .pes-maker-logos a)').evaluateAll((els) => els.map((el) => ({
     href: el.href, rel: el.rel, name: el.getAttribute('aria-label') || el.textContent,
   })));
-  expect(external.length).toBe(5);
+  expect(external.length).toBe(2);
+  const makerLinks = await page.locator('.pes-maker-logos a, .pes-maker-track:not([aria-hidden]) a').evaluateAll((els) => els.map((el) => ({
+    href: el.href, rel: el.rel, name: el.getAttribute('aria-label') || el.textContent,
+  })));
+  expect(makerLinks.length).toBe(20);
+  external.push(...makerLinks);
   expect(external.every((link) => /^https:/.test(link.href) && link.rel.includes('noopener') && link.rel.includes('noreferrer') && /opens in a new tab/.test(link.name))).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -142,4 +165,24 @@ test('homepage styles cannot change scene computed styles or geometry (shared he
   });
   expect(result.count).toBeGreaterThan(10);
   expect(result.unchanged).toBe(true);
+});
+
+test('manufacturer marquee loops seamlessly right to left and pauses for hover', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'Manufacturer partners' })).toHaveCount(1);
+  // Firefox's driver crashes on evaluateAll chained from role locators; query the region by class.
+  const marquee = page.locator('.pes-maker-marquee');
+  await marquee.scrollIntoViewIfNeeded();
+  const track = marquee.locator('.pes-maker-track').first();
+  await expect.poll(() => track.evaluate((el) => el.querySelectorAll('img').length === [...el.querySelectorAll('img')].filter((img) => img.complete && img.naturalWidth > 0).length)).toBe(true);
+  const motion = await track.evaluate((el) => ({ name: getComputedStyle(el).animationName, gap: el.nextElementSibling.getBoundingClientRect().left - el.getBoundingClientRect().left - el.getBoundingClientRect().width }));
+  expect(motion.name).toBe('pes-maker-scroll');
+  expect(Math.abs(motion.gap)).toBeLessThan(1);
+  const x = () => track.evaluate((el) => el.getBoundingClientRect().left);
+  const start = await x();
+  await expect.poll(x).toBeLessThan(start - 2);
+  await marquee.hover();
+  await expect.poll(() => track.evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
+  await page.mouse.move(0, 0);
 });

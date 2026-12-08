@@ -303,6 +303,28 @@ Server-backed stock/pricing, login and quote downloads still need WordPress.
 The manufacturer section reports 185 named directory entries, rather than
 repeating the original bracketed "[200+]" claim without confirmation.
 
+Six featured white tiles keep the major brands on their own (Eaton, ABB, 3M,
+Leviton, Danfoss, Amphenol). Below them, a full-width white band loops 14 grayscale
+logos from right to left: Eaton, Service Wire, PowerBar Copper, Burndy, Amphenol,
+ABB, Brady, Danfoss, IEWC, Kingspan, Sprecher + Schuh, WAGO, 3M and Leviton.
+
+The band pauses on hover and keyboard focus. Its duplicate track is hidden from
+assistive tech. With reduced motion, it becomes a static row that scrolls
+horizontally.
+
+Logo sources:
+
+- **Wikimedia Commons (public domain):** ABB, Danfoss, Amphenol, Kingspan, Brady
+  and WAGO.
+- **Each company's own website:** Service Wire, Burndy, Sprecher + Schuh,
+  PowerBar Copper and IEWC.
+
+Service Wire and PowerBar ship white wordmarks, so they were recolored dark. The
+IEWC mark is a cropped raster.
+
+To remove a brand such as ABB, delete its tile and its two `<li>` entries in
+`homepage/partials/network.html`, then run `node homepage/build.mjs`.
+
 The [content and route map](./homepage/CONTENT-ROUTE-MAP.md) documents sources,
 all existing routes, image provenance and integration boundaries.
 Run the isolated homepage browser checks using the existing test dependency:

@@ -114,7 +114,10 @@ feedback; the readable surface colors are covered by the focused tests.
 - The Data Center power-path diagram is moved directly below the hero at runtime.
 - Homepage polish: black navigation strip, framed featured products (phone
   carousel), white manufacturer tiles, entrance reveals; no content removed.
-- Verified: 27 unit tests, lint, typecheck, 32 journey browser checks, 64
+- Manufacturer logos: six featured tiles plus a looping 14-logo marquee (right
+  to left, pauses on hover/focus, static under reduced motion); sources listed
+  in the README.
+- Verified: 27 unit tests, lint, typecheck, 32 journey browser checks, 68
   homepage browser checks and the full site suite across Chrome, Firefox,
   WebKit and mobile WebKit.
 

@@ -60,15 +60,16 @@ test('responsive content is readable and original images load without layout ove
   for (const width of [1920, 1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 960 });
     await page.locator('#pes-home-content').evaluate((el) => el.scrollIntoView({ block: 'start' }));
-    for (const image of await page.locator('#pes-home-content img').all()) {
+    for (const image of await page.locator('#pes-home-content img:not(.pes-maker-track img)').all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
+    await expect.poll(() => page.locator('.pes-maker-track img').evaluateAll((els) => els.every((img) => img.complete && img.naturalWidth > 0))).toBe(true);
     const result = await page.locator('#pes-home-content').evaluate((root) => {
       // Phone carousels may place later cards off-screen, but only inside a scroller that itself fits.
       const scroller = (el) => {
         for (let node = el.parentElement; node && node !== root; node = node.parentElement) {
-          if (/auto|scroll/.test(getComputedStyle(node).overflowX)) return node;
+          if (/auto|scroll/.test(getComputedStyle(node).overflowX) || node.classList.contains('pes-maker-marquee')) return node;
         }
         return null;
       };
