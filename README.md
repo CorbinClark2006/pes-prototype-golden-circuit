@@ -100,7 +100,7 @@ white/black/gold palette. All existing routes remain.
 The user explicitly authorized changes to the 3D opening. It now starts at the
 transformation (power plant/transformer) stage and loops from there to the data
 center, skipping the earlier generation, transmission and substation chapters
-(`loopStart` = 48s of the 101s timeline; earlier route geometry stays in the
+(`loopStart` = 38s of the 101s timeline; earlier route geometry stays in the
 world). Playback runs at 1.5x. Per-stage titles were replaced by one fixed
 headline, "From Plant to Plug" (second line gold, Anton), with the POWER logo
 above its left edge, held at the bottom right of the visible viewport for the
@@ -353,8 +353,8 @@ require remote automation, developer settings or browser extensions.
 
 ## Cinematic journey
 
-The journey plays automatically at 1.5x, looping the 53-second transformation
-to data-center span (about 35 seconds), except when the device requests reduced
+The journey plays automatically at 1.5x, looping the 63-second transformation
+to data-center span (about 42 seconds), except when the device requests reduced
 motion. The only overlay is the fixed "From Plant to Plug" headline with the
 POWER logo, at the bottom right; it fades in once when the scene is ready.
 (Historical: the full cycle was 1 minute 41 seconds with per-stage titles.)
