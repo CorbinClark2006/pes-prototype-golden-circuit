@@ -10,6 +10,17 @@ app.classList.toggle('pes-legacy-3d', legacy3d);
 const legacyWorld = app.querySelector<HTMLElement>('.world');
 if (legacy3d) legacyWorld?.removeAttribute('hidden');
 
+const film = app.querySelector<HTMLVideoElement>('.pes-animatic-film video');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const syncFilmPlayback = (): void => {
+  if (!film) return;
+  film.autoplay = !motionPreference.matches && !legacy3d;
+  if (film.autoplay) void film.play().catch(() => { /* The poster remains available when autoplay is restricted. */ });
+  else film.pause();
+};
+motionPreference.addEventListener('change', syncFilmPlayback);
+syncFilmPlayback();
+
 const required = <T extends HTMLElement | SVGElement>(selector: string): T => {
   const element = app.querySelector<T>(selector);
   if (!element) throw new Error(`Missing journey element: ${selector}`);

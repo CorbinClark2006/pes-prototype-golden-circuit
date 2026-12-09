@@ -6,7 +6,15 @@ test('2D data-center power-path animation introduces the homepage and preserves 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'From Plant to Plug' })).toBeVisible();
   await expect(page.getByText('Mission Critical Electrical Distributor')).toBeVisible();
-  await expect(page.locator('.pes-animatic-stages li')).toHaveCount(7);
+  const video = page.locator('.pes-animatic-film video');
+  await expect(video).toHaveAttribute('loop', '');
+  await expect(video).toHaveAttribute('muted', '');
+  await expect(video).toHaveAttribute('playsinline', '');
+  await expect(video.locator('source')).toHaveCount(2);
+  await expect(video).toHaveAttribute('poster', /pes-datacenter-build-poster.jpg$/);
+  await expect.poll(() => page.locator('.pes-animatic-poster').evaluate(img => img.complete && img.naturalWidth === 1920)).toBe(true);
+  await expect(video).toBeHidden();
+  expect(await video.evaluate(el => el.paused && !el.autoplay)).toBe(true);
   await expect(page.locator('#scene')).toBeHidden();
   await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'true');
   await expect(page.locator('#experience-2d')).toBeVisible();
@@ -24,6 +32,22 @@ test('2D data-center power-path animation introduces the homepage and preserves 
   await expect(page.locator('#pes-components .pes-home-cta')).toHaveAttribute('href', '/components/');
   await expect(page.locator('#pes-equipment .pes-home-cta')).toHaveAttribute('href', '/equipment-packages/');
   expect(errors).toEqual([]);
+});
+
+test('the 2D film plays a real seamless video when motion is enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const video = page.locator('.pes-animatic-film video');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('autoplay', '');
+  await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(.1);
+  const start = await video.evaluate(el => el.currentTime);
+  await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(start + .15);
+  expect(await video.evaluate(el => el.muted && el.loop && el.hasAttribute('playsinline') && Math.abs(el.duration - 16) < .1)).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(video).toBeHidden();
+  await expect(page.locator('.pes-animatic-poster')).toBeVisible();
+  await expect.poll(() => video.evaluate(el => el.paused)).toBe(true);
 });
 
 test('all division destinations and deep links exist, including the calculator', async ({ page, request }) => {

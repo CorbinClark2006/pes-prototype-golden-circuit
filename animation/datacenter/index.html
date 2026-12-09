@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PES — Data center assembly film</title>
+<style>html,body{margin:0;background:#0b0b0b}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas width="1920" height="1080" aria-label="Isometric data center assembly"></canvas>
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
+const GOLD='#d4af37',CREAM='#e9e7dc',INK='#0b0b0b';
+const P=(x,y,z=0)=>[155+x*.99+y*.56,650+x*.235-y*.49-z];
+let time=0;
+function path(points,fill,stroke='#86867c',width=1.4){c.beginPath();points.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
+function line(points,color='#70736c',width=1.5){c.beginPath();points.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.lineCap='round';c.stroke()}
+function box(x,y,z,w,d,h,fill=CREAM){const a=P(x,y,z),b=P(x+w,y,z),e=P(x,y+d,z),f=P(x+w,y+d,z);path([a,b,P(x+w,y,z+h),P(x,y,z+h)],fill);path([b,f,P(x+w,y+d,z+h),P(x+w,y,z+h)],'#777b74');path([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],'#f1eee2')}
+function text(s,x,y,size=17,color='#b5b5a9',align='left'){c.fillStyle=color;c.font=`500 ${size}px Arial, sans-serif`;c.textAlign=align;c.fillText(s,x,y)}
+function arrive(start,draw){let p=Math.max(0,Math.min(1,(time-start)/.62));if(!p)return;c.save();c.globalAlpha*=p;const lift=(1-p)**3*85-Math.sin(p*Math.PI)*4;c.translate(0,-lift);draw();c.restore()}
+function cabinet(x,y,w,d,h,type,lit=false){box(x,y,15,w,d,h,type==='rack'?'#272c2a':'#cecec1');const n=type==='rack'?9:3;for(let i=0;i<n;i++){const z=15+14+i*(h-24)/n;line([P(x+6,y-1,z),P(x+w-6,y-1,z)],type==='rack'?'#727871':'#797c71',type==='rack'?2:1);if(type==='rack'){const p=P(x+w-11,y-2,z+5);c.fillStyle=lit?GOLD:'#525b4f';c.fillRect(p[0],p[1],3.7,3.7)}}if(type!=='rack'){const p=P(x+w*.5,y-2,h*.67);c.fillStyle=INK;c.fillRect(p[0]-5,p[1]-8,12,17);c.fillStyle=GOLD;c.fillRect(p[0]-2,p[1]-5,6,3)}}
+const equipment=[
+ {x:38,y:430,w:120,d:74,h:140,t:2,type:'MV GEAR'},
+ {x:46,y:245,w:138,d:95,h:100,t:2.55,type:'TRANSFORMER'},
+ {x:35,y:65,w:176,d:93,h:84,t:3.1,type:'GENERATOR'},
+ {x:310,y:420,w:58,d:65,h:131,t:3.65,type:'ATS'},
+ {x:398,y:420,w:155,d:65,h:147,t:4.15,type:'SWITCHBOARD'},
+ {x:335,y:200,w:83,d:73,h:148,t:4.7,type:'UPS'},
+ {x:444,y:200,w:104,d:73,h:133,t:5.2,type:'BATTERIES'},
+ {x:621,y:437,w:53,d:55,h:113,t:6.1,type:'PDU'},
+ {x:960,y:437,w:53,d:55,h:113,t:6.4,type:'RPP'}];
+function trace(points,start,duration=.9){const pts=points.map(p=>P(...p));const lengths=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]));const total=lengths.reduce((a,b)=>a+b,0);let progress=Math.max(0,Math.min(1,(time-start)/duration))*total;if(progress<=0)return;const out=[pts[0]];for(let i=0;i<lengths.length;i++){if(progress>=lengths[i]){out.push(pts[i+1]);progress-=lengths[i]}else{const f=progress/lengths[i];out.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]);break}}line(out,GOLD,4.5)}
+window.render=function(t){time=t%16;c.clearRect(0,0,1920,1080);c.fillStyle=INK;c.fillRect(0,0,1920,1080);
+// Identical empty endpoints dissolve through a quiet architectural ground plane.
+let fade=time<.65?time/.65:time>14.7?Math.max(0,(15.8-time)/1.1):1;c.save();
+c.translate(960,545);c.scale(1.075,1.075);c.translate(-890,-539);
+arrive(.1,()=>{box(-20,-20,0,1230,690,14,'#323632');for(let x=0;x<=1200;x+=100)line([P(x,0,15),P(x,650,15)],'#42463e',.7);for(let y=0;y<=650;y+=100)line([P(0,y,15),P(1200,y,15)],'#42463e',.7)});
+arrive(.85,()=>{box(285,610,15,900,16,222,'#42463f');box(285,0,15,12,610,24,'#85887b');line([P(285,0,245),P(285,626,245),P(1185,626,245)],'#aeafa1',2);line([P(285,0,15),P(285,0,245)],'#aeafa1',2);line([P(1185,626,15),P(1185,626,245)],'#aeafa1',2)});
+arrive(1.45,()=>{box(590,45,15,580,502,9,'#757b6c');for(let x=600;x<1170;x+=70)line([P(x,45,25),P(x,547,25)],'#93988a',.6);for(let y=45;y<547;y+=70)line([P(590,y,25),P(1170,y,25)],'#93988a',.6)});
+const objects=equipment.map(e=>({...e,draw:()=>{cabinet(e.x,e.y,e.w,e.d,e.h,'gear');if(e.type==='TRANSFORMER'){for(let i=0;i<10;i++)line([P(e.x+9+i*12,e.y-2,26),P(e.x+9+i*12,e.y-2,91)],'#575f54',3);for(let i=0;i<3;i++)box(e.x+25+i*35,e.y+35,115,8,9,16,'#9b8a52')}if(e.type==='GENERATOR'){for(let i=0;i<8;i++)line([P(e.x+12+i*11,e.y-2,35),P(e.x+12+i*11,e.y-2,76)],'#626a5e',3);box(e.x+130,e.y+44,99,10,12,28,'#71776a')}}}));
+for(let row=0;row<3;row++)for(let rack=0;rack<5;rack++){const x=704+rack*86,y=70+row*143;objects.push({x,y,t:5.6+row*.65+rack*.085,draw:()=>cabinet(x,y,62,70,133,'rack',time>11.8+row*.14+rack*.14)})}
+for(let i=0;i<2;i++)objects.push({x:1100,y:500+i*0.1,t:8.45+i*.25,draw:()=>{const x=808+i*200;box(x,535,15,134,64,76,'#b3b8aa');for(let j=0;j<2;j++){const p=P(x+33+j*65,566,94);c.beginPath();c.ellipse(p[0],p[1],22,10,-.1,0,Math.PI*2);c.fillStyle='#353c34';c.fill();line([[p[0]-17,p[1]],[p[0]+17,p[1]]],'#a2a796',2);line([[p[0],p[1]-7],[p[0],p[1]+7]],'#a2a796',2)}}});
+objects.sort((a,b)=>(a.x-a.y)-(b.x-b.y)).forEach(o=>arrive(o.t,o.draw));
+arrive(7.85,()=>{for(const y of [159,302]){for(const x of [690,1148]){line([P(x,y,25),P(x,y,191)],'#aab09f',2)}path([P(690,y,191),P(1150,y,191),P(1150,y+43,191),P(690,y+43,191)],'#d8dac715','#afb4a4');line([P(690,y+43,165),P(1150,y+43,165)],'#afb4a4',1)}});
+arrive(7.25,()=>{for(const y of [102,245,388]){box(650,y,213,505,13,13,'#c7c9b9');for(let i=0;i<5;i++){box(725+i*86,y-4,201,21,21,16,'#a1a48f');line([P(735+i*86,y,201),P(735+i*86,y,158)],'#a4a78f',2)}}});
+// Utility service and normal supply; generator is a separate standby branch, batteries connect to UPS DC side.
+arrive(1.75,()=>{line([P(-65,520,15),P(-65,520,182)],'#b6b8aa',4);line([P(-94,520,165),P(-35,520,165)],'#b6b8aa',3);line([P(-65,520,165),P(100,467,165)],'#828776',2)});
+trace([[-65,520,165],[100,467,165],[100,467,165],[100,467,25],[115,300,25]],9.4,.65);
+trace([[115,300,25],[250,300,25],[250,452,25],[338,452,25],[480,452,25]],10,.6);
+trace([[125,110,25],[252,110,25],[252,452,25],[338,452,25]],10.2,.7);
+trace([[480,452,25],[570,452,25],[570,345,25],[375,345,25],[375,236,25]],10.5,.65);
+trace([[495,235,25],[375,235,25]],10.65,.4);
+trace([[375,236,25],[375,155,25],[650,155,25],[650,465,25],[650,465,218]],11,.5);
+for(let row=0;row<3;row++){const y=108+143*row;trace([[650,465,218],[650,y,226],[1150,y,226]],11.35+row*.14,.8);for(let i=0;i<5;i++)trace([[735+i*86,y,218],[735+i*86,y,156]],11.55+row*.14+i*.14,.25)}
+const labels=[['UTILITY + STANDBY',P(170,-75),1.75],['ELECTRICAL ROOM',P(500,-75),3.65],['IT HALL',P(900,-75),5.6]];c.letterSpacing='3px';labels.forEach(([s,p,t0])=>{const a=Math.max(0,Math.min(1,(time-t0)/.5));if(!a)return;c.save();c.globalAlpha*=a;c.fillStyle=GOLD;c.fillRect(p[0]-60,p[1]+4,120,3);c.fillStyle=CREAM;c.font='700 30px Arial, sans-serif';c.textAlign='center';c.fillText(s,p[0],p[1]+46+(1-a)*10);c.restore()});c.letterSpacing='0px';
+c.restore();c.fillStyle=INK;c.globalAlpha=1-fade;c.fillRect(0,0,1920,1080);c.globalAlpha=1;};window.render(13);
+</script>

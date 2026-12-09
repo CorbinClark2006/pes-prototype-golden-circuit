@@ -7,7 +7,7 @@ import { chromium } from '../journey/node_modules/playwright/index.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('../_site/', import.meta.url)));
 const base = process.env.PAGES_BASE_PATH ?? '/';
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 const server = process.env.PAGES_URL ? undefined : createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://localhost');
@@ -74,7 +74,17 @@ async function expect2dHome(page) {
   await page.waitForSelector('#experience-2d');
   assert.equal(await page.locator('#experience-2d h1').innerText(), 'FROM PLANT\nTO PLUG');
   assert.equal(await page.locator('.pes-animatic-subtitle').innerText(), 'Mission Critical Electrical Distributor');
-  assert.equal(await page.locator('.pes-animatic-stages li').count(), 7);
+  const video = page.locator('.pes-animatic-film video');
+  assert.equal(await video.locator('source').count(), 2);
+  assert.ok(await video.evaluate(el => el.muted && el.loop && el.hasAttribute('playsinline') && el.paused && !el.autoplay));
+  await page.waitForFunction(() => { const img = document.querySelector('.pes-animatic-poster'); return img?.complete && img.naturalWidth === 1920; });
+  const assets = await video.evaluate(el => [el.poster, ...Array.from(el.querySelectorAll('source'), source => source.src)]);
+  for (const asset of assets) {
+    assert.ok(new URL(asset).pathname.startsWith(destination.pathname), 'Film asset must use project prefix');
+    const response = await page.request.get(asset);
+    assert.equal(response.status(), 200, asset);
+    assert.ok((await response.body()).length > 1000, 'Exported film asset must not be empty');
+  }
   assert.equal(await page.locator('#experience-2d').evaluate((hero) => getComputedStyle(hero).touchAction), 'pan-y');
   assert.equal(await page.locator('#scene canvas').count(), 0);
 }

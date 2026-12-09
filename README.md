@@ -100,15 +100,21 @@ white/black/gold palette. All existing routes remain.
 
 ### Current homepage animation: From Plant to Plug
 
-The current homepage uses an animated 2D sequence of seven electrical blocks:
-medium-voltage switchgear, transformer, low-voltage switchboard, UPS, PDU,
-busway and IT racks. Standby generation is shown as a separate path through
-transfer equipment; the battery string is shown on the UPS DC side. Supporting
-copy explains that this is an illustrative arrangement, not a universal
-one-line design. The product note uses PES categories for switchgear,
-transformers, copper bus bars, protection and connectivity. The shared site
-header sits above the section in normal page flow, and vertical touch scrolling
-is enabled over the animation.
+The homepage plays a real 16-second, 1920 × 1080, 30 fps 2D cutaway film,
+not an HTML card diagram. The slab and shell assemble first, followed by the
+outdoor utility/standby yard, electrical room, rack rows, overhead busway,
+containment and cooling. Gold traces show utility distribution to the racks;
+standby generation branches through transfer equipment and batteries connect
+on the UPS DC side. The final state holds, then dissolves to an identical black
+endpoint for a seamless loop. This is a conceptual arrangement, not a one-line
+engineering design.
+
+The player uses muted, inline autoplay with WebM and H.264 MP4 sources and a
+completed-state JPEG poster. Reduced-motion preferences pause playback and
+show the poster instead, including live preference changes. The headline and
+CTAs stay left of the film on desktop and stack above it on smaller screens.
+Touch scrolling remains enabled over the film. Assets in
+`site/assets/animation/` are copied and prefix-rewritten by the Pages export.
 
 The original Three.js scene and its source are preserved at
 `/?experience=3d`. It starts at the transformation stage and loops to the data
@@ -378,6 +384,18 @@ the local machine only; do not expose this directory publicly as it also
 contains workspace files that are not part of the site.
 
 ## Develop the homepage animation
+
+The film's editable deterministic canvas source is
+`animation/datacenter/index.html`. Re-render it with
+`node animation/datacenter/render.mjs` (Chrome and the project's Playwright
+installation required). The renderer steps the scene at 30 fps and pipes frames
+to ffmpeg, then writes MP4, WebM and a JPEG poster to
+`site/assets/animation/`. Set `FFMPEG_PATH=/absolute/path/to/ffmpeg` to override
+the renderer's local ffmpeg default. Rendering requires libx264 and libvpx-vp9;
+no generation service, external artwork or runtime rendering library is used.
+Then rebuild with `npm --prefix journey run build && node homepage/build.mjs &&
+node site/build.mjs`. The player retains ordinary vertical page flow.
+
 
 The source is in `journey/`. Install dependencies with `npm --prefix journey
 install`, then run `npm --prefix journey run build` to type-check and generate

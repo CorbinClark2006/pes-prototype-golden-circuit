@@ -4,26 +4,36 @@ Updated: December 9, 2026
 
 ## Current homepage animation and mobile scrolling
 
-The homepage now opens with a responsive 2D data-center power-path animation
-headed “From Plant to Plug” and “Mission Critical Electrical Distributor.”
-Seven animated blocks show a representative sequence from medium-voltage
-switchgear to IT racks. Standby generation connects through transfer
-equipment; the battery string is shown on the UPS DC side. Supporting copy
-marks the sequence as illustrative because facility one-line designs vary.
-The existing Three.js experience remains intact at `/?experience=3d`.
+The homepage now opens with a real, silent, looping 2D video rather than the
+seven-card HTML diagram. “From Plant to Plug,” the mission-critical subtitle
+and both CTAs remain. A flat-fill, thin-line isometric data center assembles
+block by block: slab, cutaway shell, utility switchgear, transformer, standby
+generator/ATS, switchboard, UPS/batteries, rack rows, busway tap-offs, aisle
+containment and cooling. Gold power traces illuminate the rack LEDs before a
+hold and black-to-black dissolve. The generator is a separate standby branch;
+batteries connect to the UPS DC side. This remains a conceptual topology.
 
-Vertical touch scrolling works over both homepage treatments. The new 2D
-animation uses normal document flow and `touch-action: pan-y`; the 3D canvas
-restores `pan-y` after OrbitControls initializes, because OrbitControls sets
-`touch-action: none` on its element. A touch-scroll gesture was verified at
-390px on the 2D page and the preserved 3D route.
+The deterministic canvas scene is in `animation/datacenter/index.html`.
+Re-render using `node animation/datacenter/render.mjs`; set `FFMPEG_PATH` for
+a different ffmpeg install. Outputs in `site/assets/animation/` are 16 seconds,
+1920 × 1080, 30 fps: H.264 MP4 (~1.1 MB), VP9 WebM (~1.2 MB), plus a completed-state
+JPEG poster. No paid generation service or external artwork was used.
 
-Validation: the homepage browser suite passed all 72 checks; a further 16
-targeted 2D/mobile/legacy checks passed across Chrome, Firefox, desktop WebKit
-and mobile WebKit after the responsive type adjustment. The retained 3D browser
-suite passed all 36 checks across the same projects. Journey unit tests passed
-27/27, lint passed, and the static export verifier confirmed all 73 documents,
-2D startup, the retained 3D route, search and project-prefix navigation.
+The responsive player is right of the copy on desktop, below it on tablets and
+phones. It uses autoplay/muted/loop/playsinline and no controls. Reduced-motion
+preferences pause the video and reveal the completed-state poster, including
+when changed live. Section/video use `touch-action: pan-y`; the film cannot
+capture pointer gestures. The normal-flow boundary still exactly meets the
+following homepage content. The retained Three.js route is `/?experience=3d`.
+
+Validation passed: homepage 76/76, retained journey 36/36 and copied-site
+192/192 browser tests across Chrome, Firefox, WebKit and mobile WebKit;
+27/27 journey unit tests; ESLint; all three production builds; and the
+project-prefix Pages verifier (73 documents, including all three video assets). Updated
+assertions cover video sources, poster decode, muted inline looping, actual
+playback advancement, reduced-motion pause, mobile scrolling and legacy 3D.
+Eight timeline frames and 1440/820/390px screenshots were reviewed; frame zero
+and the final frames are identical black for a seamless reset.
 
 ## Status
 

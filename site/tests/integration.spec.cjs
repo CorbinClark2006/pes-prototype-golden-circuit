@@ -128,11 +128,13 @@ test('phone fields reserve room for the original country selector', async ({ pag
 });
 
 test('shared homepage header changes no scene styles or viewport dimensions', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?experience=3d');
   await expect(page.locator('#app .header')).toHaveAttribute('data-pes-site-header', 'ready');
   await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'false');
   const result = await page.evaluate(() => {
     const world = document.querySelector('.world');
+    // Removing integration CSS must not reveal the inactive 2D section inside the legacy scene.
+    document.querySelector('#experience-2d').hidden = true;
     // The headline deliberately uses the header offset so it stays above the fold; it is checked separately below.
     const elements = [world, ...world.querySelectorAll('*')].filter((el) => !el.closest('.stage-caption'));
     const snapshot = () => elements.map((el) => ({
