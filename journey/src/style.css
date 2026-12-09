@@ -44,17 +44,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d2ae36; outline-offs
   isolation: isolate;
   overflow: clip;
   color: #fff;
-  background: #080808;
+  background: #060606;
   touch-action: pan-y;
-}
-.pes-animatic::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: linear-gradient(#d4af370c 1px, transparent 1px), linear-gradient(90deg, #d4af370c 1px, transparent 1px);
-  background-size: 44px 44px;
-  content: "";
-  mask-image: linear-gradient(to bottom, #000 0, transparent 90%);
 }
 .pes-animatic-inner { width: min(100% - 96px, 1600px); margin-inline: auto; padding-block: clamp(44px, 5vw, 80px) 56px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 48px; }
 .pes-animatic-copy { min-width: 0; }
@@ -63,15 +54,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d2ae36; outline-offs
 .pes-animatic-copy h1 { margin: 0; color: #fff; font: 400 clamp(68px, 7.3vw, 118px)/.87 "PES Anton", Impact, sans-serif; letter-spacing: .005em; text-transform: uppercase; }
 .pes-animatic-copy h1 span { display: block; color: #d4af37; }
 .pes-animatic-subtitle { margin: 25px 0 0; color: #fff; font: 700 clamp(20px, 2vw, 28px)/1.2 "PES Barlow", Arial, sans-serif; }
-.pes-animatic-intro { max-width: 470px; margin: 18px 0 0; color: #d0d0c8; font: 400 19px/1.5 "PES Barlow", Arial, sans-serif; }
-.pes-animatic-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-.pes-animatic-actions a { display: inline-flex; min-height: 48px; align-items: center; padding: 10px 18px; border: 1px solid #d4af37; color: #fff; font: 700 16px/1.3 "PES Barlow", Arial, sans-serif; text-decoration: none; transition: background .2s, color .2s; }
-.pes-animatic-actions a:first-child, .pes-animatic-actions a:hover { background: #d4af37; color: #000; }
-.pes-animatic-actions a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.pes-animatic-film { min-width: 0; margin: 0; background: #0b0b0b; border: 1px solid #ffffff20; }
+.pes-animatic-actions { display: grid; grid-template-columns: minmax(0, 360px); gap: 12px; margin-top: 34px; }
+.pes-animatic-btn { --btn-bg: transparent; --btn-fg: #fff; --btn-line: #d4af37; position: relative; display: inline-flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px 12px 22px; border: 2px solid var(--btn-line); border-radius: 2px; background-color: var(--btn-bg); color: var(--btn-fg); font: 700 16px/1.2 "PES Barlow", Arial, sans-serif; letter-spacing: .01em; text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, transform .12s ease-out; }
+.pes-animatic-btn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease-out; }
+.pes-animatic-btn--primary { --btn-bg: #d4af37; --btn-fg: #0b0b0b; }
+.pes-animatic-btn--secondary { --btn-line: #ffffff80; }
+@media (hover: hover) and (pointer: fine) {
+  .pes-animatic-btn--primary:hover { --btn-bg: #fff; --btn-line: #fff; }
+  .pes-animatic-btn--secondary:hover { --btn-line: #d4af37; --btn-fg: #d4af37; --btn-bg: #d4af3714; }
+  .pes-animatic-btn:hover svg { transform: translateX(4px); }
+}
+.pes-animatic-btn:active { transform: translateY(1px); }
+.pes-animatic-btn--primary:active { --btn-bg: #c29f2c; --btn-line: #c29f2c; }
+.pes-animatic-btn--secondary:active { --btn-bg: #d4af3726; }
+.pes-animatic-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pes-animatic-film { min-width: 0; margin: 0; contain: layout paint; transform: translateZ(0); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
 .pes-animatic-film video, .pes-animatic-poster { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; touch-action: pan-y; pointer-events: none; }
 .pes-animatic-poster { display: none; }
-.pes-animatic-film figcaption { padding: 16px 20px; border-top: 1px solid #ffffff18; color: #b7b7ad; font: 400 14px/1.4 "PES Barlow", Arial, sans-serif; }
 @media (prefers-reduced-motion: reduce) { .pes-animatic-film video { display: none; } .pes-animatic-poster { display: block; } }
 @media (max-width: 1000px) {
   .navigation { gap: 16px; font-size: 10px; margin-right: 0; }
@@ -91,13 +90,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d2ae36; outline-offs
   .caption-logo { width: 72px; margin-bottom: 12px; }
   .pes-animatic-inner { width: auto; margin: 0; padding: 34px 20px 36px; }
   .pes-animatic-kicker { margin-bottom: 20px; }
-  .pes-animatic-subtitle, .pes-animatic-intro, .pes-animatic-actions { grid-column: auto; grid-row: auto; }
+  .pes-animatic-subtitle, .pes-animatic-actions { grid-column: auto; grid-row: auto; }
   .pes-animatic-kicker { font-size: 12px; }
   .pes-animatic-copy h1 { font-size: clamp(64px, 17vw, 88px); }
   .pes-animatic-subtitle { margin-top: 22px; font-size: 21px; }
-  .pes-animatic-intro { font-size: 18px; }
-  .pes-animatic-actions { display: grid; grid-template-columns: 1fr; margin-top: 24px; }
-  .pes-animatic-actions a { justify-content: center; text-align: center; }
+  .pes-animatic-actions { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .pes-animatic-btn { white-space: normal; }
 }
 @media (max-width: 360px) {
   .pes-animatic-copy h1 { font-size: clamp(54px, 16vw, 58px); }

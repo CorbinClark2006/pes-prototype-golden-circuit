@@ -5,10 +5,9 @@ export const experience2d = `
         <p class="pes-animatic-kicker">POWER ELECTRIC SUPPLY <span>·</span> DATA CENTER POWER PATH</p>
         <h1 id="pes-animatic-title">From Plant <span>to Plug</span></h1>
         <p class="pes-animatic-subtitle">Mission Critical Electrical Distributor</p>
-        <p class="pes-animatic-intro">A clear look at how utility power can move through critical electrical equipment and reach the data hall.</p>
         <div class="pes-animatic-actions">
-          <a href="/data-center/">Explore data-center solutions</a>
-          <a href="/equipment-packages/">Browse equipment packages</a>
+          <a class="pes-animatic-btn pes-animatic-btn--primary" href="/data-center/"><span>Explore data-center solutions</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+          <a class="pes-animatic-btn pes-animatic-btn--secondary" href="/equipment-packages/"><span>Browse equipment packages</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
         </div>
       </header>
 
@@ -18,7 +17,6 @@ export const experience2d = `
           <source src="/site/assets/animation/pes-datacenter-build.mp4" type="video/mp4">
         </video>
         <img class="pes-animatic-poster" src="/site/assets/animation/pes-datacenter-build-poster.jpg" alt="Completed cutaway data center with an outdoor electrical yard, electrical room, IT racks, overhead busway and cooling." width="1920" height="1080">
-        <figcaption>From utility service to critical loads. Built from the inside out.</figcaption>
       </figure>
     </div>
   </section>
