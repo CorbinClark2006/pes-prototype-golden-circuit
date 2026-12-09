@@ -16,6 +16,16 @@ body.pes-page > #pes-site-header { position: sticky; top: 0; }
 #pes-site-header .pes-header-support { grid-column: 3; grid-row: 1; align-self: center; height: 40px; display: flex; align-items: center; justify-content: end; gap: 28px; font-size: 15px; }
 #pes-site-header .pes-header-support a { display: inline-flex; min-height: 40px; align-items: center; }
 #pes-site-header .pes-header-support a:last-child { border-bottom: 2px solid #d4af37; }
+#pes-site-header .pes-header-support .pes-account-link { position: relative; justify-content: center; width: 44px; height: 44px; min-height: 44px; border: 1.5px solid #111; border-radius: 50%; color: #111; background: #fff; transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out; }
+#pes-site-header .pes-account-link svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+#pes-site-header .pes-account-link::after { position: absolute; top: calc(100% + 8px); left: 50%; z-index: 6; padding: 6px 10px; background: #111; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; content: "My account"; opacity: 0; pointer-events: none; transform: translate(-50%, -4px); transition: opacity .15s ease-out, transform .15s ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  #pes-site-header .pes-account-link:hover { border-color: #d4af37; background: #d4af37; color: #000; }
+  #pes-site-header .pes-account-link:hover::after { opacity: 1; transform: translate(-50%, 0); }
+}
+#pes-site-header .pes-account-link:focus-visible { outline: 3px solid #d4af37; outline-offset: 3px; }
+#pes-site-header .pes-account-link:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+#pes-site-header .pes-account-link[aria-current="page"] { border-color: #d4af37; box-shadow: inset 0 0 0 2px #d4af37; }
 #pes-site-header .pes-desktop-nav { display: flex; grid-column: 2 / 4; grid-row: 2; gap: 36px; align-self: stretch; align-items: stretch; }
 #pes-site-header .pes-desktop-nav > a, #pes-site-header .pes-products > summary { display: flex; align-items: center; min-height: 36px; font-size: 16px; white-space: nowrap; gap: 12px; }
 #pes-site-header .pes-products { position: static; }
