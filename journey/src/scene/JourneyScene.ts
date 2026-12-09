@@ -94,6 +94,7 @@ export class JourneyScene {
     this.focusLighting.apply(this.energy.group);
     this.scene.add(this.followLight);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.renderer.domElement.style.touchAction = 'pan-y';
     this.controls.enabled = false;
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;

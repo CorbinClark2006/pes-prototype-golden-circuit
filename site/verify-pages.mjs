@@ -45,8 +45,11 @@ try {
     await page.goto(new URL(route.slice(1), url).href, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#pes-site-header.pes-scroll-header');
     if (route === '/') {
+      await expect2dHome(page);
+      await page.goto(new URL('?experience=3d', url).href, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.querySelector('#scene')?.getAttribute('aria-busy') === 'false');
       assert.equal(await page.locator('#scene canvas').count(), 1);
+      assert.equal(await page.locator('#scene canvas').evaluate((canvas) => canvas.style.touchAction), 'pan-y');
     }
     const bad = await page.locator('a[href^="/"]').evaluateAll((anchors, prefix) =>
       anchors.map((anchor) => anchor.getAttribute('href')).filter((href) => !href.startsWith(prefix)), destination.pathname);
@@ -60,9 +63,18 @@ try {
   if (errors.size || missing.size) console.error(JSON.stringify({ errors: [...errors].slice(0, 15), missing: [...missing].slice(0, 30) }, null, 2));
   assert.deepEqual([...errors].slice(0, 15), [], `${errors.size} uncaught browser errors`);
   assert.deepEqual([...missing].slice(0, 15), [], `${missing.size} missing local assets`);
-  console.log(`Verified ${routes.length + 2} documents, 3D startup, search and project-prefix navigation at ${url}; no uncaught errors or missing local assets.`);
+  console.log(`Verified ${routes.length + 2} documents, 2D homepage, retained 3D experience, search and project-prefix navigation at ${url}; no uncaught errors or missing local assets.`);
   if (backend.size) console.log('Expected static-host limit: the retained WordPress AJAX endpoint is unavailable; live account/pricing services require the production backend.');
 } finally {
   await browser.close();
   server?.close();
+}
+
+async function expect2dHome(page) {
+  await page.waitForSelector('#experience-2d');
+  assert.equal(await page.locator('#experience-2d h1').innerText(), 'FROM PLANT\nTO PLUG');
+  assert.equal(await page.locator('.pes-animatic-subtitle').innerText(), 'Mission Critical Electrical Distributor');
+  assert.equal(await page.locator('.pes-animatic-stages li').count(), 7);
+  assert.equal(await page.locator('#experience-2d').evaluate((hero) => getComputedStyle(hero).touchAction), 'pan-y');
+  assert.equal(await page.locator('#scene canvas').count(), 0);
 }

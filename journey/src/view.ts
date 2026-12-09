@@ -1,3 +1,5 @@
+import { experience2d } from './experience-2d';
+
 export const view = `
   <div class="experience" id="experience">
     <header class="header">
@@ -12,12 +14,13 @@ export const view = `
       <a class="header-cta" href="/contact/">LET'S TALK <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation"><span></span><span></span></button>
     </header>
+    ${experience2d}
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
       <a href="/manufacturers/">Manufacturers</a><a href="/data-center/">Data center</a>
       <a href="/pes-line-sheet/">Products</a><a href="/rmu-line-card/">RMU solutions</a>
       <a href="/careers/">Careers</a><a href="/contact/">Contact</a><a href="/original-home.html">Original home</a>
     </nav>
-    <main class="world" aria-label="The journey of electricity">
+    <main class="world" aria-label="The journey of electricity" hidden>
       <div class="scene" id="scene" aria-busy="true"></div>
       <div class="scene-loading" id="scene-loading" role="status" aria-label="Loading electricity journey">
         <span class="loading-mark" aria-hidden="true"></span>

@@ -5,6 +5,10 @@ import type { JourneyScene, JourneyState } from './scene/JourneyScene';
 const app = document.querySelector<HTMLElement>('#app');
 if (!app) throw new Error('Journey mount element is missing.');
 app.innerHTML = view;
+const legacy3d = new URLSearchParams(location.search).get('experience') === '3d';
+app.classList.toggle('pes-legacy-3d', legacy3d);
+const legacyWorld = app.querySelector<HTMLElement>('.world');
+if (legacy3d) legacyWorld?.removeAttribute('hidden');
 
 const required = <T extends HTMLElement | SVGElement>(selector: string): T => {
   const element = app.querySelector<T>(selector);

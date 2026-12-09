@@ -57,11 +57,15 @@ body.pes-page > #pes-site-header { position: sticky; top: 0; }
 .pes-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0 !important; margin: -1px !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 #pes-site-header .pes-search-nojs { position: absolute; background: #fff; font-size: 12px; }
 #app { --pes-header-extra: 58px; --pes-home-header-height: 144px; }
-/* Add the header's extra space without shrinking the finalized 3D viewport. */
-#app .experience { height: calc(100svh + var(--pes-header-extra)); min-height: calc(420px + var(--pes-header-extra)); }
+/* The default 2D home animation follows the header in normal document flow. */
+#app .experience { height: auto; min-height: 0; overflow: visible; }
 #app .header.pes-integrated-header { background: #fff; height: var(--pes-home-header-height); }
 #app .header.pes-integrated-header > #pes-site-header { height: var(--pes-header-height); }
 #app .header.pes-integrated-header > #pes-site-header.pes-scroll-header { position: fixed; top: 0; left: 0; }
+#app .world[hidden] { display: none !important; }
+#app.pes-legacy-3d .experience { height: calc(100svh + var(--pes-header-extra)); min-height: calc(420px + var(--pes-header-extra)); overflow: hidden; }
+#app.pes-legacy-3d .pes-animatic { display: none; }
+#app.pes-legacy-3d .world { display: block; }
 @media (max-width: 1100px) {
   #pes-site-header { --pes-header-height: 104px; }
   #app { --pes-header-extra: 18px; --pes-home-header-height: 104px; }

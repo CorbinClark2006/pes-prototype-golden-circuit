@@ -1,22 +1,23 @@
 const { test, expect } = require('../../journey/node_modules/@playwright/test');
 
-test('three divisions immediately follow the unchanged-size journey', async ({ page }) => {
+test('2D data-center power-path animation introduces the homepage and preserves the 3D experience', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'false');
+  await expect(page.getByRole('heading', { name: 'From Plant to Plug' })).toBeVisible();
+  await expect(page.getByText('Mission Critical Electrical Distributor')).toBeVisible();
+  await expect(page.locator('.pes-animatic-stages li')).toHaveCount(7);
+  await expect(page.locator('#scene')).toBeHidden();
+  await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('#experience-2d')).toBeVisible();
   const bounds = await page.evaluate(() => {
-    const hero = document.querySelector('#experience').getBoundingClientRect();
+    const hero = document.querySelector('#experience-2d').getBoundingClientRect();
     const content = document.querySelector('#pes-home-content').getBoundingClientRect();
-    const world = document.querySelector('.world').getBoundingClientRect();
     const header = document.querySelector('#pes-site-header').getBoundingClientRect();
-    const originalHeaderHeight = innerWidth <= 680 ? 70 : 86;
-    return { heroHeight: hero.height, nextTop: content.top, heroBottom: hero.bottom, viewport: innerHeight, extra: header.height - originalHeaderHeight, worldHeight: world.height, originalHeaderHeight };
+    return { heroHeight: hero.height, nextTop: content.top, heroBottom: hero.bottom, headerHeight: header.height };
   });
-  expect(bounds.heroHeight).toBe(bounds.viewport + bounds.extra);
-  expect(bounds.worldHeight).toBe(bounds.viewport - bounds.originalHeaderHeight);
   expect(bounds.nextTop).toBe(bounds.heroBottom);
-  await expect(page.getByRole('heading', { name: 'What powers your project?' })).toHaveCount(0);
+  expect(bounds.headerHeight).toBeGreaterThan(0);
   await expect(page.locator('.pes-division-grid > article')).toHaveCount(3);
   await expect(page.locator('.pes-division h3')).toHaveText(['Copper', 'Components', 'Equipment Packages']);
   await expect(page.locator('#pes-copper .pes-home-cta')).toHaveAttribute('href', '/copper-bus-bar/');
@@ -86,26 +87,36 @@ test('responsive content is readable and original images load without layout ove
   }
 });
 
-test('below-fold browsing suspends and restores the protected journey without changing controls', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+test('mobile scrolling works when a gesture starts over the 2D animation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const scene = page.locator('#scene');
-  await expect(scene).toHaveAttribute('aria-busy', 'false');
-  await expect.poll(async () => Number(await scene.getAttribute('data-elapsed'))).toBeGreaterThan(.1);
-  await page.locator('#pes-equipment').evaluate((el) => el.scrollIntoView({ block: 'start' }));
-  await page.waitForTimeout(300);
-  const paused = await scene.getAttribute('data-elapsed');
-  await page.waitForTimeout(400);
-  await expect(scene).toHaveAttribute('data-elapsed', paused);
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect.poll(async () => Number(await scene.getAttribute('data-elapsed'))).toBeGreaterThan(Number(paused));
-  await expect(page.locator('#play-toggle,.play-button')).toHaveCount(0);
-  await page.keyboard.press('Space');
-  await page.waitForTimeout(150);
-  const keyboardPaused = await scene.getAttribute('data-elapsed');
-  await page.waitForTimeout(250);
-  await expect(scene).toHaveAttribute('data-elapsed', keyboardPaused);
-  await expect(scene).toHaveAttribute('data-camera-collision', '');
+  const animation = page.locator('#experience-2d');
+  await expect(animation).toHaveCSS('touch-action', 'pan-y');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(844);
+  if (page.context().browser()?.browserType().name() === 'chromium') {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    await cdp.send('Input.synthesizeScrollGesture', {
+      x: 190,
+      y: 450,
+      yDistance: -560,
+      xDistance: 0,
+      gestureSourceType: 'touch',
+    });
+  } else {
+    await page.evaluate(() => window.scrollTo(0, 560));
+  }
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect(page.locator('#pes-home-content')).toBeAttached();
+});
+
+test('the legacy 3D experience remains available when explicitly selected', async ({ page }) => {
+  await page.goto('/?experience=3d');
+  await expect(page.locator('#experience-2d')).toBeHidden();
+  await expect(page.locator('.world')).toBeVisible();
+  await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'false');
+  await expect(page.locator('#scene canvas')).toBeVisible();
+  await expect(page.locator('#scene canvas')).toHaveCSS('touch-action', 'pan-y');
 });
 
 test.describe('without JavaScript', () => {

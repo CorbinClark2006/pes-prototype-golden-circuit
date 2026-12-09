@@ -28,14 +28,17 @@ prototype viewing events to an unavailable WordPress endpoint. No analytics
 service is added. Source artwork licensing/attribution remains published.
 
 The public prototype is a static design handoff, not a WordPress backend.
-Navigation, search, manufacturer filtering and the 3D journey run in the browser.
+Navigation, search, manufacturer filtering and the 2D animation run in the
+browser; the legacy 3D journey remains available by query parameter.
 Live accounts, pricing, form delivery and brochure PDFs still require developer
 integration. Original backend requests may fail normally; no fake account,
 quote, submission or download success is generated.
 
-The home page is a new, independently mounted 3D electricity journey. The
-original public-site content remains available at `/original-home.html`,
-alongside the original page routes, styles, scripts, and accessible assets.
+The home page opens with an animated 2D data-center power-path overview. The
+earlier Three.js journey remains intact and can be opened at
+`/?experience=3d`; the original public-site content remains available at
+`/original-home.html`, alongside the original page routes, styles, scripts, and
+accessible assets.
 
 ## Unified copied-site design
 
@@ -95,18 +98,25 @@ homepage aliases and restricted/account pages). A shared header, search,
 mobile menu and footer use the same local Anton/Barlow fonts and
 white/black/gold palette. All existing routes remain.
 
-### Current journey: From Plant to Plug
+### Current homepage animation: From Plant to Plug
 
-The user explicitly authorized changes to the 3D opening. It now starts at the
-transformation (power plant/transformer) stage and loops from there to the data
-center, skipping the earlier generation, transmission and substation chapters
-(`loopStart` = 38s of the 101s timeline; earlier route geometry stays in the
-world). Playback runs at 2.25x. Per-stage titles were replaced by one fixed
-headline, "From Plant to Plug" (second line gold, Anton), with the POWER logo
-above its left edge, held at the bottom left of the visible viewport for the
-whole loop. The journey declares its own font face so homepage styles cannot
-change it. Space still pauses/plays; arrow keys move between chapters inside
-the loop.
+The current homepage uses an animated 2D sequence of seven electrical blocks:
+medium-voltage switchgear, transformer, low-voltage switchboard, UPS, PDU,
+busway and IT racks. Standby generation is shown as a separate path through
+transfer equipment; the battery string is shown on the UPS DC side. Supporting
+copy explains that this is an illustrative arrangement, not a universal
+one-line design. The product note uses PES categories for switchgear,
+transformers, copper bus bars, protection and connectivity. The shared site
+header sits above the section in normal page flow, and vertical touch scrolling
+is enabled over the animation.
+
+The original Three.js scene and its source are preserved at
+`/?experience=3d`. It starts at the transformation stage and loops to the data
+center at 2.25x, skipping the earlier generation, transmission and substation
+chapters (`loopStart` = 38s of the 101s timeline; earlier route geometry stays
+in the world). Per-stage titles remain replaced by one fixed "From Plant to
+Plug" headline. The 3D canvas explicitly restores `touch-action: pan-y` after
+OrbitControls initialization so a vertical page gesture is not captured.
 
 The Data Center page moves its interactive "One partner for the entire power
 path" diagram directly under the hero at runtime (`site/site.js`); the copied
@@ -116,18 +126,16 @@ manufacturer tiles and restrained entrance reveals. Nothing was removed.
 
 ### Current header spacing and journey controls
 
-The latest user-authorized update removes the visible pause/resume button from
-the 3D opening. Autoplay, reduced-motion handling, Space-key playback and arrow-key
-chapter navigation remain. No scene renderer, model, camera or lighting changed.
-
 The shared header now gives search and navigation more space: 144px desktop,
 104px tablet and 136px phone, with the mobile search on its own full-width row.
-The homepage opening grows only by the extra header height, preserving the
-original 3D canvas dimensions instead of compressing it. This supersedes the
-86px/70px homepage header-space statements in the earlier design history below.
-The gold top strip and hide-down/reveal-up behavior remain.
-The All products disclosure fills the navigation row so its text aligns with
-the adjacent navigation links, whether the mega-menu is closed or open.
+The gold top strip and hide-down/reveal-up behavior remain. The All products
+disclosure fills the navigation row so its text aligns with the adjacent links.
+The 2D homepage section is in normal document flow, so users can continue
+scrolling down from it on phones.
+
+The 3D scene no longer runs by default. Its renderer, model, camera rail,
+lighting, and controls remain available through the `?experience=3d` query
+parameter. This mode is retained for comparison and rollback.
 
 ### About Us and Our Team
 
@@ -369,12 +377,15 @@ directly will not resolve root-relative links correctly. The command binds to
 the local machine only; do not expose this directory publicly as it also
 contains workspace files that are not part of the site.
 
-## Develop the 3D home
+## Develop the homepage animation
 
 The source is in `journey/`. Install dependencies with `npm --prefix journey
 install`, then run `npm --prefix journey run build` to type-check and generate
-the static assets used by the home page in `journey-build/`. Run
-`npm --prefix journey run typecheck` for a standalone type check.
+the static assets used by the home page in `journey-build/`. The 2D markup is
+in `journey/src/experience-2d.ts`, its responsive motion and layout are in
+`journey/src/style.css`, and the retained 3D implementation is in
+`journey/src/scene/`. The `/?experience=3d` query selects the 3D comparison
+mode. Run `npm --prefix journey run typecheck` for a standalone type check.
 
 Run `npm --prefix journey test` with Node.js 22.18+ to test chapter timing,
 pause/seek/restart, route continuity, camera movement, and portrait/desktop
@@ -396,9 +407,10 @@ project uses an installed Google Chrome browser. Playwright starts a local
 preview server if one is not already running. Ordinary Safari use does not
 require remote automation, developer settings or browser extensions.
 
-## Cinematic journey
+## Retained 3D cinematic journey
 
-The journey plays automatically at 2.25x, looping the 63-second transformation
+Open `/?experience=3d` to view the preserved 3D scene. It plays automatically
+at 2.25x, looping the 63-second transformation
 to data-center span (about 28 seconds), except when the device requests reduced
 motion. The only overlay is the fixed "From Plant to Plug" headline with the
 POWER logo, at the bottom left; it fades in once when the scene is ready.

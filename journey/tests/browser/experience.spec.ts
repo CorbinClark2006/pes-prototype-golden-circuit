@@ -7,7 +7,7 @@ async function openJourney(page: Page, reducedMotion: 'reduce' | 'no-preference'
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.emulateMedia({ reducedMotion });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/?experience=3d', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'false');
   await expect(page.locator('#scene-error')).toBeHidden();
   await expect(page.locator('#scene canvas')).toBeVisible();
@@ -74,6 +74,16 @@ test('reduced motion opens on the transformer and keyboard playback/navigation s
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('#scene')).toHaveAttribute('data-elapsed', start);
   expect(errors).toEqual([]);
+});
+
+test('legacy 3D canvas allows vertical pan and remains in a scrollable page on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openJourney(page);
+  const canvas = page.locator('#scene canvas');
+  await expect(canvas).toHaveCSS('touch-action', 'pan-y');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(844);
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
 test('autoplay starts at the transformer and advances at 2.25x without changing the headline', async ({ page }) => {
@@ -146,7 +156,7 @@ test('unavailable WebGL displays an explicit fallback without filling the white 
       },
     });
   });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/?experience=3d', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#scene-error')).toBeVisible();
   await expect(page.locator('#stage-title')).toBeHidden();
   await expect(page.locator('#play-toggle')).toHaveCount(0);
@@ -156,7 +166,7 @@ test('unavailable WebGL displays an explicit fallback without filling the white 
 
 test('renderer download failure preserves access to the original website', async ({ page }) => {
   await page.route('**/assets/JourneyScene-*.js', (route) => route.abort());
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/?experience=3d', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#scene-error')).toBeVisible();
   await expect(page.locator('#scene-loading')).toBeHidden();
   await expect(page.locator('#scene-error a[href="/contact/"]')).toBeVisible();
@@ -166,7 +176,7 @@ test('renderer download failure preserves access to the original website', async
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('static product discovery works before or without the application', async ({ page, request }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/?experience=3d', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#static-heading')).toHaveText('Power for a connected world.');
     await expect(page.locator('.static-fallback a[href="/contact/"]')).toBeVisible();
     const links = await page.locator('.static-fallback a').evaluateAll((elements) => elements.map((element) => element.getAttribute('href') ?? ''));

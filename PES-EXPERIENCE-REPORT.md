@@ -1,6 +1,29 @@
 # PES electricity journey: implementation and validation
 
-Updated: December 7, 2026
+Updated: December 9, 2026
+
+## Current homepage animation and mobile scrolling
+
+The homepage now opens with a responsive 2D data-center power-path animation
+headed “From Plant to Plug” and “Mission Critical Electrical Distributor.”
+Seven animated blocks show a representative sequence from medium-voltage
+switchgear to IT racks. Standby generation connects through transfer
+equipment; the battery string is shown on the UPS DC side. Supporting copy
+marks the sequence as illustrative because facility one-line designs vary.
+The existing Three.js experience remains intact at `/?experience=3d`.
+
+Vertical touch scrolling works over both homepage treatments. The new 2D
+animation uses normal document flow and `touch-action: pan-y`; the 3D canvas
+restores `pan-y` after OrbitControls initializes, because OrbitControls sets
+`touch-action: none` on its element. A touch-scroll gesture was verified at
+390px on the 2D page and the preserved 3D route.
+
+Validation: the homepage browser suite passed all 72 checks; a further 16
+targeted 2D/mobile/legacy checks passed across Chrome, Firefox, desktop WebKit
+and mobile WebKit after the responsive type adjustment. The retained 3D browser
+suite passed all 36 checks across the same projects. Journey unit tests passed
+27/27, lint passed, and the static export verifier confirmed all 73 documents,
+2D startup, the retained 3D route, search and project-prefix navigation.
 
 ## Status
 

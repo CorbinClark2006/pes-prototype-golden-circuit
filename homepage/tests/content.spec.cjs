@@ -143,7 +143,7 @@ test('legacy calculator and form safeguards remain available without false submi
 });
 
 test('homepage styles cannot change scene computed styles or geometry (shared header is intentionally redesigned)', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?experience=3d');
   await expect(page.locator('#scene')).toHaveAttribute('aria-busy', 'false');
   const result = await page.evaluate(() => {
     const root = document.querySelector('#experience');
