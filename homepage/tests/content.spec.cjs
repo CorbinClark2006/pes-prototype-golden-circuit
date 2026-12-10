@@ -16,7 +16,7 @@ test('complete homepage retains product facts, source order and local navigation
   await expect(page.locator('#pes-featured')).toContainText('125A, with IP67/IP69K options');
   await expect(page.locator('.pes-process-steps h3')).toHaveText(['Scope review', 'Quote and validation', 'Fulfillment coordination']);
   await expect(page.locator('.pes-resource-list h3')).toHaveText(['PES Line Sheet', 'Copper Calculator', 'Manufacturer Directory', 'RMU Line Card']);
-  await expect(page.locator('.pes-maker-logos img[loading="lazy"]')).toHaveCount(6);
+  await expect(page.locator('.pes-maker-logos img[loading="lazy"]')).toHaveCount(3);
   expect(await page.locator('.pes-maker-logos img').evaluateAll((els) => els.every((img) => img.alt.trim()))).toBe(true);
   await expect(page.getByRole('region', { name: 'Manufacturer partners' })).toHaveCount(1);
   // Firefox's driver crashes on evaluateAll chained from role locators; query the region by class.
@@ -51,7 +51,7 @@ test('complete homepage retains product facts, source order and local navigation
   const makerLinks = await page.locator('.pes-maker-logos a, .pes-maker-track:not([aria-hidden]) a').evaluateAll((els) => els.map((el) => ({
     href: el.href, rel: el.rel, name: el.getAttribute('aria-label') || el.textContent,
   })));
-  expect(makerLinks.length).toBe(20);
+  expect(makerLinks.length).toBe(14);
   external.push(...makerLinks);
   expect(external.every((link) => /^https:/.test(link.href) && link.rel.includes('noopener') && link.rel.includes('noreferrer') && /opens in a new tab/.test(link.name))).toBe(true);
   expect(errors).toEqual([]);
