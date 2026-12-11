@@ -124,7 +124,7 @@ export function renderPageHero(route) {
   if (!hero) return '';
   return `<section class="pes-page-hero" aria-labelledby="pes-hero-title">
     <div class="pes-hero-layout"><div class="pes-hero-copy"><h1 id="pes-hero-title">${escape(hero.title)}</h1>${hero.strap ? `<p><strong>${escape(hero.strap)}</strong></p>` : ''}<p>${escape(hero.copy)}</p><a class="pes-primary-action" href="${hero.action[1]}">${escape(hero.action[0])}</a>${productRoutes.has(route) ? renderBrochurePreview() : ''}</div>
-    <figure class="pes-hero-visual"><img src="${hero.image}"${hero.small ? ` srcset="${hero.small} 800w, ${hero.image} 1600w" sizes="(max-width: 700px) 100vw, 58vw"` : ''} width="1600" height="1200" fetchpriority="high" decoding="async" alt="${escape(hero.alt)}">${hero.credit ? `<figcaption>Illustrative industry photography. <a href="/image-credits.html#${hero.credit}">Image credit</a></figcaption>` : ''}</figure></div>
+    <figure class="pes-hero-visual"><img src="${hero.image}"${hero.small ? ` srcset="${hero.small} 800w, ${hero.image} 1600w" sizes="(max-width: 700px) 100vw, 58vw"` : ''} width="1600" height="1200" fetchpriority="high" decoding="async" alt="${escape(hero.alt)}"></figure></div>
     <nav class="pes-hero-links" aria-label="On this page">${hero.links.map(([text, href]) => `<a href="${href}">${escape(text)}</a>`).join('')}</nav>
   </section>`;
 }

@@ -155,8 +155,11 @@ test('open photography has visible provenance and redistributable licensed deriv
     for(const file of image.local_files) expect((await request.get(`/${file.path}`)).ok()).toBe(true);
   }
   await page.goto('/data-center/');
-  await page.locator('.pes-hero-visual figcaption a').click();
-  await expect(page).toHaveURL(/image-credits.html#datacenter-unbranded-racks$/);
+  await expect(page.locator('.pes-hero-visual figcaption')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('Image credit');
+  await expect(page.locator('.pes-footer a[href="/image-credits.html"]')).toHaveCount(1);
+  await expect(page.locator('#datacenter-unbranded-racks')).toHaveCount(0);
+  await page.goto('/image-credits.html#datacenter-unbranded-racks');
   await expect(page.locator('#datacenter-unbranded-racks')).toBeInViewport();
 });
 
