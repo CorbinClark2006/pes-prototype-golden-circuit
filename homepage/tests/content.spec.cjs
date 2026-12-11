@@ -22,15 +22,15 @@ test('complete homepage retains product facts, source order and local navigation
   // Firefox's driver crashes on evaluateAll chained from role locators; query the region by class.
   const marquee = page.locator('.pes-maker-marquee');
   await expect(marquee.locator('.pes-maker-track')).toHaveCount(2);
-  await expect(marquee.locator('.pes-maker-track').first().locator('img')).toHaveCount(11);
-  await expect(marquee.locator('.pes-maker-track[aria-hidden="true"] img')).toHaveCount(11);
+  await expect(marquee.locator('.pes-maker-track').first().locator('img')).toHaveCount(12);
+  await expect(marquee.locator('.pes-maker-track[aria-hidden="true"] img')).toHaveCount(12);
   await expect(marquee.locator('.pes-maker-track[aria-hidden="true"] a:not([tabindex="-1"])')).toHaveCount(0);
   const alts = await marquee.locator('.pes-maker-track:not([aria-hidden]) img').evaluateAll((els) => els.map((img) => img.alt));
   expect(await marquee.locator('.pes-maker-track[aria-hidden="true"] img').evaluateAll((els) => els.every((img) => img.alt === ''))).toBe(true);
-  for (const name of ['Eaton', 'Service Wire', 'PowerBar Copper', 'Burndy', 'Amphenol', 'Brady', 'Danfoss', 'IEWC', 'Kingspan', 'Sprecher', 'WAGO']) {
+  for (const name of ['Eaton', 'PowerBar Copper', 'Burndy', 'Signify', 'Brady', 'WEG', 'Ideal', 'Intermatic', 'Cree', 'Knipex', 'Cooper', 'WAGO']) {
     expect(alts.filter((alt) => alt.includes(name))).toHaveLength(1);
   }
-  await expect(page.locator('#pes-network img[alt="ABB"], #pes-network img[alt="3M"], #pes-network img[alt="Leviton"]')).toHaveCount(0);
+  for (const name of ['ABB', '3M', 'Leviton', 'Danfoss', 'Amphenol', 'Service Wire', 'IEWC', 'Kingspan', 'Sprecher + Schuh']) await expect(page.locator(`#pes-network img[alt="${name}"]`)).toHaveCount(0);
   await expect(page.locator('.pes-maker-logos img')).toHaveCount(3);
   const still = await marquee.evaluate((el) => ({
     animation: getComputedStyle(el.querySelector('.pes-maker-track')).animationName,
@@ -51,7 +51,7 @@ test('complete homepage retains product facts, source order and local navigation
   const makerLinks = await page.locator('.pes-maker-logos a, .pes-maker-track:not([aria-hidden]) a').evaluateAll((els) => els.map((el) => ({
     href: el.href, rel: el.rel, name: el.getAttribute('aria-label') || el.textContent,
   })));
-  expect(makerLinks.length).toBe(14);
+  expect(makerLinks.length).toBe(15);
   external.push(...makerLinks);
   expect(external.every((link) => /^https:/.test(link.href) && link.rel.includes('noopener') && link.rel.includes('noreferrer') && /opens in a new tab/.test(link.name))).toBe(true);
   expect(errors).toEqual([]);
