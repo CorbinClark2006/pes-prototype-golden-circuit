@@ -83,8 +83,9 @@ test('mobile menu and resources work without JavaScript', async ({ browser, base
   await page.goto('/contact/');
   await page.locator('.pes-menu > summary').click();
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
-  await page.locator('#pes-mobile-navigation a[href="/calculator/"]').click();
-  await expect(page.locator('#pes-calculator-container')).toBeVisible();
+  await expect(page.locator('#pes-mobile-navigation').getByRole('link',{name:'Copper calculator'})).toHaveAttribute('href','https://powerbarcopper.com/#pb-estimate');
+  await page.locator('#pes-mobile-navigation').getByRole('link',{name:'Line Cards'}).click();
+  await expect(page.getByRole('heading',{name:'Line Cards',level:1})).toBeVisible();
   await expect(page.locator('.pes-footer')).toBeVisible();
   await context.close();
 });

@@ -72,8 +72,12 @@ try {
 
 async function expect2dHome(page) {
   await page.waitForSelector('#experience-2d');
-  assert.equal(await page.locator('#experience-2d h1').innerText(), 'FROM PLANT\nTO PLUG');
+  assert.equal(await page.locator('#experience-2d h1').innerText(), 'FROM PLANT\nTO PLUG®');
   assert.equal(await page.locator('.pes-animatic-subtitle').innerText(), 'Mission Critical Electrical Distributor');
+  assert.equal(await page.locator('.pes-animatic-btn--primary').getAttribute('href'), `${destination.pathname}data-center/`);
+  assert.equal(await page.locator('.pes-animatic-btn--secondary').getAttribute('href'), '#pes-network');
+  assert.equal(await page.locator('#pes-network').count(), 1);
+  assert.equal(await page.locator('.pes-mission-audiences a').last().getAttribute('href'), `${destination.pathname}equipment-packages/e-houses/`);
   const video = page.locator('.pes-animatic-film video');
   assert.equal(await video.locator('source').count(), 2);
   assert.ok(await video.evaluate(el => el.muted && el.loop && el.hasAttribute('playsinline') && el.paused && !el.autoplay));

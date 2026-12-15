@@ -2,19 +2,28 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '../journey/node_modules/playwright/index.mjs';
 import { renderBrochurePreview } from './page-heroes.mjs';
+import { breakerProducts, componentGroups, componentServices } from './components.mjs';
+import { lineCards, lineCardDownload, validateLineCards } from './line-cards.mjs';
 
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const list = (items) => `<ul>${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;
 const document = (title, content) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} - PES</title></head>
 <body><main class="pes-products-page">${content}</main></body></html>`;
-const card = ({ title, description, image, alt, href, tag }) => `<article class="pes-product">
-  ${href ? `<a class="pes-product-image" href="${href}" aria-label="${escape(title)}">` : '<div class="pes-product-image">'}<img src="${image}" alt="${escape(alt)}" loading="lazy" decoding="async" width="700" height="525">${href ? '</a>' : '</div>'}
+const card = ({ title, description, image, alt, href, tag, action, brochure = true }) => `<article class="pes-product">
+  ${image ? `${href ? `<a class="pes-product-image" href="${href}" aria-label="${escape(title)}">` : '<div class="pes-product-image">'}<img src="${image}" alt="${escape(alt)}" loading="lazy" decoding="async" width="700" height="525">${href ? '</a>' : '</div>'}` : '<div class="pes-product-image pes-product-image--fallback" aria-hidden="true"><span>Power Electric Supply</span></div>'}
   <div class="pes-product-copy"><h3>${href ? `<a href="${href}">${escape(title)}</a>` : escape(title)}</h3>${tag ? `<p class="pes-product-spec">${escape(tag)}</p>` : ''}<p class="pes-product-description">${escape(description)}</p>
-  ${href ? `<a class="pes-product-link" href="${href}">View product details</a>` : ''}${renderBrochurePreview()}</div></article>`;
+  ${action ? `<a class="pes-product-link" href="${action.href}" aria-label="${escape(`${action.label}: ${title}`)}">${escape(action.label)}</a>` : href ? `<a class="pes-product-link" href="${href}">View product details</a>` : ''}${brochure ? renderBrochurePreview() : ''}</div></article>`;
 
 export async function buildProductPages(root) {
   const catalog = JSON.parse(await readFile(path.join(root, 'site/equipment.json'), 'utf8'));
+  await validateLineCards(root);
+  const equipmentProduct = (item) => ({ ...item, description: item.description.split(/(?<=\.)\s+/)[0], image: `/site/assets/equipment/${item.slug}.webp`, href: `/equipment-packages/${item.slug}/` });
+  const crossList = (slug, overrides = {}) => {
+    const item = catalog.equipment.find((candidate) => candidate.slug === slug);
+    if (!item) throw new Error(`Unknown cross-listed equipment: ${slug}`);
+    return { ...equipmentProduct(item), ...overrides, brochure: false };
+  };
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   let groups;
   try {
@@ -38,13 +47,48 @@ export async function buildProductPages(root) {
   } finally {
     await browser.close();
   }
-  const components = groups.map((group) => `<section class="pes-product-group" id="${group.id}" aria-labelledby="${group.id}-title">
-    <div class="pes-product-group-heading"><h2 id="${group.id}-title">${escape(group.title)}</h2><p>${group.products.length} products</p></div>
-    <div class="pes-product-grid">${group.products.map(card).join('')}</div></section>`).join('');
-  await writeFile(path.join(root, 'components/index.html'), document('Components', `${components}
+  const sales = { href: '/contact/', label: 'Ask sales' };
+  const originals = (id) => groups.find((group) => group.id === id).products;
+  const connectivity = originals('components-connectivity');
+  const named = (title) => {
+    const product = connectivity.find((item) => item.title === title);
+    if (!product) throw new Error(`Missing connectivity product: ${title}`);
+    return product;
+  };
+  const plugs = named('LV Plugs & Receptacles');
+  const componentProducts = {
+    'components-connectivity': [
+      named('Cabling'), named('Cable Tray'),
+      { ...plugs, title: 'Pin & Sleeve Plugs and Receptacles', description: `Low-voltage pin and sleeve connections for industrial power applications. ${plugs.description}` },
+      crossList('cable-whips', { title: 'Custom Cable Whips', image: '/homepage/assets/cable-connectors-1600.webp', alt: 'Custom cable whips with pin-and-sleeve connectors' }),
+      named('Cable Cleats'),
+      ...connectivity.filter((item) => !['Cabling', 'Cable Tray', 'LV Plugs & Receptacles', 'Cable Cleats'].includes(item.title)),
+    ],
+    'components-breakers': breakerProducts,
+    'components-distribution': [
+      crossList('lv-switchboards', { title: 'UL 891 Switchboards', image: '/homepage/assets/ul891-switchboards.webp', alt: 'UL 891 electrical switchboard lineup' }),
+      ...['lv-panelboards', 'rpp', 'pdu', 'busway'].map((slug) => crossList(slug)),
+      { title: 'Copper Bus Bars', description: 'Bare, plated or custom-fabricated copper bus bars for equipment and power distribution.', image: '/homepage/assets/plated-copper-1600.webp', alt: 'Plated copper bus bar components', href: '/copper-bus-bar/' },
+      crossList('generator-docking-stations'),
+    ],
+    'components-protection': originals('components-protection'),
+  };
+  const services = `<div class="pes-component-services">${componentServices.map(([title, copy], i) => `<article${i === 0 ? ' class="pes-component-kitting"' : ''}><h3>${escape(title)}</h3><p>${escape(copy)}</p>${i === 0 ? '<a class="pes-primary-action" href="/contact/">Talk to sales about services</a>' : ''}</article>`).join('')}</div>`;
+  const components = componentGroups.map((group) => `<section class="pes-product-group" id="${group.id}" aria-labelledby="${group.id}-title" tabindex="-1">
+    <div class="pes-product-group-heading"><div><h2 id="${group.id}-title">${escape(group.title)}</h2><p>${escape(group.description)}</p></div></div>
+    ${group.id === 'components-services' ? services : `<div class="pes-product-grid">${componentProducts[group.id].map((product) => card({ ...product, action: product.href ? undefined : sales, brochure: false })).join('')}</div>`}</section>`).join('');
+  const componentJump = `<nav class="pes-product-jumps" aria-label="Component categories">${componentGroups.map(({ id, short }) => `<a href="#${id}">${escape(short)}</a>`).join('')}</nav>`;
+  await writeFile(path.join(root, 'components/index.html'), document('Components', `${componentJump}${components}
     <section class="pes-product-contact"><h2>Find the right component.</h2><a class="pes-primary-action" href="/contact/">Contact sales</a><a href="/manufacturers/">Browse manufacturers</a></section>`));
+  await mkdir(path.join(root, 'line-cards'), { recursive: true });
+  await writeFile(path.join(root, 'line-cards/index.html'), document('Line Cards', `<section class="pes-product-group pes-line-cards" aria-labelledby="line-cards-title">
+    <div class="pes-product-group-heading"><div><h1 id="line-cards-title">Line Cards</h1><p>Browse PES line sheets and product resources by category.</p></div></div>
+    <div class="pes-resource-list">${lineCards.map(({ id, title, downloadTitle, description, page, pdf, preview }) => `<article id="${id}" tabindex="-1">
+      ${preview ? `<img src="${preview}" alt="${escape(downloadTitle ?? title)} cover" loading="lazy" decoding="async">\n      ` : ''}<h2>${escape(pdf ? downloadTitle ?? title : title)}</h2><p>${escape(description)}</p>
+      <div class="pes-line-card-actions"><a class="pes-product-link" href="${page}">${escape(`View ${title}`)}</a>${lineCardDownload(id)}</div></article>`).join('')}</div>
+    <section class="pes-product-contact"><h2>Need technical documentation?</h2><a class="pes-primary-action" href="/contact/">Contact sales</a><a href="/datasheets/">Browse datasheets</a></section></section>`));
   await mkdir(path.join(root, 'equipment-packages'), { recursive: true });
-  const equipmentCard = (item) => card({ ...item, description: item.description.split(/(?<=\.)\s+/)[0], image: `/site/assets/equipment/${item.slug}.webp`, href: `/equipment-packages/${item.slug}/` });
+  const equipmentCard = (item) => card(equipmentProduct(item));
   const equipment = catalog.groups.map((group) => `<section class="pes-product-group" id="equipment-${group.id}" aria-labelledby="equipment-${group.id}-title">
     <div class="pes-product-group-heading"><div><h2 id="equipment-${group.id}-title">${escape(group.title)}</h2><p>${escape(group.description)}</p></div></div>
     <div class="pes-product-grid">${catalog.equipment.filter((item) => item.group === group.id).map(equipmentCard).join('')}</div></section>`).join('');
@@ -55,7 +99,7 @@ export async function buildProductPages(root) {
     await mkdir(directory, { recursive: true });
     const body = `<nav class="pes-product-breadcrumb" aria-label="Breadcrumb"><a href="/equipment-packages/">Equipment packages</a><span>${escape(item.title)}</span></nav>
       <section class="pes-product-detail" aria-labelledby="product-title"><figure><img src="/site/assets/equipment/${item.slug}.webp" width="700" height="525" alt="${escape(item.alt)}" fetchpriority="high"><figcaption>Representative equipment configuration.</figcaption></figure>
-      <div><h1 id="product-title">${escape(item.title)}</h1><p>${escape(item.description)}</p><a class="pes-primary-action" href="mailto:sales@powerelectricsupply.com?subject=${encodeURIComponent(`Equipment inquiry: ${item.title}`)}">Request a quote</a>${renderBrochurePreview()}</div></section>
+      <div><h1 id="product-title">${escape(item.title)}</h1><p>${escape(item.description)}</p><a class="pes-primary-action" href="mailto:sales@powerelectricsupply.com?subject=${encodeURIComponent(`Equipment inquiry: ${item.title}`)}">Request a quote</a>${item.slug === 'e-houses' ? `<div class="pes-line-card-actions">${lineCardDownload('e-house')}<a href="/line-cards/#e-house">View Line Cards</a></div>` : renderBrochurePreview()}</div></section>
       <div class="pes-product-requirements"><section><h2>Configurations</h2>${list(item.configurations)}</section><section><h2>What to include in your RFQ</h2>${list(item.rfq)}</section></div>
       <section class="pes-product-group" aria-labelledby="related-products-title"><div class="pes-product-group-heading"><h2 id="related-products-title">Related equipment</h2></div><div class="pes-product-grid">${item.related.map((slug) => {
         const related = catalog.equipment.find((candidate) => candidate.slug === slug);

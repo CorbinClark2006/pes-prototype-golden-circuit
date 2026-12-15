@@ -120,10 +120,13 @@ test('sales handoffs preserve exact BOM fields, phone numbers and source contact
 test('manufacturer count reflects the retained directory rather than the bracketed claim', async ({ page }) => {
   await page.goto('/manufacturers/');
   const entries = await page.locator('.pes-mfr__item').allTextContents();
-  expect(entries).toHaveLength(185);
+  expect(entries).toHaveLength(184);
+  expect(entries).not.toContain('Big Ass Fans');
   for (const name of ['3M', 'Eaton', 'Leviton', 'Littelfuse', 'Iboco']) expect(entries).toContain(name);
   await page.goto('/');
-  await expect(page.locator('.pes-network-count')).toContainText('185');
+  await expect(page.locator('.pes-network-count')).toContainText('184');
+  await page.locator('#pes-site-query').fill('Big Ass Fans');
+  await expect(page.locator('.pes-search-status')).toContainText('No matching pages.');
   await expect(page.locator('#pes-network')).not.toContainText('200+');
 });
 

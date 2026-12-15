@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from '../journey/node_modules/playwright/index.mjs';
 import { pageHeroes, renderPageHero, renderBrochurePreview } from './page-heroes.mjs';
 import { buildProductPages } from './product-pages.mjs';
+import { powerBar } from './line-cards.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const productRoutes = await buildProductPages(root);
@@ -38,6 +39,7 @@ routes.push(...productRoutes);
 routes.sort();
 const header = await readFile(path.join(root, 'site/header.html'), 'utf8');
 const footer = (await readFile(path.join(root, 'homepage/partials/footer.html'), 'utf8'))
+  .replaceAll('{{powerBarCalculator}}', powerBar.calculator)
   .replace('href="#pes-home-content"', 'href="/#pes-home-content"');
 const credits = JSON.parse(await readFile(path.join(root, 'site/assets/image-credits.json'), 'utf8'));
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -67,7 +69,7 @@ for (const markup of [header, footer, ...Object.values(reformatted), ...Object.k
     await access(path.join(root, pathname, pathname.endsWith('/') ? 'index.html' : ''));
   }
 }
-const publicRoutes = new Set(['equipment-packages', 'components', 'copper-bus-bar', 'manufacturers', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'calculator', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile', 'our-team']);
+const publicRoutes = new Set(['equipment-packages', 'components', 'copper-bus-bar', 'manufacturers', 'line-cards', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile', 'our-team']);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
 const index = [];
@@ -105,6 +107,7 @@ try {
       const href = match[2];
       const destination = href === '/products/' ? '/pes-line-sheet/'
         : href === '/pesredesigned/datasheets/' ? '/datasheets/'
+          : href === '/calculator/' && file !== 'calculator/index.html' ? powerBar.calculator
           : href.startsWith('/wp-login.php?redirect_to=') ? '/login/?redirect_to=%2Fcalculator%2F'
             : null;
       if (!destination) return tag;

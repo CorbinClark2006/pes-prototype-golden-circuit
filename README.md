@@ -59,15 +59,26 @@ licensed stock or evidence of installed PES projects. OEM/image permissions and
 final model selection remain production-handoff responsibilities.
 
 `site/product-pages.mjs`, called by `node site/build.mjs`, rebuilds the equipment
-pages and Components product grid. Components shows all ten original line-sheet
-products directly, retaining each original image, name, technical tag and
-description. The original `/pes-line-sheet/` and its four anchors remain intact.
+pages, Components, and Line Cards. Components combines the original line-sheet
+items with circuit breakers, cross-listed equipment, and Value-Added Services.
+Cross-listed equipment resolves against `site/equipment.json`, so details and
+routes don't need to be maintained twice. Product groups and service copy are
+defined in `site/components.mjs`. The original `/pes-line-sheet/` and its
+four anchors remain intact.
 Homepage, header, mobile navigation and footer link Equipment Packages to the
 new hub while PES Line Sheet resource links retain the original destination.
-Search now indexes 45 public destinations. The public export has 72 documents.
+The directory grid in `manufacturers/index.html` is the canonical list;
+`node homepage/build.mjs` derives the homepage count from it and
+`node site/build.mjs` regenerates search. Only approved names and links should
+be added there.
 
-Brochure controls remain deliberately disabled until real PDFs are connected.
-The existing 3D source and compiled assets are unchanged by this catalog update.
+`site/line-cards.mjs` maps the existing online resources to Line Cards.
+To publish an approved PDF, add it under `site/assets/`, set the entry's `pdf`
+path (and optional authentic `preview`), then rebuild. The site validates the
+PDF signature and only renders download links for configured files. The Copper
+page and E-House detail use the same registry. The public Copper calculator
+links go to PowerBar Copper; the legacy calculator route remains available
+for direct bookmarks and production-backend migration.
 
 ### Components destination (earlier correction)
 
@@ -98,14 +109,13 @@ homepage aliases and restricted/account pages). A shared header, search,
 mobile menu and footer use the same local Anton/Barlow fonts and
 white/black/gold palette. All existing routes remain.
 
-### Current homepage animation: From Plant to Plug
+### Current homepage animation: From Plant to Plug®
 
-The homepage plays a real 16-second, 1920 × 1080, 30 fps 2D cutaway film,
-not an HTML card diagram. The slab and shell assemble first, followed by the
-outdoor utility/standby yard, electrical room, rack rows, overhead busway,
-containment and cooling. Gold traces show utility distribution to the racks;
-standby generation branches through transfer equipment and batteries connect
-on the UPS DC side. The final state holds, then dissolves to an identical black
+The homepage plays an 18-second, 1920 × 1080, 30 fps 2D cutaway film.
+The generation plant and its transmission feed appear first, followed by the
+utility and backup yard, electrical room, and IT hall. A continuous gold
+trace follows normal power to the racks; backup generation and UPS
+batteries are shown as separate branches. The final state holds, then dissolves to an identical black
 endpoint for a seamless loop. This is a conceptual arrangement, not a one-line
 engineering design.
 
@@ -113,7 +123,8 @@ The player uses muted, inline autoplay with WebM and H.264 MP4 sources and a
 completed-state JPEG poster. Reduced-motion preferences pause playback and
 show the poster instead, including live preference changes. The headline and
 CTAs stay left of the film on desktop and stack above it on smaller screens.
-Touch scrolling remains enabled over the film. Assets in
+Touch scrolling remains enabled over the film. The Our Manufacturers CTA
+scrolls to the logo marquee with clearance for the sticky header. Assets in
 `site/assets/animation/` are copied and prefix-rewritten by the Pages export.
 
 The original Three.js scene and its source are preserved at
@@ -134,8 +145,11 @@ manufacturer tiles and restrained entrance reveals. Nothing was removed.
 
 The shared header now gives search and navigation more space: 144px desktop,
 104px tablet and 136px phone, with the mobile search on its own full-width row.
-The gold top strip and hide-down/reveal-up behavior remain. The All products
-disclosure fills the navigation row so its text aligns with the adjacent links.
+The gold top strip and hide-down/reveal-up behavior remain. Copper, Components,
+and Equipment Packages link directly to their landing pages. The **More**
+disclosure lines up with them and contains Manufacturers, Data Center,
+Services & Support, Resources, and About Us. The mobile menu lists the three
+divisions first.
 The 2D homepage section is in normal document flow, so users can continue
 scrolling down from it on phones.
 
@@ -145,12 +159,9 @@ parameter. This mode is retained for comparison and rollback.
 
 ### About Us and Our Team
 
-The header ends with an **About Us** dropdown (`.pes-about` in
-`site/header.html`) that opens on mouse hover, click or keyboard. It links to
-Our Story (`/company-profile/`), Our Team (`/our-team/`) and Careers
-(`/careers/`). It shares the All products open/close, Escape and outside-click
-behavior in `site/site.js`. The phone menu shows the same three links under an
-About Us heading.
+The **About Us** group under **More** in `site/header.html` links to Our Story
+(`/company-profile/`), Our Team (`/our-team/`), and Careers (`/careers/`).
+The phone menu shows the same three links under an About Us heading.
 
 `/our-team/` is a new page (`our-team/index.html` shell plus
 `site/partials/our-team.html`). Until team profiles exist, it repeats the
@@ -169,10 +180,10 @@ and two on phones. The copy is unchanged.
 ### RS-inspired catalog redesign
 
 The shared header now has a logo-only identity, a permanently visible search
-field, a short desktop navigation and an "All products" mega-menu. The menu
+field, a short desktop navigation and a **More** mega-menu. The menu
 opens on mouse hover or native keyboard/click interaction; touch navigation
-remains a native disclosure. A gold top strip and roomier copied-page header
-separate search from navigation (112px desktop, 86px phone). Navigation hides
+remains a native disclosure. A gold top strip separates the header from the
+page. Navigation hides
 after downward scrolling and returns after a small upward scroll; open menus,
 search and focused controls keep it visible. The homepage retains its original
 86px/70px layout space so the protected scene does not change size. Search uses the existing real-page index, with

@@ -111,7 +111,7 @@ test('technical content stays fully accessible without JavaScript', async ({ bro
     await expect(page.getByRole('heading', { name: 'Why voltage matters: the current math' })).toBeVisible();
     await expect(page.locator('.pes-dc button.step').first()).toBeVisible();
     await page.goto('/manufacturers/');
-    await expect(page.locator('.pes-mfr__item')).toHaveCount(185);
+    await expect(page.locator('.pes-mfr__item')).toHaveCount(184);
   } finally {
     await context.close();
   }

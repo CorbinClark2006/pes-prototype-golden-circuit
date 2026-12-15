@@ -33,7 +33,7 @@
     "route": "/calculator/",
     "title": "Calculator",
     "headings": [
-      "Copper Busbar Calculator"
+      "Copper Bus Bar Calculator"
     ],
     "forms": []
   },
@@ -81,6 +81,24 @@
     "route": "/components/",
     "title": "Components",
     "headings": [
+      "Cabling & Connectivity",
+      "Cabling",
+      "Cable Tray",
+      "Pin & Sleeve Plugs and Receptacles",
+      "Custom Cable Whips",
+      "Cable Cleats",
+      "Circuit Breakers",
+      "Miniature Circuit Breakers",
+      "Molded Case Circuit Breakers",
+      "Air Circuit Breakers",
+      "Electrical Distribution Components",
+      "UL 891 Switchboards",
+      "LV Panelboards",
+      "Remote Power Panels",
+      "Power Distribution Units",
+      "Busway",
+      "Copper Bus Bars",
+      "Generator Docking Stations",
       "Protection & Safety",
       "Protection Equipment",
       "Ground Fault Systems",
@@ -88,11 +106,13 @@
       "IR Windows",
       "Partial Discharge Testing",
       "GracePorts & GraceSense",
-      "Cabling & Connectivity",
-      "Cabling",
-      "Cable Tray",
-      "Cable Cleats",
-      "LV Plugs & Receptacles",
+      "Value-Added Services",
+      "Kitting",
+      "Job Site Staging",
+      "Stock & Release Programs",
+      "Blanket Purchase Orders",
+      "Expedited Delivery",
+      "Vendor-Managed Inventory",
       "Find the right component."
     ],
     "forms": []
@@ -161,7 +181,7 @@
       "Why the data hall is being redrawn",
       "The power path, from grid to GPU",
       "Why voltage matters: the current math",
-      "What this means for busbar design",
+      "What this means for bus bar design",
       "Material grade",
       "Joints & plating",
       "Tolerances",
@@ -659,6 +679,20 @@
     "forms": []
   },
   {
+    "route": "/line-cards/",
+    "title": "Line Cards",
+    "headings": [
+      "Line Cards",
+      "PES Product Line Sheet",
+      "Data Center Resources",
+      "Copper Bus Bar & Fabrication",
+      "E-House Solutions",
+      "GIS / RMU Line Card",
+      "Need technical documentation?"
+    ],
+    "forms": []
+  },
+  {
     "route": "/locations/",
     "title": "Locations",
     "headings": [
@@ -726,7 +760,7 @@
       "Recently Released Electrical Components",
       "New Product Introductions",
       "Arc-Flash Ready Breaker Series",
-      "Tinned Copper Busbar Program",
+      "Tinned Copper Bus Bar Program",
       "High-Density Distribution Enclosure"
     ],
     "forms": []

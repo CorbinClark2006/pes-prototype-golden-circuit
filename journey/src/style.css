@@ -53,6 +53,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d2ae36; outline-offs
 .pes-animatic-kicker span { padding-inline: 5px; color: #fff; }
 .pes-animatic-copy h1 { margin: 0; color: #fff; font: 400 clamp(68px, 7.3vw, 118px)/.87 "PES Anton", Impact, sans-serif; letter-spacing: .005em; text-transform: uppercase; }
 .pes-animatic-copy h1 span { display: block; color: #d4af37; }
+.pes-animatic-copy h1 sup { position: relative; top: -1.72em; margin-inline-start: .12em; font: 700 .34em/0 "PES Barlow", Arial, sans-serif; vertical-align: baseline; }
 .pes-animatic-subtitle { margin: 25px 0 0; color: #fff; font: 700 clamp(20px, 2vw, 28px)/1.2 "PES Barlow", Arial, sans-serif; }
 .pes-animatic-actions { display: grid; grid-template-columns: minmax(0, 360px); gap: 12px; margin-top: 34px; }
 .pes-animatic-btn { --btn-bg: transparent; --btn-fg: #fff; --btn-line: #d4af37; position: relative; display: inline-flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px 12px 22px; border: 2px solid var(--btn-line); border-radius: 2px; background-color: var(--btn-bg); color: var(--btn-fg); font: 700 16px/1.2 "PES Barlow", Arial, sans-serif; letter-spacing: .01em; text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, transform .12s ease-out; }

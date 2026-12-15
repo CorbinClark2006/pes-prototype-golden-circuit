@@ -1,6 +1,6 @@
 const assets = '/site/assets/';
 const homepage = '/homepage/assets/';
-const productRoutes = new Set(['copper-bus-bar', 'rmu-line-card']);
+const productRoutes = new Set(['rmu-line-card']);
 
 export function renderBrochurePreview() {
   return '<div class="pes-brochure-preview"><button type="button" disabled>Download product brochure</button></div>';
@@ -17,22 +17,21 @@ export const pageHeroes = {
   },
   'components': {
     title: 'Components',
-    copy: 'Protection, connections, grounding and controls.',
+    copy: 'Cabling, circuit breakers, distribution components and protection products, backed by preparation and delivery services.',
     image: `${homepage}components-detail-1536.webp`,
     small: `${homepage}components-detail-800.webp`,
     alt: 'Electrical components and connections',
     action: ['Explore components', '#pes-product-details'],
-    links: [['Protection & safety', '#components-protection'], ['Cabling & connectivity', '#components-connectivity'], ['Manufacturers', '/manufacturers/']],
+    links: componentGroups.map(({ title, id }) => [title, `#${id}`]),
   },
   'copper-bus-bar': {
-    title: 'Copper bus bar & fabrication services',
-    copy: 'High-quality copper bus bar supplied as bulk material or fabricated to your drawings.',
-    image: `${assets}copper-busbar-control-panel-1600w.webp`,
-    small: `${assets}copper-busbar-control-panel-800w.webp`,
-    alt: 'Illustrative copper busbar installation inside a motor control panel',
-    credit: 'copper-busbar-control-panel',
-    action: ['Request a quote', '/contact/'],
-    links: [['Copper calculator', '/calculator/'], ['Material & finishes', '#pes-product-details'], ['Fabrication services', '#pes-product-details']],
+    title: 'Copper Bus Bar & Fabrication Services',
+    copy: 'Through PowerBar Copper, PES supplies bare, plated and custom-fabricated copper bus bar. Visit PowerBar Copper for detailed product information and planning tools.',
+    image: `${homepage}plated-copper-1600.webp`,
+    small: `${homepage}plated-copper-800.webp`,
+    alt: 'Plated copper bus bar components',
+    action: ['Visit PowerBar Copper ↗', powerBar.home],
+    links: [['Material & finishes', '#pes-product-details'], ['Fabrication services', '#copper-fabrication'], ['Copper calculator', powerBar.calculator], ['Line Cards', '/line-cards/#copper']],
   },
   'pes-line-sheet': {
     title: 'PES line sheet',
@@ -41,7 +40,7 @@ export const pageHeroes = {
     small: `${homepage}equipment-lineup-800.webp`,
     alt: 'Electrical switchgear lineup',
     action: ['Request a quote', '/contact/'],
-    links: [['Distribution', '#dc-distribution'], ['Critical power', '#dc-critical'], ['Protection', '#dc-protection'], ['Cabling', '#dc-cabling']],
+    links: [['Distribution', '#dc-distribution'], ['Critical power', '#dc-critical'], ['Protection', '#dc-protection'], ['Cabling', '#dc-cabling'], ['Line Cards', '/line-cards/#pes']],
   },
   'manufacturers': {
     title: 'Manufacturers',
@@ -60,7 +59,7 @@ export const pageHeroes = {
     alt: 'Unbranded server cabinets in a bright data-center interior; illustrative, not a PES facility',
     credit: 'datacenter-unbranded-racks',
     action: ['Explore the power path', '#pes-product-details'],
-    links: [['PES line sheet', '/pes-line-sheet/'], ['GIS / RMU solutions', '/rmu-line-card/'], ['Contact sales engineering', '/contact/']],
+    links: [['PES line sheet', '/pes-line-sheet/'], ['GIS / RMU solutions', '/rmu-line-card/'], ['Line Cards', '/line-cards/#data-center'], ['Contact sales engineering', '/contact/']],
   },
   'rmu-line-card': {
     title: 'GIS / RMU solutions',
@@ -70,7 +69,7 @@ export const pageHeroes = {
     small: `${homepage}equipment-room-1000.webp`,
     alt: 'Medium-voltage electrical distribution equipment',
     action: ['Request a quote', '/contact/'],
-    links: [['Why GIS / RMU?', '#pes-product-details'], ['Equipment packages', '/equipment-packages/'], ['Data center', '/data-center/']],
+    links: [['Why GIS / RMU?', '#pes-product-details'], ['Equipment packages', '/equipment-packages/'], ['Data center', '/data-center/'], ['Line Cards', '/line-cards/#rmu']],
   },
   'company-profile': {
     title: 'Where innovation meets power.',
@@ -123,8 +122,10 @@ export function renderPageHero(route) {
   const hero = pageHeroes[route];
   if (!hero) return '';
   return `<section class="pes-page-hero" aria-labelledby="pes-hero-title">
-    <div class="pes-hero-layout"><div class="pes-hero-copy"><h1 id="pes-hero-title">${escape(hero.title)}</h1>${hero.strap ? `<p><strong>${escape(hero.strap)}</strong></p>` : ''}<p>${escape(hero.copy)}</p><a class="pes-primary-action" href="${hero.action[1]}">${escape(hero.action[0])}</a>${productRoutes.has(route) ? renderBrochurePreview() : ''}</div>
+    <div class="pes-hero-layout"><div class="pes-hero-copy"><h1 id="pes-hero-title">${escape(hero.title)}</h1>${hero.strap ? `<p><strong>${escape(hero.strap)}</strong></p>` : ''}<p>${escape(hero.copy)}</p><a class="pes-primary-action" href="${hero.action[1]}">${escape(hero.action[0])}</a>${route === 'copper-bus-bar' ? lineCardDownload('copper') : productRoutes.has(route) ? renderBrochurePreview() : ''}</div>
     <figure class="pes-hero-visual"><img src="${hero.image}"${hero.small ? ` srcset="${hero.small} 800w, ${hero.image} 1600w" sizes="(max-width: 700px) 100vw, 58vw"` : ''} width="1600" height="1200" fetchpriority="high" decoding="async" alt="${escape(hero.alt)}"></figure></div>
     <nav class="pes-hero-links" aria-label="On this page">${hero.links.map(([text, href]) => `<a href="${href}">${escape(text)}</a>`).join('')}</nav>
   </section>`;
 }
+import { componentGroups } from './components.mjs';
+import { lineCardDownload, powerBar } from './line-cards.mjs';

@@ -4,7 +4,9 @@ test('2D data-center power-path animation introduces the homepage and preserves 
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'From Plant to Plug' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /From Plant\s+to Plug®/i })).toBeVisible();
+  await expect(page.locator('#pes-animatic-title sup')).toHaveText('®');
+  await expect(page.locator('.pes-animatic-kicker')).not.toContainText('DATA CENTER POWER PATH');
   await expect(page.getByText('Mission Critical Electrical Distributor')).toBeVisible();
   const video = page.locator('.pes-animatic-film video');
   await expect(video).toHaveAttribute('loop', '');
@@ -43,17 +45,32 @@ test('the 2D film plays a real seamless video when motion is enabled', async ({ 
   await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(.1);
   const start = await video.evaluate(el => el.currentTime);
   await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(start + .15);
-  expect(await video.evaluate(el => el.muted && el.loop && el.hasAttribute('playsinline') && Math.abs(el.duration - 16) < .1)).toBe(true);
+  expect(await video.evaluate(el => el.muted && el.loop && el.hasAttribute('playsinline') && Math.abs(el.duration - 18) < .1)).toBe(true);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(video).toBeHidden();
   await expect(page.locator('.pes-animatic-poster')).toBeVisible();
   await expect.poll(() => video.evaluate(el => el.paused)).toBe(true);
 });
 
+test('hero manufacturers link lands below the sticky header and the mission links use existing routes', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', {name:'Explore Data Center Solutions', exact:true})).toHaveAttribute('href', '/data-center/');
+  const manufacturers = page.getByRole('link', {name:'Our Manufacturers', exact:true});
+  await manufacturers.click();
+  await expect(page).toHaveURL(/#pes-network$/);
+  await expect.poll(() => page.locator('#pes-network').evaluate(section => Math.abs(
+    section.getBoundingClientRect().top - document.querySelector('#pes-site-header').getBoundingClientRect().bottom - 12
+  ))).toBeLessThan(3);
+  await expect(page.locator('#pes-network').getByRole('link', {name:'Manufacturer Directory'})).toHaveAttribute('href', '/manufacturers/');
+  await expect(page.locator('#pes-mission-heading')).toHaveText(/Built for\s+mission critical\./i);
+  await expect(page.locator('.pes-mission-audiences a')).toHaveText(['For OEMs','For Data Centers','For Electrical Modular Solutions']);
+  await expect(page.getByRole('link', {name:'For Electrical Modular Solutions'})).toHaveAttribute('href', '/equipment-packages/e-houses/');
+});
+
 test('all division destinations and deep links exist, including the calculator', async ({ page, request }) => {
   await page.goto('/');
   const links = await page.locator('#pes-home-content a').evaluateAll((anchors) => [...new Set(anchors.map((a) => a.getAttribute('href')))]);
-  expect(links).toContain('/calculator/');
+  expect(links).toContain('https://powerbarcopper.com/#pb-estimate');
   for (const href of links) {
     const url = new URL(href, 'http://127.0.0.1:8000/');
     if (url.origin !== 'http://127.0.0.1:8000') continue;

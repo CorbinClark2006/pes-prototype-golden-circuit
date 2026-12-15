@@ -59,13 +59,13 @@ the earlier header dimensions recorded below.
 
 This revision supersedes warm-paper colors below with white, black and gold
 `#D4AF37`. Local Anton/Barlow fonts remain. The header now uses the POWER logo
-without an extra company-name label, persistent page search and an All products
-mega-menu organized around the same three destinations.
+without an extra company-name label, persistent page search, direct links to
+the three divisions, and a More mega-menu for secondary destinations.
 
 The existing Copper, Manufacturers, Line Sheet, Data Center, RMU, Company
 Profile, Contact, Careers and Locations routes now have photo-led split heroes,
-source-derived text and working contextual links. The original source documents,
-technical content, forms, manufacturer entries and scripts remain intact.
+source-derived text and working contextual links. Technical content, forms,
+and scripts remain in place.
 `site/page-heroes.mjs` stores those compositions; `site/catalog.css` is the
 scoped page layer and `site/header.css` styles only the authorized header.
 The gold-topped header hides on downward scroll and returns after a small upward
@@ -228,7 +228,7 @@ These were also compared to the retained local snapshots.
 | Footer | PES branding, divisions, resources, manufacturers, data center, careers, locations, account portal and original home | Existing routes only |
 
 The original "[200+]" manufacturer copy is bracketed and not established by
-the source directory. Use "185 listed manufacturers", not a verified 200+
+the source directory. Use "184 listed manufacturers", not a verified 200+
 supplier-network assertion. Entries include separately listed brands/lines;
 this is not an audit of current contractual supplier relationships.
 

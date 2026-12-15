@@ -42,50 +42,57 @@ test('persistent search and logo-only navigation fit desktop, tablet and narrow 
   }
 });
 
-test('all products supports pointer hover and native keyboard interaction', async ({ page }) => {
+test('primary divisions link directly and More supports pointer and keyboard interaction', async ({ page }) => {
   await page.setViewportSize({ width:1440,height:960 });
-  await page.goto('/pes-line-sheet/');
-  const products = page.locator('.pes-products');
-  await products.locator('summary').hover();
-  await expect(products).toHaveAttribute('open','');
-  for (const name of ['Copper','Components','Equipment packages']) {
-    await expect(products.getByRole('link',{name,exact:true})).toBeVisible();
+  await page.goto('/equipment-packages/e-houses/');
+  const nav = page.getByRole('navigation', {name:'Main navigation'});
+  const primary = nav.locator(':scope > a');
+  await expect(primary).toHaveText(['Copper','Components','Equipment Packages'], {ignoreCase:true});
+  for (const [i, href] of ['/copper-bus-bar/','/components/','/equipment-packages/'].entries()) {
+    await expect(primary.nth(i)).toHaveAttribute('href', href);
   }
-  await page.locator('.pes-hero-links').hover();
-  await expect(products).not.toHaveAttribute('open','');
-  await products.locator('summary').focus();
-  await products.locator('summary').press('Enter');
-  await expect(products).toHaveAttribute('open','');
-  await products.getByRole('link',{name:'Copper',exact:true}).focus();
+  const more = nav.locator('.pes-more');
+  const summary = more.locator('summary');
+  await summary.hover();
+  await expect(more).toHaveAttribute('open','');
+  for (const name of ['Manufacturers','Data Center','Services & Support','Resources','Contact sales','Locations','PES line sheet','Datasheets']) {
+    await expect(more.getByRole('link',{name,exact:true})).toBeVisible();
+  }
+  await page.locator('#pes-site-query').hover();
+  await expect(more).not.toHaveAttribute('open','');
+  await summary.focus();
+  await summary.press('Enter');
+  await expect(more).toHaveAttribute('open','');
+  await more.getByRole('link',{name:'Manufacturers',exact:true}).focus();
   await page.keyboard.press('Escape');
-  await expect(products).not.toHaveAttribute('open','');
-  await expect(products.locator('summary')).toBeFocused();
+  await expect(more).not.toHaveAttribute('open','');
+  await expect(summary).toBeFocused();
 });
 
-test('about us dropdown opens on hover and keyboard and links to story, team and careers', async ({ page }) => {
+test('More and mobile navigation preserve About Us links, current page and focus', async ({ page }) => {
   await page.setViewportSize({ width:1101,height:900 });
   await page.goto('/our-team/');
-  const about = page.locator('.pes-about');
+  const about = page.locator('.pes-more');
   await about.locator('summary').hover();
   await expect(about).toHaveAttribute('open','');
-  const panel = await about.locator('.pes-about-panel').boundingBox();
+  const panel = await about.locator('.pes-mega-panel').boundingBox();
   expect(panel.x + panel.width).toBeLessThanOrEqual(1101);
   for (const [name,href] of [['Our Story','/company-profile/'],['Our Team','/our-team/'],['Careers','/careers/']]) {
     await expect(about.getByRole('link',{name,exact:true})).toHaveAttribute('href',href);
   }
   await expect(about.getByRole('link',{name:'Our Team',exact:true})).toHaveAttribute('aria-current','page');
-  await page.locator('.pes-page-hero h1').hover();
+  await page.locator('#pes-site-query').hover();
   await expect(about).not.toHaveAttribute('open','');
   await about.locator('summary').focus();
   await about.locator('summary').press('Enter');
   await expect(about).toHaveAttribute('open','');
-  await expect(page.locator('.pes-products')).not.toHaveAttribute('open','');
   await about.getByRole('link',{name:'Careers',exact:true}).focus();
   await page.keyboard.press('Escape');
   await expect(about).not.toHaveAttribute('open','');
   await expect(about.locator('summary')).toBeFocused();
   await page.setViewportSize({ width:390,height:844 });
   await page.locator('.pes-menu > summary').click();
+  await expect(page.locator('.pes-mobile-divisions a')).toHaveText(['Copper','Components','Equipment Packages'], {ignoreCase:true});
   const mobile = page.locator('.pes-mobile-about');
   await expect(mobile).toContainText('About Us');
   for (const name of ['Our Story','Our Team','Careers']) await expect(mobile.getByRole('link',{name,exact:true})).toBeVisible();
@@ -100,17 +107,17 @@ test('our team page is a finished placeholder with readable contact actions', as
   await expect(page.locator('.pes-team-actions a[href="tel:9726202600"]')).toBeVisible();
 });
 
-test('all products text aligns with neighboring navigation labels when closed and open', async ({ page }) => {
+test('More text aligns with primary division links when closed and open', async ({ page }) => {
   for (const route of ['/','/pes-line-sheet/']) {
-    for (const width of [1920,1440,1101]) {
+    for (const width of [1920,1440,1280,1101]) {
       await page.setViewportSize({width,height:960});
       await page.goto(route);
       await expect(page.locator('#pes-site-header')).toHaveClass(/pes-scroll-header/);
       await page.evaluate(()=>document.fonts.ready);
       for (const open of [false,true]) {
-        await page.locator('.pes-products').evaluate((el,open)=>{el.open=open;},open);
+        await page.locator('.pes-more').evaluate((el,open)=>{el.open=open;},open);
         const tops=await page.locator('.pes-desktop-nav').evaluate(nav=>
-          [nav.querySelector('.pes-products > summary'),...nav.querySelectorAll(':scope > a'),nav.querySelector('.pes-about > summary')].map(el=>{
+          [...nav.querySelectorAll(':scope > a, :scope > .pes-more > summary')].map(el=>{
             const range=document.createRange();
             range.selectNode(el.firstChild);
             return range.getBoundingClientRect().top;

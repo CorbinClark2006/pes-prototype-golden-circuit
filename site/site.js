@@ -73,9 +73,8 @@ initializePageContent();
 
 function initializeHeader(header) {
   const menu = header.querySelector('.pes-menu');
-  const products = header.querySelector('.pes-products');
-  const about = header.querySelector('.pes-about');
-  const dropdowns = [products, about];
+  const more = header.querySelector('.pes-more');
+  const disclosures = [menu, more];
   const search = header.querySelector('.pes-catalog-search');
   const panel = header.querySelector('#pes-search-panel');
   const input = header.querySelector('input[type="search"]');
@@ -94,7 +93,9 @@ function initializeHeader(header) {
     const scroll = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
     const delta = scroll - lastScroll;
     lastScroll = scroll;
-    const engaged = menu.open || dropdowns.some((item) => item.open) || !panel.hidden || header.contains(document.activeElement);
+    const network = location.hash === '#pes-network' && document.getElementById('pes-network');
+    const nearNetwork = network && Math.abs(network.getBoundingClientRect().top - header.offsetHeight - 12) < 24;
+    const engaged = disclosures.some((item) => item.open) || !panel.hidden || header.contains(document.activeElement) || nearNetwork;
     if (scroll <= header.offsetHeight || engaged) {
       revealHeader();
       return;
@@ -128,31 +129,42 @@ function initializeHeader(header) {
   const openSearch = () => {
     panel.hidden = false;
     input.setAttribute('aria-expanded', 'true');
-    menu.open = false;
-    for (const item of dropdowns) item.open = false;
+    for (const item of disclosures) item.open = false;
   };
-  for (const details of [menu, ...dropdowns]) {
+  for (const details of disclosures) {
     details.addEventListener('toggle', () => {
       if (!details.open) return;
-      for (const other of [menu, ...dropdowns]) if (other !== details) other.open = false;
+      for (const other of disclosures) if (other !== details) other.open = false;
       closeSearch();
     });
   }
-  for (const item of dropdowns) {
-    item.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') item.open = true;
-    });
-    item.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse' && !item.contains(document.activeElement)) item.open = false;
-    });
-    item.addEventListener('focusout', (event) => {
-      if (!item.contains(event.relatedTarget)) item.open = false;
-    });
-  }
+  let hoverPreview = false;
+  more.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse' || more.open) return;
+    hoverPreview = true;
+    more.open = true;
+  });
+  more.querySelector('summary').addEventListener('click', (event) => {
+    if (hoverPreview && more.open && event.detail > 0) event.preventDefault();
+    hoverPreview = false;
+  });
+  more.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && !more.contains(document.activeElement)) {
+      more.open = false;
+      hoverPreview = false;
+    }
+  });
+  more.addEventListener('focusout', (event) => {
+    if (!more.contains(event.relatedTarget)) more.open = false;
+  });
+  const mobileLayout = window.matchMedia('(max-width: 1100px)');
+  mobileLayout.addEventListener('change', () => {
+    for (const item of disclosures) item.open = false;
+  });
   header.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     event.preventDefault();
-    const open = [menu, ...dropdowns].find((item) => item.open) ?? null;
+    const open = disclosures.find((item) => item.open) ?? null;
     if (open) {
       open.open = false;
       open.querySelector('summary').focus();
@@ -166,7 +178,7 @@ function initializeHeader(header) {
     input.focus();
   });
   document.addEventListener('click', (event) => {
-    for (const item of dropdowns) if (!item.contains(event.target)) item.open = false;
+    if (!more.contains(event.target)) more.open = false;
     if (!header.contains(event.target)) {
       menu.open = false;
       closeSearch();
@@ -175,6 +187,13 @@ function initializeHeader(header) {
     }
   });
   for (const nav of header.querySelectorAll('nav')) {
+    nav.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href]');
+      if (link?.hash && link.pathname === location.pathname) {
+        for (const item of disclosures) item.open = false;
+      }
+    });
     const matches = [...nav.querySelectorAll('a')].filter((link) => link.pathname === location.pathname && !link.hash);
     matches.at(-1)?.setAttribute('aria-current', 'page');
   }

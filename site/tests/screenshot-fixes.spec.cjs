@@ -76,7 +76,7 @@ test('colored section backgrounds reach both viewport edges without widening the
 });
 
 test('brochure controls retain their design without handoff notes or fake downloads', async ({ page }) => {
-  for (const route of ['/copper-bus-bar/','/rmu-line-card/','/pes-line-sheet/']) {
+  for (const route of ['/rmu-line-card/','/pes-line-sheet/']) {
     await page.goto(route);
     const buttons = page.locator('.pes-brochure-preview button');
     expect(await buttons.count()).toBeGreaterThan(0);
