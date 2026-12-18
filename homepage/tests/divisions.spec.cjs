@@ -46,10 +46,16 @@ test('the 2D film plays a real seamless video when motion is enabled', async ({ 
   const start = await video.evaluate(el => el.currentTime);
   await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(start + .15);
   expect(await video.evaluate(el => el.muted && el.loop && el.hasAttribute('playsinline') && Math.abs(el.duration - 18) < .1)).toBe(true);
+  expect(await video.evaluate(el => el.playbackRate)).toBe(1.25);
+  expect(await video.evaluate(el => el.defaultPlaybackRate)).toBe(1.25);
+  expect(await video.evaluate(el => el.duration / el.playbackRate)).toBeCloseTo(14.4, 1);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(video).toBeHidden();
   await expect(page.locator('.pes-animatic-poster')).toBeVisible();
   await expect.poll(() => video.evaluate(el => el.paused)).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(video).toBeVisible();
+  await expect.poll(() => video.evaluate(el => !el.paused && el.playbackRate === 1.25)).toBe(true);
 });
 
 test('hero manufacturers link lands below the sticky header and the mission links use existing routes', async ({ page }) => {

@@ -14,6 +14,8 @@ const film = app.querySelector<HTMLVideoElement>('.pes-animatic-film video');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const syncFilmPlayback = (): void => {
   if (!film) return;
+  film.defaultPlaybackRate = 1.25;
+  film.playbackRate = 1.25;
   film.autoplay = !motionPreference.matches && !legacy3d;
   if (film.autoplay) void film.play().catch(() => { /* The poster remains available when autoplay is restricted. */ });
   else film.pause();

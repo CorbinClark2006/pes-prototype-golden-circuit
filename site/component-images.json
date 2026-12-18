@@ -1,0 +1,127 @@
+{
+  "usage": "Representative manufacturer product photography, not a confirmed PES model list or a statement of stock availability. Copyright remains with the respective manufacturers. Production reuse permissions must be confirmed by PES; these are not Creative Commons assets.",
+  "processing": "Original product photographs extracted or downloaded at native resolution; excess margins trimmed, resized down only and encoded as WebP. No AI generation, detail synthesis or upscaling. Cabling is cropped to bring the cable cross-section into view.",
+  "images": {
+    "Cabling": {
+      "image": "/site/assets/components/cabling.webp",
+      "alt": "Copper medium-voltage cable showing conductor, insulation, copper shield and outer jacket",
+      "width": 600,
+      "height": 900,
+      "owner": "Classic Wire & Cable",
+      "source": "https://www.classicwire.com/medium-voltage-epr/",
+      "original": "https://www.classicwire.com/wp-content/uploads/Classic-Carousel-MV-EPR-scaled-1-1.webp"
+    },
+    "Cable Tray": {
+      "image": "/site/assets/components/cable-tray.webp",
+      "alt": "Ventilated aluminum cable tray with raised side rails",
+      "width": 1104,
+      "height": 1100,
+      "owner": "Atkore",
+      "source": "https://www.atkore.com/products/cable-tray-systems",
+      "original": "https://images.salsify.com/images/tmsiedhlwj3wiqiysu0l/TR_STR_VENTED_AL_Primary_Image.webp"
+    },
+    "LV Plugs & Receptacles": {
+      "image": "/site/assets/components/pin-sleeve.webp",
+      "alt": "Blue industrial switch-rated plug and receptacle connected in a cable assembly",
+      "width": 1400,
+      "height": 839,
+      "owner": "MELTRIC",
+      "source": "https://pages.meltric.com/meltric-microsite",
+      "original": "https://s3.us-west-2.amazonaws.com/catsy.834/meltric-catalog-fullline-en.pdf",
+      "extraction": "Cover product photograph, PDF image 10106"
+    },
+    "Cable Cleats": {
+      "image": "/site/assets/components/cable-cleats.webp",
+      "alt": "Stainless-steel trefoil cable cleat securing three single-core power cables",
+      "width": 503,
+      "height": 515,
+      "owner": "Ellis Patents",
+      "source": "https://www.ellispatents.co.uk/products/cable-cleats-cable-clamps/emperor-trefoil",
+      "original": "https://www.ellispatents.co.uk/assets/images/products/emperor-trefoil/ER33-38_HI-scaled-e1666182317963.png"
+    },
+    "Miniature Circuit Breakers": {
+      "image": "/site/assets/components/miniature-breakers.webp",
+      "alt": "Three-pole thermal-magnetic miniature circuit breaker with linked blue operating handles",
+      "width": 378,
+      "height": 553,
+      "owner": "WEG",
+      "source": "https://static.weg.net/medias/downloadcenter/hde/h8c/WEG-circuit-protection-usa-en.pdf",
+      "original": "https://static.weg.net/medias/downloadcenter/hde/h8c/WEG-circuit-protection-usa-en.pdf",
+      "extraction": "PDF page 57, original UMBW product image and transparency mask"
+    },
+    "Molded Case Circuit Breakers": {
+      "image": "/site/assets/components/molded-case-breakers.webp",
+      "alt": "Three-pole molded case circuit breaker with enclosed terminals and central operating handle",
+      "width": 407,
+      "height": 657,
+      "owner": "WEG",
+      "source": "https://static.weg.net/medias/downloadcenter/hde/h8c/WEG-circuit-protection-usa-en.pdf",
+      "original": "https://static.weg.net/medias/downloadcenter/hde/h8c/WEG-circuit-protection-usa-en.pdf",
+      "extraction": "PDF page 2, original DWB product image and transparency mask"
+    },
+    "Air Circuit Breakers": {
+      "image": "/site/assets/components/air-breakers.webp",
+      "alt": "Low-voltage air circuit breaker with electronic trip unit and opening and closing pushbuttons",
+      "width": 352,
+      "height": 430,
+      "owner": "WEG",
+      "source": "https://static.weg.net/medias/downloadcenter/h06/hb8/WEG-air-circuit-breakers-50026203-brochure-en.pdf",
+      "original": "https://static.weg.net/medias/downloadcenter/h06/hb8/WEG-air-circuit-breakers-50026203-brochure-en.pdf",
+      "extraction": "PDF page 5, original ABW product image and transparency mask"
+    },
+    "Protection Equipment": {
+      "image": "/site/assets/components/protection.webp",
+      "alt": "Three-phase protective monitoring relay with adjustable settings and status indicators",
+      "width": 585,
+      "height": 1100,
+      "owner": "Macromatic",
+      "source": "https://macromatic.com/three-phase-monitor-relays/",
+      "original": "https://macromatic.com/wp-content/uploads/PBE_ANGLE-scaled.png"
+    },
+    "Ground Fault Systems": {
+      "image": "/site/assets/components/ground-fault.webp",
+      "alt": "Neutral grounding resistor monitor with front-panel display",
+      "width": 444,
+      "height": 479,
+      "owner": "Bender",
+      "source": "https://www.benderinc.com/products/resistance-grounded-systems-hrg-lrg/linetraxx-ngrm700/",
+      "original": "https://www.benderinc.com/fileadmin/content/Products/img/foto/NGRM.jpg"
+    },
+    "Interlocking Systems": {
+      "image": "/site/assets/components/interlocking.webp",
+      "alt": "Brass trapped-key bolt interlock for electrical equipment access control",
+      "width": 571,
+      "height": 534,
+      "owner": "Kirk / Sentric Safety Group",
+      "source": "https://www.sentricsafetygroup.com/us/kirk-products-support/",
+      "original": "https://www.sentricsafetygroup.com/us/wp-content/uploads/sites/2/2026/03/kirk-f-lock-product-photo-website.jpg"
+    },
+    "IR Windows": {
+      "image": "/site/assets/components/ir-windows.webp",
+      "alt": "Rectangular infrared inspection window with its protective cover open",
+      "width": 929,
+      "height": 1100,
+      "owner": "IRISS",
+      "source": "https://iriss.com/store/cap-series/cap-ct-series/",
+      "original": "https://iriss.com/wp-content/uploads/2025/02/IRISS_CAP-CT12-WINOPEN-2000x2000_V1-white.jpg.webp"
+    },
+    "Partial Discharge Testing": {
+      "image": "/site/assets/components/partial-discharge.webp",
+      "alt": "Handheld partial discharge detector with measurement display",
+      "width": 1100,
+      "height": 1100,
+      "owner": "EA Technology",
+      "source": "https://www.eatechnology.com/solutions/asset-management-condition/ultratev-plus2",
+      "original": "https://a.storyblok.com/f/293168658323995/1600x1600/0774e9ac53/ultratevplus2-hero-01.jpg"
+    },
+    "GracePorts & GraceSense": {
+      "image": "/site/assets/components/graceport.webp",
+      "alt": "Panel interface connector with Ethernet, USB and power access behind a clear protective cover",
+      "width": 1261,
+      "height": 1100,
+      "owner": "Grace Technologies",
+      "source": "https://www.graceport.com/panel-interface-connectors",
+      "original": "https://www.graceport.com/hubfs/P-P22R62-M9RAC0_004-1.png"
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { powerBar } from '../site/line-cards.mjs';
+import { vendors, vendorData, vendorHighlights, renderVendorLogos } from '../site/vendors.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (file) => readFile(path.join(root, file), 'utf8');
@@ -18,13 +19,15 @@ for (const [marker, file] of [
 }
 const navigation = await read('homepage/partials/navigation.html');
 const continuation = await Promise.all(['featured', 'network', 'mission', 'process', 'resources', 'sales', 'footer'].map((name) => read(`homepage/partials/${name}.html`)));
-const directory = await read('manufacturers/index.html');
-const manufacturerCount = [...directory.matchAll(/class="pes-mfr__item"\s+data-name="/g)].length;
-if (!manufacturerCount) throw new Error('Manufacturer directory contains no entries.');
+const manufacturerCount = vendors.length;
 for (const [marker, content] of [['HOMEPAGE NAVIGATION', navigation], ['HOMEPAGE CONTINUATION', continuation.join('\n')]]) {
   const token = `<!-- ${marker} -->`;
   if (!markup.includes(token)) throw new Error(`Missing component slot: ${marker}`);
-  markup = markup.replace(token, () => content.replaceAll('{{manufacturerCount}}', String(manufacturerCount)).replaceAll('{{powerBarCalculator}}', powerBar.calculator));
+  markup = markup.replace(token, () => content.replaceAll('{{manufacturerCount}}', String(manufacturerCount)).replaceAll('{{powerBarCalculator}}', powerBar.calculator)
+    .replaceAll('{{vendorHighlights}}', vendorHighlights)
+    .replaceAll('{{featuredVendorLogos}}', renderVendorLogos(vendorData.featured, false, true))
+    .replaceAll('{{vendorMarquee}}', renderVendorLogos(vendorData.marquee))
+    .replaceAll('{{vendorMarqueeDuplicate}}', renderVendorLogos(vendorData.marquee, true)));
 }
 for (const match of markup.matchAll(/\bhref="#([^"]+)"/g)) {
   if (!markup.includes(`id="${match[1]}"`)) throw new Error(`Missing homepage anchor: ${match[1]}`);

@@ -1,0 +1,70 @@
+{
+  "source": "PES Active Vendors 121626 (1).xlsx",
+  "sheet": "Active Vendors",
+  "updated": "2026-12-16",
+  "rule": "Use Manufacturer / Brand from the Active Vendors sheet. Exclude rows with red-filled cells. Do not publish matched PO vendor names.",
+  "excluded": ["Major Custom Cable", "Sprecher + Schuh", "ABB", "Littelfuse", "LS Electric", "NOARK", "Wieland (Farmer’s Copper)"],
+  "groups": [
+    {
+      "category": "Cable Management, Enclosures & Support",
+      "brands": ["Arlington Industries", "Atkore", "Channel Track", "Eaton B-Line", "Hammond Manufacturing", "Integra Enclosures", "Robroy Enclosures", "Saginaw Control & Engineering", "Thermal Edge"]
+    },
+    {
+      "category": "Datacom, Fiber & Network Infrastructure",
+      "brands": ["Amphenol Network Solutions", "NavePoint", "RackSolutions"]
+    },
+    {
+      "category": "Grounding, Connectivity & Wiring Devices",
+      "brands": ["Altech", "Appleton", "Brady", "BURNDY", "Cooper Wiring Devices", "Dinkle", "HellermannTyton", "Hubbell", "Mencom", "NSI Industries", "nVent ERICO", "Panduit", "Sealcon", "WAGO"]
+    },
+    {
+      "category": "Industrial Controls & Automation",
+      "brands": ["BACO Controls", "C3 Controls", "CIMON", "Danfoss", "Finder", "Grace Technologies", "IDEM Safety Switches", "Macromatic", "WEG", "Wieland Electric"]
+    },
+    {
+      "category": "Lighting",
+      "brands": ["Nova Flex", "VISCOR", "Vision3"]
+    },
+    {
+      "category": "Power Distribution & Circuit Protection",
+      "brands": ["Bussmann", "CITEL", "E-T-A", "Eaton", "Hammond Power Solutions", "MTE", "OptiFuse", "Powell", "TCI"]
+    },
+    {
+      "category": "Wire, Cable & Copper",
+      "brands": ["IEWC", "LS Cable & System", "Priority Wire & Cable", "Service Wire"]
+    }
+  ],
+  "websites": {
+    "Atkore": "https://www.atkore.com",
+    "Brady": "https://www.bradyid.com",
+    "BURNDY": "https://www.burndy.com",
+    "Bussmann": "https://www.eaton.com",
+    "CITEL": "https://www.citel.us",
+    "Cooper Wiring Devices": "https://www.eaton.com",
+    "E-T-A": "https://www.e-t-a.com",
+    "Eaton": "https://www.eaton.com",
+    "Eaton B-Line": "https://www.eaton.com",
+    "Finder": "https://www.findernet.com",
+    "Grace Technologies": "https://www.graceport.com",
+    "Hammond Manufacturing": "https://www.hammfg.com",
+    "Hammond Power Solutions": "https://www.hammondpowersolutions.com",
+    "Integra Enclosures": "https://www.integraenclosures.com",
+    "Macromatic": "https://macromatic.com",
+    "Mencom": "https://www.mencom.com",
+    "MTE": "https://www.mtecorp.com",
+    "NSI Industries": "https://www.nsiindustries.com",
+    "Thermal Edge": "https://www.thermal-edge.com",
+    "WAGO": "https://www.wago.com",
+    "WEG": "https://www.weg.net"
+  },
+  "featured": ["Eaton", "BURNDY", "WAGO"],
+  "marquee": ["Eaton", "BURNDY", "Brady", "WEG", "WAGO"],
+  "highlights": ["Bussmann", "Hammond Power Solutions", "Brady", "BURNDY", "WAGO", "Finder", "Atkore", "Grace Technologies", "IEWC", "Mencom", "Service Wire"],
+  "logos": {
+    "Eaton": { "src": "/homepage/assets/manufacturer-eaton.svg", "width": 118, "height": 32 },
+    "BURNDY": { "src": "/homepage/assets/manufacturer-burndy.svg", "width": 152, "height": 25 },
+    "Brady": { "src": "/homepage/assets/manufacturer-brady.svg", "width": 142, "height": 27 },
+    "WEG": { "src": "/homepage/assets/manufacturer-weg.svg", "width": 63, "height": 44 },
+    "WAGO": { "src": "/homepage/assets/manufacturer-wago.svg", "width": 103, "height": 37 }
+  }
+}

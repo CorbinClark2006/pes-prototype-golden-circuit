@@ -43,7 +43,8 @@ test('Components reuses protection cards and equipment routes, and new cards hav
   })));
   const breakers=page.locator('#components-breakers .pes-product');
   await expect(breakers.locator('h3')).toHaveText(['Miniature Circuit Breakers','Molded Case Circuit Breakers','Air Circuit Breakers']);
-  await expect(breakers.locator('.pes-product-image--fallback')).toHaveCount(3);
+  await expect(breakers.locator('.pes-product-image--fallback')).toHaveCount(0);
+  await expect(breakers.locator('img')).toHaveCount(3);
   for(const action of await breakers.locator('a').all()) await expect(action).toHaveAttribute('href','/contact/');
   const products=await page.locator('.pes-product h3 a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
   expect(products).toEqual(['/equipment-packages/cable-whips/','/equipment-packages/lv-switchboards/','/equipment-packages/lv-panelboards/','/equipment-packages/rpp/','/equipment-packages/pdu/','/equipment-packages/busway/','/copper-bus-bar/','/equipment-packages/generator-docking-stations/']);
@@ -62,4 +63,34 @@ test('Components reuses protection cards and equipment routes, and new cards hav
     image:card.querySelector('img').getAttribute('src'),
   })));
   expect(content).toEqual(source);
+});
+
+test('replacement product photos are local, correctly mapped and sharp at their displayed size', async ({ page }) => {
+  const { images } = require('../component-images.json');
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 960 });
+    await page.goto('/components/');
+    await expect(page.locator('.pes-product-image--fallback')).toHaveCount(0);
+    await expect(page.locator('.pes-product img[src^="data:"]')).toHaveCount(0);
+    for (const [title, photo] of Object.entries(images)) {
+      const heading = title === 'LV Plugs & Receptacles' ? 'Pin & Sleeve Plugs and Receptacles' : title;
+      const image = page.locator('.pes-product').filter({ has: page.getByRole('heading', { name: heading, exact: true }) }).locator('img');
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveAttribute('src', photo.image);
+      await expect(image).toHaveAttribute('alt', photo.alt);
+      await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      const dimensions = await image.evaluate(async img => {
+        const bitmap = await createImageBitmap(await (await fetch(img.src)).blob());
+        const rect = img.getBoundingClientRect();
+        const result = { width: bitmap.width, height: bitmap.height, displayedWidth: rect.width, displayedHeight: rect.height };
+        bitmap.close();
+        return result;
+      });
+      expect(dimensions.width).toBe(photo.width);
+      expect(dimensions.height).toBe(photo.height);
+      expect(dimensions.width, `${heading} horizontal 2x resolution`).toBeGreaterThanOrEqual(Math.floor(dimensions.displayedWidth * 2));
+      expect(dimensions.height, `${heading} vertical 2x resolution`).toBeGreaterThanOrEqual(Math.floor(dimensions.displayedHeight * 2));
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  }
 });

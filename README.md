@@ -65,12 +65,29 @@ Cross-listed equipment resolves against `site/equipment.json`, so details and
 routes don't need to be maintained twice. Product groups and service copy are
 defined in `site/components.mjs`. The original `/pes-line-sheet/` and its
 four anchors remain intact.
+`site/component-images.json` maps the ten inherited component thumbnails and
+three breaker families to local, product-specific manufacturer photos. The same
+replacements are applied to the original line sheet during builds. Source URLs,
+copyright owners, extraction details and actual output dimensions are recorded
+there. These are representative category photos, not confirmed PES SKUs or new
+manufacturer-directory entries. Manufacturer reuse permissions remain a
+production-handoff requirement; these photos are not openly licensed stock.
+The images are trimmed and downsampled only, never upscaled or AI-enhanced.
+Their displayed height is capped to preserve at least 2x source resolution.
 Homepage, header, mobile navigation and footer link Equipment Packages to the
 new hub while PES Line Sheet resource links retain the original destination.
-The directory grid in `manufacturers/index.html` is the canonical list;
-`node homepage/build.mjs` derives the homepage count from it and
-`node site/build.mjs` regenerates search. Only approved names and links should
-be added there.
+`site/vendors.json` is the canonical vendor list, transcribed from the
+**Active Vendors** sheet in `PES Active Vendors 121626 (1).xlsx` (December 16,
+2026). Only the 52 non-red brands are included. The seven red-highlighted
+entries are excluded; the broader PES Vendors sheet and internal matched PO
+vendor names are not published. `site/vendors.mjs` builds the directory and
+validates homepage logo selections against this list. The homepage count,
+featured logos, marquee, brand highlights and company-profile list share that
+source. Run `node site/build.mjs` then `node homepage/build.mjs` to regenerate
+the directory, search and homepage. PowerBar's dedicated Copper product
+information and tools remain separate from the third-party vendor directory.
+The homepage's 18-second source animation plays at 1.25x speed (a 14.4-second
+loop); reduced-motion visitors still see the static poster.
 
 `site/line-cards.mjs` maps the existing online resources to Line Cards.
 To publish an approved PDF, add it under `site/assets/`, set the entry's `pdf`

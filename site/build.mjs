@@ -5,8 +5,10 @@ import { chromium } from '../journey/node_modules/playwright/index.mjs';
 import { pageHeroes, renderPageHero, renderBrochurePreview } from './page-heroes.mjs';
 import { buildProductPages } from './product-pages.mjs';
 import { powerBar } from './line-cards.mjs';
+import { buildVendorDirectory, vendorHighlights, vendors } from './vendors.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+await buildVendorDirectory(root);
 const productRoutes = await buildProductPages(root);
 const excluded = new Set(['site', 'homepage', 'journey', 'journey-build', 'wp-content', 'wp-includes', 'employee_bios', '_site']);
 const routes = [];
@@ -17,7 +19,7 @@ const locations = [
 ];
 const locationContent = (location) => `<article class="pes-location-copy"><h2>${location.name}</h2><address>${location.address}<br>${location.city}</address><a href="tel:${location.phone.replaceAll('-', '')}">${location.phone}</a><a href="mailto:sales@powerelectricsupply.com">sales@powerelectricsupply.com</a><a href="${location.route}">View location</a></article>`;
 const reformatted = {
-  'company-profile/index.html': await readFile(path.join(root, 'site/partials/company-profile.html'), 'utf8'),
+  'company-profile/index.html': (await readFile(path.join(root, 'site/partials/company-profile.html'), 'utf8')).replace('{{vendorHighlights}}', vendorHighlights),
   'our-team/index.html': await readFile(path.join(root, 'site/partials/our-team.html'), 'utf8'),
   'locations/index.html': `<main class="pes-reformatted" id="pes-page-main"><h1>Locations</h1><div class="pes-location-grid">${locations.map(locationContent).join('')}</div></main>`,
 };
@@ -42,8 +44,9 @@ const footer = (await readFile(path.join(root, 'homepage/partials/footer.html'),
   .replaceAll('{{powerBarCalculator}}', powerBar.calculator)
   .replace('href="#pes-home-content"', 'href="/#pes-home-content"');
 const credits = JSON.parse(await readFile(path.join(root, 'site/assets/image-credits.json'), 'utf8'));
+const componentPhotos = JSON.parse(await readFile(path.join(root, 'site/component-images.json'), 'utf8'));
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const creditPage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Image credits | Power Electric Supply</title><link rel="stylesheet" href="/homepage/divisions.css"><link rel="stylesheet" href="/site/site.css"><link rel="stylesheet" href="/site/header.css"><link rel="stylesheet" href="/site/catalog.css"><script type="module" src="/site/site.js"></script></head><body class="pes-page"><header id="pes-site-header">${header}</header><main class="pes-image-credits"><h1>Image credits</h1><p>Openly licensed industry photography is illustrative. It does not depict PES facilities, personnel or customer projects. Other product and facility photographs are retained from the original PES site.</p>${credits.images.map((image) => `<section id="${image.id}"><h2>${escape(image.title)}</h2><p>${escape(image.suggested_credit_line)}</p><p><a href="${image.source_file_page}">Original photograph and author</a> · <a href="${image.license_url}">${escape(image.license)}</a></p><p>${escape(image.modifications)} Responsive display may crop the image to its frame.</p><a href="/${image.local_files[0].path}">Download the WebP derivative under the same license</a></section>`).join('')}</main><section id="pes-home-content">${footer}</section></body></html>`;
+const creditPage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Image credits | Power Electric Supply</title><link rel="stylesheet" href="/homepage/divisions.css"><link rel="stylesheet" href="/site/site.css"><link rel="stylesheet" href="/site/header.css"><link rel="stylesheet" href="/site/catalog.css"><script type="module" src="/site/site.js"></script></head><body class="pes-page"><header id="pes-site-header">${header}</header><main class="pes-image-credits"><h1>Image credits</h1><p>Openly licensed industry photography is illustrative. It does not depict PES facilities, personnel or customer projects. Other product and facility photographs are retained from the original PES site.</p>${credits.images.map((image) => `<section id="${image.id}"><h2>${escape(image.title)}</h2><p>${escape(image.suggested_credit_line)}</p><p><a href="${image.source_file_page}">Original photograph and author</a> · <a href="${image.license_url}">${escape(image.license)}</a></p><p>${escape(image.modifications)} Responsive display may crop the image to its frame.</p><a href="/${image.local_files[0].path}">Download the WebP derivative under the same license</a></section>`).join('')}<section id="component-product-photography"><h2>Component product photography</h2><p>Product images are representative of their categories. Copyright remains with the respective manufacturers; no open license is granted. Images do not establish stock availability or a confirmed PES model selection.</p><ul>${Object.entries(componentPhotos.images).map(([title, photo]) => `<li>${escape(title === 'LV Plugs & Receptacles' ? 'Pin & Sleeve Plugs and Receptacles' : title)}: ${escape(photo.owner)} — <a href="${photo.source}">Product image source</a></li>`).join('')}</ul><p>Product photographs have been trimmed, cropped or resized for display without upscaling or generated detail.</p></section></main><section id="pes-home-content">${footer}</section></body></html>`;
 await writeFile(path.join(root, 'image-credits.html'), creditPage);
 const markers = {
   assets: ['<!-- PES SITE ASSETS START -->', '<!-- PES SITE ASSETS END -->'],
@@ -78,6 +81,12 @@ try {
   for (const file of routes) {
     const target = path.join(root, file);
     let html = removeGenerated(await readFile(target, 'utf8'));
+    if (file === 'original-home.html') {
+      html = html.replace(/with (?:\[200\+\]|\d+ listed) manufacturers and our own copper brand/, `with ${vendors.length} listed manufacturers and our own copper brand`);
+    }
+    if (file === 'company-profile/index.html') {
+      html = html.replace(/<img\b[^>]*\bsrc="(?:\.\.)?\/wp-content\/uploads\/2025\/05\/3-page\.png"[^>]*>/g, '');
+    }
     const info = await page.evaluate(({ source, formatted }) => {
       const doc = new DOMParser().parseFromString(source, 'text/html');
       const content = formatted

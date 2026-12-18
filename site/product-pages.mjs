@@ -10,13 +10,21 @@ const list = (items) => `<ul>${items.map((item) => `<li>${escape(item)}</li>`).j
 const document = (title, content) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} - PES</title></head>
 <body><main class="pes-products-page">${content}</main></body></html>`;
-const card = ({ title, description, image, alt, href, tag, action, brochure = true }) => `<article class="pes-product">
-  ${image ? `${href ? `<a class="pes-product-image" href="${href}" aria-label="${escape(title)}">` : '<div class="pes-product-image">'}<img src="${image}" alt="${escape(alt)}" loading="lazy" decoding="async" width="700" height="525">${href ? '</a>' : '</div>'}` : '<div class="pes-product-image pes-product-image--fallback" aria-hidden="true"><span>Power Electric Supply</span></div>'}
+const card = ({ title, description, image, alt, imageWidth = 700, imageHeight = 525, photo = false, href, tag, action, brochure = true }) => `<article class="pes-product">
+  ${image ? `${href ? `<a class="pes-product-image" href="${href}" aria-label="${escape(title)}">` : '<div class="pes-product-image">'}<img src="${image}" alt="${escape(alt)}" loading="lazy" decoding="async" width="${imageWidth}" height="${imageHeight}"${photo ? ` style="--pes-product-photo-height: ${Math.min(240, Math.floor(imageHeight / 2))}px"` : ''}>${href ? '</a>' : '</div>'}` : '<div class="pes-product-image pes-product-image--fallback" aria-hidden="true"><span>Power Electric Supply</span></div>'}
   <div class="pes-product-copy"><h3>${href ? `<a href="${href}">${escape(title)}</a>` : escape(title)}</h3>${tag ? `<p class="pes-product-spec">${escape(tag)}</p>` : ''}<p class="pes-product-description">${escape(description)}</p>
   ${action ? `<a class="pes-product-link" href="${action.href}" aria-label="${escape(`${action.label}: ${title}`)}">${escape(action.label)}</a>` : href ? `<a class="pes-product-link" href="${href}">View product details</a>` : ''}${brochure ? renderBrochurePreview() : ''}</div></article>`;
 
 export async function buildProductPages(root) {
   const catalog = JSON.parse(await readFile(path.join(root, 'site/equipment.json'), 'utf8'));
+  const photos = JSON.parse(await readFile(path.join(root, 'site/component-images.json'), 'utf8'));
+  let lineSheet = await readFile(path.join(root, 'pes-line-sheet/index.html'), 'utf8');
+  const originalLineSheet = lineSheet;
+  const withPhoto = (product) => {
+    const photo = photos.images[product.title];
+    if (!photo) throw new Error(`Missing component product photograph: ${product.title}`);
+    return { ...product, image: photo.image, alt: photo.alt, imageWidth: photo.width, imageHeight: photo.height, photo: true };
+  };
   await validateLineCards(root);
   const equipmentProduct = (item) => ({ ...item, description: item.description.split(/(?<=\.)\s+/)[0], image: `/site/assets/equipment/${item.slug}.webp`, href: `/equipment-packages/${item.slug}/` });
   const crossList = (slug, overrides = {}) => {
@@ -43,10 +51,18 @@ export async function buildProductPages(root) {
         if (products.length !== (index ? 4 : 6)) throw new Error(`Unexpected component source product count: ${id}`);
         return { id: index ? 'components-connectivity' : 'components-protection', title: group.querySelector('h3').textContent.trim(), products };
       });
-    }, await readFile(path.join(root, 'pes-line-sheet/index.html'), 'utf8'));
+    }, lineSheet);
   } finally {
     await browser.close();
   }
+  for (const group of groups) {
+    group.products = group.products.map((product) => {
+      const updated = withPhoto(product);
+      lineSheet = lineSheet.replaceAll(product.image, updated.image).replaceAll(`alt="${escape(product.alt)}"`, `alt="${escape(updated.alt)}"`);
+      return updated;
+    });
+  }
+  if (lineSheet !== originalLineSheet) await writeFile(path.join(root, 'pes-line-sheet/index.html'), lineSheet);
   const sales = { href: '/contact/', label: 'Ask sales' };
   const originals = (id) => groups.find((group) => group.id === id).products;
   const connectivity = originals('components-connectivity');
@@ -64,7 +80,7 @@ export async function buildProductPages(root) {
       named('Cable Cleats'),
       ...connectivity.filter((item) => !['Cabling', 'Cable Tray', 'LV Plugs & Receptacles', 'Cable Cleats'].includes(item.title)),
     ],
-    'components-breakers': breakerProducts,
+    'components-breakers': breakerProducts.map(withPhoto),
     'components-distribution': [
       crossList('lv-switchboards', { title: 'UL 891 Switchboards', image: '/homepage/assets/ul891-switchboards.webp', alt: 'UL 891 electrical switchboard lineup' }),
       ...['lv-panelboards', 'rpp', 'pdu', 'busway'].map((slug) => crossList(slug)),
