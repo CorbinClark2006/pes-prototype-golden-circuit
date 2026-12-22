@@ -26,7 +26,7 @@ export const pageHeroes = {
   },
   'copper-bus-bar': {
     title: 'Copper Bus Bar & Fabrication Services',
-    copy: 'Through PowerBar Copper, PES supplies bare, plated and custom-fabricated copper bus bar. Visit PowerBar Copper for detailed product information and planning tools.',
+    copy: 'Through PowerBar Copper, PES supplies bare, plated and custom-fabricated copper bus bar, with fabrication services for your project.',
     image: `${homepage}plated-copper-1600.webp`,
     small: `${homepage}plated-copper-800.webp`,
     alt: 'Plated copper bus bar components',

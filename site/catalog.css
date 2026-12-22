@@ -163,6 +163,16 @@ body.pes-page[data-pes-image-page] .pes-profile-intro > div:first-child,body.pes
 body.pes-page[data-pes-image-page] .pes-profile-intro { display: block; padding-block: 0 48px; }
 body.pes-page[data-pes-image-page] .pes-profile-intro > div:last-child { padding: 0; background: transparent; border: 0; max-width: 820px; }
 body.pes-page .pes-reformatted :is(p,ul,address) { color: #000; }
+body.pes-page .pes-calculator-intro { max-width: 1320px; min-height: 55vh; }
+body.pes-page .pes-calculator-intro .pes-calculator-eyebrow { margin-bottom: 12px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+body.pes-page .pes-calculator-intro .pes-calculator-lead { max-width: 700px; font-size: 22px; }
+body.pes-page .pes-calculator-status { max-width: 850px; margin-top: 40px; padding: 28px; border-left: 4px solid #d4af37; background: #f5f5f3; }
+body.pes-page .pes-calculator-status h2 { font-size: clamp(24px, 2.5vw, 32px); }
+body.pes-page .pes-calculator-status .pes-primary-action { margin-right: 22px; padding: 12px 20px; color: #fff; text-decoration: none; }
+body.pes-page .pes-portal-status { width: min(100% - 96px, 1320px); margin: 32px auto 0; padding: 18px 22px; border-left: 4px solid #d4af37; background: #f5f5f3; font: 400 18px/1.5 "PES Barlow", Arial, sans-serif; }
+body.pes-page .pes-portal-status p { margin: 4px 0 0; }
+body.pes-page .pes-portal-status a { color: #000; text-decoration-color: #d4af37; text-underline-offset: 4px; }
+@media (max-width: 700px) { body.pes-page .pes-portal-status { width: calc(100% - 40px); } }
 body.pes-page .pes-profile-section { padding-block: 48px; border-top-color: #0003; }
 body.pes-page .pes-profile-section:nth-of-type(even) { background: #000; color: #fff; padding: 48px 0; --pes-band-color: #000; }
 body.pes-page .pes-profile-section:nth-of-type(even) :is(h2,p,li,ul,a) { color: #fff !important; }

@@ -144,19 +144,13 @@ test('manufacturer count reflects the approved non-red active-vendor list', asyn
   await expect(page.locator('#pes-network')).not.toContainText('200+');
 });
 
-test('legacy calculator and form safeguards remain available without false submission', async ({ page }) => {
+test('calculator availability and form safeguards are clear without false submission', async ({ page }) => {
   await page.goto('/calculator/');
-  await expect(page.getByText('You must Login', { exact: false })).toBeVisible();
-  await expect(page.getByText('48 hours', { exact: false })).toBeVisible();
-  await expect(page.getByRole('button', { name: '+ Add Row', exact: true })).toBeVisible();
-  await expect(page.locator('#bus-table tbody tr')).toHaveCount(1);
-  await page.getByRole('button', { name: '+ Add Row', exact: true }).click();
-  await expect(page.locator('#bus-table tbody tr')).toHaveCount(2);
-  await page.locator('#bus-table tbody tr').last().getByRole('button', { name: 'Remove', exact: true }).click();
-  await expect(page.locator('#bus-table tbody tr')).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: 'Copper Bus Bar Calculator', level: 1 })).toBeVisible();
+  await expect(page.locator('.pes-calculator-status')).toContainText('not connected');
+  await expect(page.locator('.pes-calculator-status a[href="/contact/"]')).toBeVisible();
   const source = fs.readFileSync(path.resolve(__dirname, '../../local-preview.js'), 'utf8');
   expect(source).toContain('preventDefault');
-  await expect(page.getByText('You must Login', { exact: false })).toBeVisible();
   await page.goto('/careers/');
   await expect(page.getByRole('heading', { name: 'BUILD YOUR CAREER WITH PES', exact: false })).toBeVisible();
 });

@@ -3,7 +3,7 @@ import path from 'node:path';
 
 export const powerBar = {
   home: 'https://powerbarcopper.com/',
-  calculator: 'https://powerbarcopper.com/#pb-estimate',
+  calculator: '/calculator/',
 };
 
 export const lineCards = [

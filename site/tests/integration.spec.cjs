@@ -83,25 +83,24 @@ test('mobile menu and resources work without JavaScript', async ({ browser, base
   await page.goto('/contact/');
   await page.locator('.pes-menu > summary').click();
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
-  await expect(page.locator('#pes-mobile-navigation').getByRole('link',{name:'Copper calculator'})).toHaveAttribute('href','https://powerbarcopper.com/#pb-estimate');
+  await expect(page.locator('#pes-mobile-navigation').getByRole('link',{name:'Copper calculator'})).toHaveAttribute('href','/calculator/');
   await page.locator('#pes-mobile-navigation').getByRole('link',{name:'Line Cards'}).click();
   await expect(page.getByRole('heading',{name:'Line Cards',level:1})).toBeVisible();
   await expect(page.locator('.pes-footer')).toBeVisible();
   await context.close();
 });
 
-test('manufacturer filtering and calculator rows remain functional', async ({ page }) => {
+test('manufacturer filtering and calculator availability remain clear', async ({ page }) => {
   await page.goto('/manufacturers/');
   await page.locator('.pes-mfr__toolbar input').fill('Eaton');
   await expect(page.locator('.pes-mfr__item:visible')).toHaveCount(2);
   await page.locator('.pes-mfr__toolbar input').fill('zzzzzzz');
   await expect(page.locator('.pes-mfr__empty')).toBeVisible();
   await page.goto('/calculator/');
-  await page.getByRole('button', { name: '+ Add Row', exact: true }).click();
-  await expect(page.locator('#bus-table tbody tr')).toHaveCount(2);
-  await page.getByRole('button', { name: 'Remove', exact: true }).last().click();
-  await expect(page.locator('#bus-table tbody tr')).toHaveCount(1);
-  await expect(page.locator('.login-warning')).toContainText('Login');
+  await expect(page.getByRole('heading', { name: 'Copper Bus Bar Calculator', level: 1 })).toBeVisible();
+  await expect(page.locator('.pes-calculator-status')).toContainText('not connected');
+  await expect(page.locator('.pes-calculator-status a[href="/contact/"]')).toBeVisible();
+  await expect(page.locator('#bus-table')).toBeHidden();
 });
 
 test('forms open without handoff notices and report failed submission without sending data', async ({ page }) => {

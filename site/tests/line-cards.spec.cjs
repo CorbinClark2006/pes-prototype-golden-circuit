@@ -67,11 +67,11 @@ test('company story no longer lists commercial construction among markets served
   await expect(page.locator('.pes-original-profile img[src$="/6-page.png"]')).toHaveCount(0);
 });
 
-test('Copper introduces PowerBar, routes to its estimator, and keeps the fabrication section', async ({ page }) => {
+test('Copper keeps product information, links to PowerBar, and routes its calculator locally', async ({ page }) => {
   await page.goto('/copper-bus-bar/');
   await expect(page.getByRole('heading',{name:'Copper Bus Bar & Fabrication Services',level:1})).toBeVisible();
   await expect(page.locator('.pes-hero-copy .pes-primary-action')).toHaveAttribute('href','https://powerbarcopper.com/');
-  await expect(page.locator('.pes-hero-links').getByRole('link',{name:'Copper calculator'})).toHaveAttribute('href','https://powerbarcopper.com/#pb-estimate');
+  await expect(page.locator('.pes-hero-links').getByRole('link',{name:'Copper calculator'})).toHaveAttribute('href','/calculator/');
   await expect(page.locator('.pes-hero-copy button, .pes-hero-copy a[download]')).toHaveCount(0);
   await page.locator('.pes-hero-links').getByRole('link',{name:'Fabrication services'}).click();
   await expect(page).toHaveURL(/#copper-fabrication$/);

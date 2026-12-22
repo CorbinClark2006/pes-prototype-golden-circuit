@@ -76,7 +76,7 @@ test('hero manufacturers link lands below the sticky header and the mission link
 test('all division destinations and deep links exist, including the calculator', async ({ page, request }) => {
   await page.goto('/');
   const links = await page.locator('#pes-home-content a').evaluateAll((anchors) => [...new Set(anchors.map((a) => a.getAttribute('href')))]);
-  expect(links).toContain('https://powerbarcopper.com/#pb-estimate');
+  expect(links).toContain('/calculator/');
   for (const href of links) {
     const url = new URL(href, 'http://127.0.0.1:8000/');
     if (url.origin !== 'http://127.0.0.1:8000') continue;

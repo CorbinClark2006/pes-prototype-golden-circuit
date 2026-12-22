@@ -101,9 +101,25 @@ loop); reduced-motion visitors still see the static poster.
 To publish an approved PDF, add it under `site/assets/`, set the entry's `pdf`
 path (and optional authentic `preview`), then rebuild. The site validates the
 PDF signature and only renders download links for configured files. The Copper
-page and E-House detail use the same registry. The public Copper calculator
-links go to PowerBar Copper; the legacy calculator route remains available
-for direct bookmarks and production-backend migration.
+page and E-House detail use the same registry. Copper calculator links lead to
+the PES `/calculator/` holding page; it explicitly states that stock, pricing
+and quotes are not connected. The Copper information page remains on PES, with
+a separate button linking to PowerBar Copper.
+
+### Future account portal administration
+
+The intended location for internal tools is an Admin section within the account
+portal, visible only to authenticated administrators. Planned areas are Price
+Management (copper, fabrication, tariff and logistics), Stocks (dimensional
+quantities), Size Selection, Companies (customer margins), User Quotes,
+Signup Requests / Pending Approvals / Members, and Portal Invitation.
+These are a future integration specification, not working tools in this static
+site. The existing copied routes contain only logged-out snapshots; they do not
+provide an admin portal or protect a real backend. Do not rely on hiding links
+or client-side checks for authorization. The production integration must use
+server-side authentication and role checks on every page, API and mutation,
+and must connect the existing pricing, inventory and customer data services.
+Sign-in and staff administration remain unavailable in the static preview.
 
 ### Components destination (earlier correction)
 

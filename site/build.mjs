@@ -19,6 +19,7 @@ const locations = [
 ];
 const locationContent = (location) => `<article class="pes-location-copy"><h2>${location.name}</h2><address>${location.address}<br>${location.city}</address><a href="tel:${location.phone.replaceAll('-', '')}">${location.phone}</a><a href="mailto:sales@powerelectricsupply.com">sales@powerelectricsupply.com</a><a href="${location.route}">View location</a></article>`;
 const reformatted = {
+  'calculator/index.html': await readFile(path.join(root, 'site/partials/calculator.html'), 'utf8'),
   'company-profile/index.html': (await readFile(path.join(root, 'site/partials/company-profile.html'), 'utf8')).replace('{{vendorHighlights}}', vendorHighlights),
   'our-team/index.html': await readFile(path.join(root, 'site/partials/our-team.html'), 'utf8'),
   'locations/index.html': `<main class="pes-reformatted" id="pes-page-main"><h1>Locations</h1><div class="pes-location-grid">${locations.map(locationContent).join('')}</div></main>`,
@@ -75,7 +76,7 @@ for (const markup of [header, footer, ...Object.values(reformatted), ...Object.k
     await access(path.join(root, pathname, pathname.endsWith('/') ? 'index.html' : ''));
   }
 }
-const publicRoutes = new Set(['equipment-packages', 'components', 'copper-bus-bar', 'manufacturers', 'line-cards', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile', 'our-team']);
+const publicRoutes = new Set(['equipment-packages', 'components', 'copper-bus-bar', 'calculator', 'manufacturers', 'line-cards', 'pes-line-sheet', 'data-center', 'rmu-line-card', 'contact', 'careers', 'hiring', 'locations', 'dallas', 'dallas-2', 'san-antonio', 'datasheets', 'new-product-introduction', 'account-portal', 'company-profile', 'our-team']);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
 const index = [];
@@ -130,9 +131,11 @@ try {
       const match = tag.match(/\bhref=(["'])(.*?)\1/);
       if (!match) return tag;
       const href = match[2];
+      if (tag.includes('data-pes-original-href="/calculator/"')) {
+        return tag.replace(match[0], 'href="/calculator/"');
+      }
       const destination = href === '/products/' ? '/pes-line-sheet/'
         : href === '/pesredesigned/datasheets/' ? '/datasheets/'
-          : href === '/calculator/' && file !== 'calculator/index.html' ? powerBar.calculator
           : href.startsWith('/wp-login.php?redirect_to=') ? '/login/?redirect_to=%2Fcalculator%2F'
             : null;
       if (!destination) return tag;
@@ -145,7 +148,7 @@ try {
         : `${attributes} class="pes-page"`;
       const cleanAttrs = attrs.replace(/\sdata-pes-(?:route|image-page)="[^"]*"/g, '');
       const routeName = file.replace(/\/index\.html$|\.html$/g, '');
-      return `<body${cleanAttrs} data-pes-route="${routeName}"${pageHeroes[routeName] ? ' data-pes-image-page="true"' : ''}>${block('header', `<a class="pes-site-skip" href="#pes-page-main">Skip to content</a><header id="pes-site-header">${header}</header>${renderPageHero(routeName)}${routeName === 'pes-line-sheet' ? `<template id="pes-brochure-template">${renderBrochurePreview()}</template>` : ''}${pageHeroes[routeName] ? '<span id="pes-product-details" tabindex="-1"></span>' : ''}${reformatted[file] ?? ''}`)}`;
+      return `<body${cleanAttrs} data-pes-route="${routeName}"${pageHeroes[routeName] ? ' data-pes-image-page="true"' : ''}>${block('header', `<a class="pes-site-skip" href="#pes-page-main">Skip to content</a><header id="pes-site-header">${header}</header>${renderPageHero(routeName)}${routeName === 'account-portal' ? '<aside class="pes-portal-status" aria-label="Account portal availability"><strong>Account portal availability</strong><p>Sign-in and staff administration are not connected on this version of the site. For account assistance, please <a href="/contact/">contact PES</a>.</p></aside>' : ''}${routeName === 'pes-line-sheet' ? `<template id="pes-brochure-template">${renderBrochurePreview()}</template>` : ''}${pageHeroes[routeName] ? '<span id="pes-product-details" tabindex="-1"></span>' : ''}${reformatted[file] ?? ''}`)}`;
     });
     const contentMatch = html.match(/<main\b[^>]*>/);
     if (!reformatted[file] && contentMatch) {
