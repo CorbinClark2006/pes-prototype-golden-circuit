@@ -5,14 +5,14 @@ test('all Components entry points lead to the dedicated page, not the manufactur
   for (const link of await page.locator('#pes-components a').all()) await expect(link).toHaveAttribute('href','/components/');
 });
 
-test('Components matches equipment card layout and exposes all five categories across viewport sizes', async ({ page }) => {
+test('Components matches equipment card layout and exposes all categories across viewport sizes', async ({ page }) => {
   for (const width of [1920,1440,1280,1024,768,430,390]) {
     await page.setViewportSize({width,height:960});
     await page.goto('/components/');
     await expect(page.locator('.pes-hero-copy h1')).toHaveText('Components');
     await expect(page.locator('#components-protection .pes-product')).toHaveCount(6);
     await expect(page.locator('main > section[id] > .pes-product-group-heading h2')).toHaveText([
-      'Cabling & Connectivity', 'Circuit Breakers', 'Electrical Distribution Components', 'Protection & Safety', 'Value-Added Services',
+      'Cabling & Connectivity', 'Circuit Breakers', 'Electrical Distribution Components', 'Critical Power & Power Quality', 'Protection & Safety', 'Manufacturer Lines by Category', 'Value-Added Services',
     ]);
     await expect(page.locator('#components-connectivity .pes-product h3')).toHaveText([
       'Cabling', 'Cable Tray', 'Pin & Sleeve Plugs and Receptacles', 'Custom Cable Whips', 'Cable Cleats',
@@ -24,7 +24,7 @@ test('Components matches equipment card layout and exposes all five categories a
     await expect(page.locator('.pes-footer a[href="/components/"]')).toHaveText('Components');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
     const nav = page.locator(width <= 600 ? '.pes-product-jumps' : '.pes-hero-links');
-    await expect(nav.getByRole('link')).toHaveCount(5);
+    await expect(nav.getByRole('link')).toHaveCount(7);
     await nav.getByRole('link',{name:/^value-added services$/i}).click();
     await expect(page).toHaveURL(/#components-services$/);
     await expect(page.getByRole('heading', {name:'Value-Added Services',exact:true})).toBeInViewport();
@@ -45,9 +45,11 @@ test('Components reuses protection cards and equipment routes, and new cards hav
   await expect(breakers.locator('h3')).toHaveText(['Miniature Circuit Breakers','Molded Case Circuit Breakers','Air Circuit Breakers']);
   await expect(breakers.locator('.pes-product-image--fallback')).toHaveCount(0);
   await expect(breakers.locator('img')).toHaveCount(3);
+  for (const image of await breakers.locator('img').all()) await expect(image).toHaveAttribute('src', /-breakers-unbranded\.webp$/);
   for(const action of await breakers.locator('a').all()) await expect(action).toHaveAttribute('href','/contact/');
   const products=await page.locator('.pes-product h3 a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
-  expect(products).toEqual(['/equipment-packages/cable-whips/','/equipment-packages/lv-switchboards/','/equipment-packages/lv-panelboards/','/equipment-packages/rpp/','/equipment-packages/pdu/','/equipment-packages/busway/','/copper-bus-bar/','/equipment-packages/generator-docking-stations/']);
+  expect(products).toEqual(['/equipment-packages/cable-whips/','/equipment-packages/lv-switchboards/','/equipment-packages/lv-panelboards/','/equipment-packages/rpp/','/equipment-packages/pdu/','/equipment-packages/busway/','/equipment-packages/transformers/','/equipment-packages/custom-control-panels/','/copper-bus-bar/','/equipment-packages/generator-docking-stations/','/equipment-packages/ups/']);
+  await expect(page.locator('#components-power-quality .pes-product h3')).toHaveText(['Uninterruptible Power Supplies','Harmonic Filters','Surge Protection','Energy Management']);
   for (const href of products) expect((await request.get(href)).ok(),href).toBe(true);
   await expect(page.locator('#components-services h3')).toHaveText(['Kitting','Job Site Staging','Stock & Release Programs','Blanket Purchase Orders','Expedited Delivery','Vendor-Managed Inventory']);
   await expect(page.locator('.pes-component-kitting a')).toHaveAttribute('href','/contact/');
@@ -63,6 +65,33 @@ test('Components reuses protection cards and equipment routes, and new cards hav
     image:card.querySelector('img').getAttribute('src'),
   })));
   expect(content).toEqual(source);
+});
+
+test('Components covers every product category on the supplied data-center product card', async ({ page }) => {
+  await page.goto('/components/');
+  const headings = await page.locator('main .pes-product h3').allTextContents();
+  for (const name of [
+    'Uninterruptible Power Supplies', 'Interlocking Systems', 'Ground Fault Systems', 'IR Windows',
+    'Cabling', 'Cable Cleats', 'Protection Equipment', 'GracePorts & GraceSense',
+    'LV Switchgear & Distribution', 'Busway', 'Transformers', 'Harmonic Filters',
+    'Partial Discharge Testing', 'Surge Protection', 'Energy Management',
+    'Pin & Sleeve Plugs and Receptacles', 'UL 891 Switchboards', 'Cable Tray',
+    'Generator Docking Stations', 'Remote Power Panels', 'Power Distribution Units', 'Copper Bus Bars',
+    'Custom Control Panel Solutions',
+  ]) expect(headings, name).toContain(name);
+});
+
+test('manufacturer lines use the approved workbook categories and exclude red-highlighted vendors', async ({ page }) => {
+  const data = require('../vendors.json');
+  await page.goto('/components/');
+  const groups = page.locator('#components-manufacturer-lines article');
+  await expect(groups).toHaveCount(data.groups.length);
+  for (const [index, group] of data.groups.entries()) {
+    await expect(groups.nth(index).locator('h3')).toHaveText(group.category);
+    await expect(groups.nth(index).locator('li')).toHaveText(group.brands);
+  }
+  const text = await page.locator('#components-manufacturer-lines').innerText();
+  for (const name of data.excluded) expect(text).not.toContain(name);
 });
 
 test('replacement product photos are local, correctly mapped and sharp at their displayed size', async ({ page }) => {

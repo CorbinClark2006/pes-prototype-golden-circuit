@@ -1,6 +1,6 @@
 {
   "usage": "Representative manufacturer product photography, not a confirmed PES model list or a statement of stock availability. Copyright remains with the respective manufacturers. Production reuse permissions must be confirmed by PES; these are not Creative Commons assets.",
-  "processing": "Original product photographs extracted or downloaded at native resolution; excess margins trimmed, resized down only and encoded as WebP. No AI generation, detail synthesis or upscaling. Cabling is cropped to bring the cable cross-section into view.",
+  "processing": "Original product photographs extracted or downloaded at native resolution; excess margins trimmed, resized down only and encoded as WebP. Manufacturer logos on the three breaker photos have been retouched. No AI generation or upscaling. Cabling is cropped to bring the cable cross-section into view.",
   "images": {
     "Cabling": {
       "image": "/site/assets/components/cabling.webp",
@@ -40,7 +40,7 @@
       "original": "https://www.ellispatents.co.uk/assets/images/products/emperor-trefoil/ER33-38_HI-scaled-e1666182317963.png"
     },
     "Miniature Circuit Breakers": {
-      "image": "/site/assets/components/miniature-breakers.webp",
+      "image": "/site/assets/components/miniature-breakers-unbranded.webp",
       "alt": "Three-pole thermal-magnetic miniature circuit breaker with linked blue operating handles",
       "width": 378,
       "height": 553,
@@ -50,7 +50,7 @@
       "extraction": "PDF page 57, original UMBW product image and transparency mask"
     },
     "Molded Case Circuit Breakers": {
-      "image": "/site/assets/components/molded-case-breakers.webp",
+      "image": "/site/assets/components/molded-case-breakers-unbranded.webp",
       "alt": "Three-pole molded case circuit breaker with enclosed terminals and central operating handle",
       "width": 407,
       "height": 657,
@@ -60,7 +60,7 @@
       "extraction": "PDF page 2, original DWB product image and transparency mask"
     },
     "Air Circuit Breakers": {
-      "image": "/site/assets/components/air-breakers.webp",
+      "image": "/site/assets/components/air-breakers-unbranded.webp",
       "alt": "Low-voltage air circuit breaker with electronic trip unit and opening and closing pushbuttons",
       "width": 352,
       "height": 430,

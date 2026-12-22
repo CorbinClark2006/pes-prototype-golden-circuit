@@ -65,6 +65,11 @@ Cross-listed equipment resolves against `site/equipment.json`, so details and
 routes don't need to be maintained twice. Product groups and service copy are
 defined in `site/components.mjs`. The original `/pes-line-sheet/` and its
 four anchors remain intact.
+Components also covers the critical-power, filtering, surge-protection,
+energy-management and distribution categories in the supplied two-page
+Data Center Product Card. Manufacturer lines are grouped using the categories
+in the approved Active Vendors workbook; individual product-to-brand
+associations are not inferred where the card does not provide them.
 `site/component-images.json` maps the ten inherited component thumbnails and
 three breaker families to local, product-specific manufacturer photos. The same
 replacements are applied to the original line sheet during builds. Source URLs,
@@ -72,7 +77,8 @@ copyright owners, extraction details and actual output dimensions are recorded
 there. These are representative category photos, not confirmed PES SKUs or new
 manufacturer-directory entries. Manufacturer reuse permissions remain a
 production-handoff requirement; these photos are not openly licensed stock.
-The images are trimmed and downsampled only, never upscaled or AI-enhanced.
+The images are trimmed and downsampled, never upscaled or AI-enhanced. The
+manufacturer logos on the three breaker photos have been retouched.
 Their displayed height is capped to preserve at least 2x source resolution.
 Homepage, header, mobile navigation and footer link Equipment Packages to the
 new hub while PES Line Sheet resource links retain the original destination.

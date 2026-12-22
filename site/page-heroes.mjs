@@ -17,7 +17,7 @@ export const pageHeroes = {
   },
   'components': {
     title: 'Components',
-    copy: 'Cabling, circuit breakers, distribution components and protection products, backed by preparation and delivery services.',
+    copy: 'Cabling, circuit breakers, distribution, critical power and protection products, backed by preparation and delivery services.',
     image: `${homepage}components-detail-1536.webp`,
     small: `${homepage}components-detail-800.webp`,
     alt: 'Electrical components and connections',

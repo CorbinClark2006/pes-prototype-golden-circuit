@@ -15,7 +15,7 @@ test('complete homepage retains product facts, source order and local navigation
   await expect(page.locator('#pes-featured')).toContainText('5000A / 600V');
   await expect(page.locator('#pes-featured')).toContainText('125A, with IP67/IP69K options');
   await expect(page.locator('.pes-process-steps h3')).toHaveText(['Scope review', 'Quote and validation', 'Fulfillment coordination']);
-  await expect(page.locator('.pes-resource-list h3')).toHaveText(['PES Line Sheet', 'Copper Calculator', 'Manufacturer Directory', 'RMU Line Card']);
+  await expect(page.locator('.pes-resource-list h3')).toHaveText(['Line Cards & Line Sheets', 'Copper Calculator', 'Manufacturer Directory']);
   await expect(page.locator('.pes-maker-logos img[loading="lazy"]')).toHaveCount(3);
   expect(await page.locator('.pes-maker-logos img').evaluateAll((els) => els.every((img) => img.alt.trim()))).toBe(true);
   await expect(page.getByRole('region', { name: 'Manufacturer partners' })).toHaveCount(1);

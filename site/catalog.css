@@ -9,6 +9,8 @@ body.pes-page > main.pes-products-page { width: 100%; max-width: 1416px; margin:
 .pes-product-group-heading p { max-width: 740px; margin: 12px 0 0; }
 .pes-product-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 40px 32px; }
 .pes-product { min-width: 0; display: flex; flex-direction: column; border-bottom: 1px solid #0003; }
+.pes-product--text-only { padding: 24px; background: #f7f7f7; border-top: 4px solid #d4af37; }
+.pes-product--text-only .pes-product-copy { padding: 0; }
 .pes-product-image { display: grid; place-items: center; aspect-ratio: 4/3; background: #fff; overflow: hidden; border: 1px solid #0002; }
 .pes-product-image img { display: block; width: auto; height: auto; max-width: 100%; max-height: var(--pes-product-photo-height,260px); object-fit: contain; transition: transform .25s ease; }
 .pes-product-image--fallback { background: #f7f7f7; color: #4a4a4a; padding: 8px; text-align: center; }
@@ -16,6 +18,11 @@ body.pes-page > main.pes-products-page { width: 100%; max-width: 1416px; margin:
 .pes-component-services { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 32px; }
 .pes-component-services article { border-top: 1px solid #0003; padding-block: 20px; }
 .pes-component-services h3 { font-size: 26px; margin: 0 0 12px; }
+.pes-component-lines { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 32px; }
+.pes-component-lines article { border-top: 4px solid #d4af37; background: #f7f7f7; padding: 22px; }
+.pes-component-lines h3 { font-size: 24px; margin: 0 0 14px; }
+.pes-component-lines ul { margin: 0; padding-left: 20px; }
+.pes-component-lines li + li { margin-top: 6px; }
 .pes-component-services p { margin: 0; max-width: 62ch; }
 .pes-component-services .pes-component-kitting { grid-column: 1 / -1; border-top: 4px solid #d4af37; background: #f7f7f7; padding: clamp(20px,4vw,36px); }
 .pes-component-services .pes-component-kitting h3 { font-size: 32px; }
@@ -61,11 +68,13 @@ body.pes-page .pes-product-detail h1 { font-size: clamp(36px,4vw,56px); margin: 
 @media (max-width: 1000px) {
   .pes-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 24px; }
   .pes-component-services { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pes-component-lines { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .pes-product-detail { gap: 32px; }
 }
 @media (max-width: 600px) {
   body.pes-page > main.pes-products-page { padding-inline: 20px; }
   .pes-product-grid,.pes-product-detail,.pes-product-requirements { grid-template-columns: minmax(0,1fr); }
+  .pes-component-lines { grid-template-columns: minmax(0,1fr); }
   .pes-product-group { padding-block: 36px 40px; }
   .pes-product-group-heading { display: block; margin-bottom: 24px; }
   .pes-product-image img { max-height: 240px; }
@@ -85,6 +94,7 @@ body.pes-page .pes-product-detail h1 { font-size: clamp(36px,4vw,56px); margin: 
   body[data-pes-route="equipment-packages"] .pes-brochure-preview button { font-size: 16px; padding: 10px 12px; }
   body[data-pes-route="components"] .pes-product-grid { gap: 24px; }
   body[data-pes-route="components"] .pes-product { display: grid; grid-template-columns: 96px minmax(0,1fr); align-items: start; gap: 16px; padding-bottom: 24px; }
+  body[data-pes-route="components"] .pes-product--text-only { display: flex; padding: 24px; }
   body[data-pes-route="components"] .pes-product-image { aspect-ratio: 1; }
   body[data-pes-route="components"] .pes-product-image img { max-height: 94px; }
   body[data-pes-route="components"] .pes-product-copy { padding: 0; }

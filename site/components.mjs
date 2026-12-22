@@ -2,7 +2,9 @@ export const componentGroups = [
   { id: 'components-connectivity', title: 'Cabling & Connectivity', short: 'Cabling & connectivity', description: 'Route, terminate and secure power cabling from distribution equipment to the point of use.' },
   { id: 'components-breakers', title: 'Circuit Breakers', short: 'Circuit breakers', description: 'Overcurrent protection for branch circuits, feeders and main distribution.' },
   { id: 'components-distribution', title: 'Electrical Distribution Components', short: 'Distribution components', description: 'Find distribution products for electrical rooms, modular projects and data halls.' },
+  { id: 'components-power-quality', title: 'Critical Power & Power Quality', short: 'Critical power', description: 'Explore backup power, filtering, surge protection and energy monitoring for critical applications.' },
   { id: 'components-protection', title: 'Protection & Safety', short: 'Protection & safety', description: 'Products for electrical protection, equipment monitoring and safer maintenance access.' },
+  { id: 'components-manufacturer-lines', title: 'Manufacturer Lines by Category', short: 'Manufacturer lines', description: 'Explore our active manufacturer lines by product category. Contact PES to confirm specific products and availability.' },
   { id: 'components-services', title: 'Value-Added Services', short: 'Value-added services', description: 'From component kitting to inventory management, Power Electric Supply helps streamline procurement, preparation and delivery for your projects.' },
 ];
 
