@@ -78,7 +78,9 @@ there. These are representative category photos, not confirmed PES SKUs or new
 manufacturer-directory entries. Manufacturer reuse permissions remain a
 production-handoff requirement; these photos are not openly licensed stock.
 The images are trimmed and downsampled, never upscaled or AI-enhanced. The
-manufacturer logos on the three breaker photos have been retouched.
+manufacturer logos on selected component photos have been retouched or cropped.
+The line sheet also uses representative equipment images and original
+illustrations for harmonic filters, surge protection and energy meters.
 Their displayed height is capped to preserve at least 2x source resolution.
 Homepage, header, mobile navigation and footer link Equipment Packages to the
 new hub while PES Line Sheet resource links retain the original destination.

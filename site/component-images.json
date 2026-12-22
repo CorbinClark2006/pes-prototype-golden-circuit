@@ -1,6 +1,6 @@
 {
   "usage": "Representative manufacturer product photography, not a confirmed PES model list or a statement of stock availability. Copyright remains with the respective manufacturers. Production reuse permissions must be confirmed by PES; these are not Creative Commons assets.",
-  "processing": "Original product photographs extracted or downloaded at native resolution; excess margins trimmed, resized down only and encoded as WebP. Manufacturer logos on the three breaker photos have been retouched. No AI generation or upscaling. Cabling is cropped to bring the cable cross-section into view.",
+  "processing": "Original product photographs extracted or downloaded at native resolution; excess margins trimmed, resized down only and encoded as WebP. Visible manufacturer marks on selected component photographs have been retouched or cropped. No AI generation or upscaling. Cabling is cropped to bring the cable cross-section into view.",
   "images": {
     "Cabling": {
       "image": "/site/assets/components/cabling.webp",
@@ -31,7 +31,7 @@
       "extraction": "Cover product photograph, PDF image 10106"
     },
     "Cable Cleats": {
-      "image": "/site/assets/components/cable-cleats.webp",
+      "image": "/site/assets/components/cable-cleats-unbranded.webp",
       "alt": "Stainless-steel trefoil cable cleat securing three single-core power cables",
       "width": 503,
       "height": 515,
@@ -70,7 +70,7 @@
       "extraction": "PDF page 5, original ABW product image and transparency mask"
     },
     "Protection Equipment": {
-      "image": "/site/assets/components/protection.webp",
+      "image": "/site/assets/components/protection-unbranded.webp",
       "alt": "Three-phase protective monitoring relay with adjustable settings and status indicators",
       "width": 585,
       "height": 1100,
@@ -79,7 +79,7 @@
       "original": "https://macromatic.com/wp-content/uploads/PBE_ANGLE-scaled.png"
     },
     "Ground Fault Systems": {
-      "image": "/site/assets/components/ground-fault.webp",
+      "image": "/site/assets/components/ground-fault-unbranded.webp",
       "alt": "Neutral grounding resistor monitor with front-panel display",
       "width": 444,
       "height": 479,
@@ -88,10 +88,10 @@
       "original": "https://www.benderinc.com/fileadmin/content/Products/img/foto/NGRM.jpg"
     },
     "Interlocking Systems": {
-      "image": "/site/assets/components/interlocking.webp",
+      "image": "/site/assets/components/interlocking-unbranded.webp",
       "alt": "Brass trapped-key bolt interlock for electrical equipment access control",
       "width": 571,
-      "height": 534,
+      "height": 422,
       "owner": "Kirk / Sentric Safety Group",
       "source": "https://www.sentricsafetygroup.com/us/kirk-products-support/",
       "original": "https://www.sentricsafetygroup.com/us/wp-content/uploads/sites/2/2026/03/kirk-f-lock-product-photo-website.jpg"
@@ -106,7 +106,7 @@
       "original": "https://iriss.com/wp-content/uploads/2025/02/IRISS_CAP-CT12-WINOPEN-2000x2000_V1-white.jpg.webp"
     },
     "Partial Discharge Testing": {
-      "image": "/site/assets/components/partial-discharge.webp",
+      "image": "/site/assets/components/partial-discharge-unbranded.webp",
       "alt": "Handheld partial discharge detector with measurement display",
       "width": 1100,
       "height": 1100,
@@ -115,7 +115,7 @@
       "original": "https://a.storyblok.com/f/293168658323995/1600x1600/0774e9ac53/ultratevplus2-hero-01.jpg"
     },
     "GracePorts & GraceSense": {
-      "image": "/site/assets/components/graceport.webp",
+      "image": "/site/assets/components/graceport-unbranded.webp",
       "alt": "Panel interface connector with Ethernet, USB and power access behind a clear protective cover",
       "width": 1261,
       "height": 1100,

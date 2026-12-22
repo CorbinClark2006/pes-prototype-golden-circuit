@@ -17,6 +17,26 @@ test('Line Cards lists working resources without placeholder downloads', async (
   await expect(page.getByRole('link', {name:'View Line Cards'})).toHaveAttribute('href','/line-cards/#e-house');
 });
 
+test('line-sheet and legacy homepage product images use the updated local assets', async ({ page }) => {
+  await page.goto('/pes-line-sheet/');
+  for (const [alt, src] of [
+    ['Harmonic filters', '/site/assets/components/harmonic-filter.svg'],
+    ['Surge protection devices', '/site/assets/components/surge-protection.svg'],
+    ['Power meters and energy management devices', '/site/assets/components/energy-meter.svg'],
+    ['UL891 switchboards', '/site/assets/equipment/lv-switchboards.webp'],
+  ]) {
+    const image = page.getByRole('img', { name: alt, exact: true });
+    await expect(image).toHaveAttribute('src', src);
+    await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
+  await page.goto('/original-home.html');
+  for (const [alt, src] of [
+    ['GIS/RMU switchgear lineup', '/site/assets/equipment/gis-rmu.webp'],
+    ['UL891 switchboard lineup', '/site/assets/equipment/lv-switchboards.webp'],
+    ['Custom cable whips with pin-and-sleeve connectors', '/site/assets/equipment/cable-whips.webp'],
+  ]) await expect(page.getByRole('img', { name: alt, exact: true })).toHaveAttribute('src', src);
+});
+
 test('resource navigation consolidates line sheets and RMU with the line-card landing page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#pes-resources a[href="/line-cards/"]')).toHaveCount(1);

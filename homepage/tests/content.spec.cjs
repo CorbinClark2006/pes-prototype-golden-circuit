@@ -57,6 +57,19 @@ test('complete homepage retains product facts, source order and local navigation
   expect(errors).toEqual([]);
 });
 
+test('featured products use the updated local equipment images', async ({ page }) => {
+  await page.goto('/');
+  const images = page.locator('#pes-featured .pes-solution-image img');
+  await expect(images).toHaveCount(4);
+  await expect(images.nth(1)).toHaveAttribute('src', '/site/assets/equipment/gis-rmu.webp');
+  await expect(images.nth(2)).toHaveAttribute('src', '/site/assets/equipment/lv-switchboards.webp');
+  await expect(images.nth(3)).toHaveAttribute('src', '/site/assets/equipment/cable-whips.webp');
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
+});
+
 test('PowerBar typography, readable copy and arrow-free controls replace the editorial styling', async ({ page, request }) => {
   await page.goto('/');
   await page.locator('.pes-divisions').scrollIntoViewIfNeeded();

@@ -63,6 +63,27 @@ export async function buildProductPages(root) {
       return updated;
     });
   }
+  const lineSheetImages = {
+    'UL891 switchboards': '/site/assets/equipment/lv-switchboards.webp',
+    'Low-voltage switchgear and distribution equipment': '/site/assets/equipment/lv-switchboards.webp',
+    'Dry-type and substation transformers': '/site/assets/equipment/transformers.webp',
+    'Remote power panel': '/site/assets/equipment/rpp.webp',
+    'Power distribution unit': '/site/assets/equipment/pdu.webp',
+    'Busway sections': '/site/assets/equipment/busway.webp',
+    'Generator docking station': '/site/assets/equipment/generator-docking-stations.webp',
+    'Precision copper bus bar': '/homepage/assets/plated-copper-1600.webp',
+    'Uninterruptible power supplies': '/site/assets/equipment/ups.webp',
+    'Harmonic filters': '/site/assets/components/harmonic-filter.svg',
+    'Surge protection devices': '/site/assets/components/surge-protection.svg',
+    'Power meters and energy management devices': '/site/assets/components/energy-meter.svg',
+  };
+  for (const [alt, image] of Object.entries(lineSheetImages)) {
+    const tag = lineSheet.match(new RegExp(`<img\\b[^>]*\\balt="${escape(alt)}"[^>]*>`))?.[0];
+    if (!tag) throw new Error(`Missing line-sheet product image: ${alt}`);
+    const updated = tag.replace(/\bsrc="[^"]*"/, `src="${image}"`);
+    if (updated === tag && !tag.includes(`src="${image}"`)) throw new Error(`Missing image source: ${alt}`);
+    lineSheet = lineSheet.replace(tag, updated);
+  }
   if (lineSheet !== originalLineSheet) await writeFile(path.join(root, 'pes-line-sheet/index.html'), lineSheet);
   const sales = { href: '/contact/', label: 'Ask sales' };
   const originals = (id) => groups.find((group) => group.id === id).products;
@@ -77,13 +98,13 @@ export async function buildProductPages(root) {
     'components-connectivity': [
       named('Cabling'), named('Cable Tray'),
       { ...plugs, title: 'Pin & Sleeve Plugs and Receptacles', description: `Low-voltage pin and sleeve connections for industrial power applications. ${plugs.description}` },
-      crossList('cable-whips', { title: 'Custom Cable Whips', image: '/homepage/assets/cable-connectors-1600.webp', alt: 'Custom cable whips with pin-and-sleeve connectors' }),
+      crossList('cable-whips', { title: 'Custom Cable Whips', alt: 'Custom cable whips with pin-and-sleeve connectors', imageWidth: 700, imageHeight: 700 }),
       named('Cable Cleats'),
       ...connectivity.filter((item) => !['Cabling', 'Cable Tray', 'LV Plugs & Receptacles', 'Cable Cleats'].includes(item.title)),
     ],
     'components-breakers': breakerProducts.map(withPhoto),
     'components-distribution': [
-      crossList('lv-switchboards', { title: 'UL 891 Switchboards', image: '/homepage/assets/ul891-switchboards.webp', alt: 'UL 891 electrical switchboard lineup' }),
+      crossList('lv-switchboards', { title: 'UL 891 Switchboards', alt: 'UL 891 electrical switchboard lineup' }),
       { title: 'LV Switchgear & Distribution', description: 'Low-voltage switchgear, switchboards, breakers and power distribution equipment.', textOnly: true },
       ...['lv-panelboards', 'rpp', 'pdu', 'busway', 'transformers', 'custom-control-panels'].map((slug) => crossList(slug)),
       { title: 'Copper Bus Bars', description: 'Bare, plated or custom-fabricated copper bus bars for equipment and power distribution.', image: '/homepage/assets/plated-copper-1600.webp', alt: 'Plated copper bus bar components', href: '/copper-bus-bar/' },

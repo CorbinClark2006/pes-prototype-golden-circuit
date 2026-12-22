@@ -115,11 +115,26 @@ test('replacement product photos are local, correctly mapped and sharp at their 
         bitmap.close();
         return result;
       });
+
       expect(dimensions.width).toBe(photo.width);
       expect(dimensions.height).toBe(photo.height);
       expect(dimensions.width, `${heading} horizontal 2x resolution`).toBeGreaterThanOrEqual(Math.floor(dimensions.displayedWidth * 2));
       expect(dimensions.height, `${heading} vertical 2x resolution`).toBeGreaterThanOrEqual(Math.floor(dimensions.displayedHeight * 2));
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  }
+});
+
+test('component photos with removed marks are used on both catalog surfaces', async ({ page }) => {
+  const { images } = require('../component-images.json');
+  const titles = ['Protection Equipment', 'Ground Fault Systems', 'Interlocking Systems', 'Partial Discharge Testing', 'GracePorts & GraceSense', 'Cable Cleats'];
+  for (const title of titles) expect(images[title].image).toMatch(/-unbranded\.webp$/);
+  for (const route of ['/components/', '/pes-line-sheet/']) {
+    await page.goto(route);
+    for (const title of titles) {
+      const card = page.locator(route === '/components/' ? '.pes-product' : '.pes-dc__card')
+        .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+      await expect(card.locator('img')).toHaveAttribute('src', images[title].image);
+    }
   }
 });

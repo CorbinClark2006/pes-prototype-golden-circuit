@@ -47,7 +47,10 @@ const credits = JSON.parse(await readFile(path.join(root, 'site/assets/image-cre
 const componentPhotos = JSON.parse(await readFile(path.join(root, 'site/component-images.json'), 'utf8'));
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const creditPage = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Image credits | Power Electric Supply</title><link rel="stylesheet" href="/homepage/divisions.css"><link rel="stylesheet" href="/site/site.css"><link rel="stylesheet" href="/site/header.css"><link rel="stylesheet" href="/site/catalog.css"><script type="module" src="/site/site.js"></script></head><body class="pes-page"><header id="pes-site-header">${header}</header><main class="pes-image-credits"><h1>Image credits</h1><p>Openly licensed industry photography is illustrative. It does not depict PES facilities, personnel or customer projects. Other product and facility photographs are retained from the original PES site.</p>${credits.images.map((image) => `<section id="${image.id}"><h2>${escape(image.title)}</h2><p>${escape(image.suggested_credit_line)}</p><p><a href="${image.source_file_page}">Original photograph and author</a> · <a href="${image.license_url}">${escape(image.license)}</a></p><p>${escape(image.modifications)} Responsive display may crop the image to its frame.</p><a href="/${image.local_files[0].path}">Download the WebP derivative under the same license</a></section>`).join('')}<section id="component-product-photography"><h2>Component product photography</h2><p>Product images are representative of their categories. Copyright remains with the respective manufacturers; no open license is granted. Images do not establish stock availability or a confirmed PES model selection.</p><ul>${Object.entries(componentPhotos.images).map(([title, photo]) => `<li>${escape(title === 'LV Plugs & Receptacles' ? 'Pin & Sleeve Plugs and Receptacles' : title)}: ${escape(photo.owner)} — <a href="${photo.source}">Product image source</a></li>`).join('')}</ul><p>Product photographs have been trimmed, cropped or resized for display without upscaling. Manufacturer logos on the three breaker photographs have been retouched.</p></section></main><section id="pes-home-content">${footer}</section></body></html>`;
-await writeFile(path.join(root, 'image-credits.html'), creditPage);
+await writeFile(path.join(root, 'image-credits.html'), creditPage.replace(
+  'Manufacturer logos on the three breaker photographs have been retouched.',
+  'Manufacturer marks on selected component photographs have been retouched or cropped. The line sheet also uses representative equipment images and original illustrations for harmonic filters, surge protection and energy meters.',
+));
 const markers = {
   assets: ['<!-- PES SITE ASSETS START -->', '<!-- PES SITE ASSETS END -->'],
   header: ['<!-- PES SITE HEADER START -->', '<!-- PES SITE HEADER END -->'],
@@ -83,6 +86,19 @@ try {
     let html = removeGenerated(await readFile(target, 'utf8'));
     if (file === 'original-home.html') {
       html = html.replace(/with (?:\[200\+\]|\d+ listed) manufacturers and our own copper brand/, `with ${vendors.length} listed manufacturers and our own copper brand`);
+      html = html.replace('alt="Cable whips with red and blue pin-and-sleeve connectors"', 'alt="Custom cable whips with pin-and-sleeve connectors"');
+      const replacements = {
+        'GIS/RMU switchgear lineup': '/site/assets/equipment/gis-rmu.webp',
+        'UL891 switchboard lineup': '/site/assets/equipment/lv-switchboards.webp',
+        'Custom cable whips with pin-and-sleeve connectors': '/site/assets/equipment/cable-whips.webp',
+      };
+      for (const [alt, image] of Object.entries(replacements)) {
+        const tag = html.match(new RegExp(`<img\\b[^>]*\\balt="${alt}"[^>]*>`))?.[0];
+        if (!tag) throw new Error(`Missing original homepage product image: ${alt}`);
+        const updated = tag.replace(/\bsrc="[^"]*"/, `src="${image}"`);
+        if (updated === tag && !tag.includes(`src="${image}"`)) throw new Error(`Missing image source: ${alt}`);
+        html = html.replace(tag, updated);
+      }
     }
     if (file === 'company-profile/index.html') {
       html = html.replace(/<img\b[^>]*\bsrc="(?:\.\.)?\/wp-content\/uploads\/2025\/05\/(?:3|6)-page\.png"[^>]*>/g, '');
